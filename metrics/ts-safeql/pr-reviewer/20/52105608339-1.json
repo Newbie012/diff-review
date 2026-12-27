@@ -1,0 +1,47 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 20,
+  "title": "feat: review the PRs of people who opted in, or every PR",
+  "sha": "8619a21dfcad06c58c2c96869c26dd71a142ee59",
+  "mode": "review",
+  "status": "done",
+  "finishedAt": "2026-12-27T12:07:01.320Z",
+  "score": 4,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "nitpick",
+      "title": "Opting in writes session data into `settings.json`",
+      "path": "worker/home-repository.ts",
+      "line": 152,
+      "body": "`person` comes from the session cookie, so it also carries the cookie's `aud` and `exp`. When dana opts in, the commit saves `{ \"login\": \"dana\", \"id\": 103, \"aud\": \"session\", \"exp\": 1798977950 }`, and opting in again after a new sign-in makes another commit although nothing changed. Save only the two fields: `[...others, { login: person.login, id: person.id }]`.",
+      "proof": "```ts\nit(\"should save only the account\", async ({ driver }) => {\n  const person = driver.createPerson({ login: \"dana\" });\n  driver.createApproval(person);\n  await driver.signIn({ person });\n  await driver.saveOptIn(true);\n\n  // `state` is private in the driver, read here only for the proof\n  const { optedIn } = JSON.parse(driver[\"state\"].homeFiles.get(\"settings.json\") ?? \"\");\n  expect(optedIn.at(-1)).toEqual({ login: \"dana\", id: person.id });\n  // { login: \"dana\", id: 103, aud: \"session\", exp: 1798977950 }\n});\n```",
+      "rule": "",
+      "commentId": 5066166306
+    },
+    {
+      "number": 2,
+      "severity": "nitpick",
+      "title": "The text says only forks of strangers wait",
+      "path": "dashboard/components/settings-form.tsx",
+      "line": 59,
+      "body": "A stranger is a person without an approval, but the fork of an approved person with read access waits too. The README has the same gap in \"Pull requests from forks\": it promises a first review to anyone who opted in, also without write access. Say it like the README's settings list does: a fork waits unless its author is an admin or a developer.",
+      "proof": "```ts\nit(\"should come with a fork of someone who isn't a stranger\", async ({ driver }) => {\n  const author = driver.createPerson({ login: \"dana\" });\n  driver.createApproval(author);\n  driver.setAccess({ person: author, repository: \"acme/shop\", access: \"read\" });\n  driver.setSettings({ repository: \"acme/shop\", changes: { reviewEveryPull: true } });\n\n  const pull = await driver.openPull({ author, isFork: true });\n  expect(driver.listLabels({ pull })).toEqual([\"diff-review\"]); // []\n});\n```",
+      "rule": "GLOSSARY.md",
+      "commentId": 5066166315
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 121,
+    "turns": 16,
+    "cost": 0.5923056999999999,
+    "inputTokens": 582730,
+    "outputTokens": 11003
+  }
+}

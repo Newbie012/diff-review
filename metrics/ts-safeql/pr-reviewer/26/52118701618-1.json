@@ -1,0 +1,26 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 26,
+  "title": "refactor: read app.json and the settings at run time",
+  "sha": "1cbaaa0a0c2a71db4b9b5fb68cdfd38dd0a8f729",
+  "mode": "review",
+  "status": "done",
+  "finishedAt": "2026-12-27T13:56:49.386Z",
+  "score": 5,
+  "findings": [],
+  "resolved": [
+    1
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 28,
+    "turns": 4,
+    "cost": 0.5651618,
+    "inputTokens": 923550,
+    "outputTokens": 8018
+  }
+}

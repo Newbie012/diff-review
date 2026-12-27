@@ -1,0 +1,24 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 895,
+  "title": "fix(eslint-plugin): accept a string for uuid, bigint and other types read as strings",
+  "sha": "fbe947c5bb7e557f5c419a905f7782ee31b146be",
+  "mode": "learn",
+  "status": "done",
+  "finishedAt": "2026-12-27T00:19:24.596Z",
+  "score": null,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 2,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 19,
+    "turns": 3,
+    "cost": 1.5484432999999997,
+    "inputTokens": 2071811,
+    "outputTokens": 29264
+  }
+}

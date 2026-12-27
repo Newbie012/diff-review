@@ -1,0 +1,47 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 896,
+  "title": "fix(plugin-kysely): type the arrays node-postgres returns as text",
+  "sha": "5261bf45dd25077207ec62b87fc6c4f400ec7276",
+  "mode": "review",
+  "status": "done",
+  "finishedAt": "2026-12-27T00:34:47.809Z",
+  "score": 3,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "moderate",
+      "title": "A single string passes where a list is needed",
+      "path": "packages/plugins/kysely/src/plugin.ts",
+      "line": 91,
+      "body": "With `tag: string`, `WHERE tag = ANY(${tag})` on a `citext` column now passes lint, and the query fails with `malformed array literal: \"a\"`. Before this PR it was reported. Use `{ parameter: \"string[]\", return: \"string\" }` here and `parameter: \"string[]\"` for `_numeric`: all tests in `plugin.spec.ts` then pass, even without the change in `string-parameters.ts`.",
+      "proof": "```ts\n// CREATE TABLE person (id INT NOT NULL, tag CITEXT NOT NULL)\ninvalid: [\n  {\n    name: \"should report a single string where a list is needed\",\n    options: withConnection(),\n    code: toKyselySource(\n      \"declare const tag: string; sql<{ id: number }>`SELECT id FROM person WHERE tag = ANY(${tag})`\",\n    ),\n    errors: [{ messageId: \"invalidQuery\" }], // no errors; before: \"op ANY/ALL (array) requires array on right side\"\n  },\n],\n```",
+      "rule": "",
+      "commentId": 5063691411
+    },
+    {
+      "number": 2,
+      "severity": "moderate",
+      "title": "Docs promise `string` for arrays that are still lists",
+      "path": "docs/compatibility/kysely.md",
+      "line": 249,
+      "body": "The docs and the changeset say the other arrays `node-postgres` doesn't parse are `string`, but only a fixed list is. An array of a domain (`email[]`), of a composite type or of `regtype` is still typed `string[]`, while the driver returns text such as `\"{a}\"`, so `emails.map` passes lint and throws. Cover arrays of domains and composite types too, or name what isn't covered and point to `overrides.types`.",
+      "proof": "```ts\n// CREATE DOMAIN email AS text;\n// CREATE TABLE person (emails email[] NOT NULL);\nvalid: [\n  {\n    name: \"should type an array of a domain as the string pg returns\",\n    options: withConnection(),\n    code: toKyselySource(\"sql<{ emails: string }>`SELECT emails FROM person`\"), // reported: + emails: string[]\n  },\n],\n```",
+      "rule": "",
+      "commentId": 5063691415
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 371,
+    "turns": 19,
+    "cost": 0.604143,
+    "inputTokens": 1001132,
+    "outputTokens": 16369
+  }
+}

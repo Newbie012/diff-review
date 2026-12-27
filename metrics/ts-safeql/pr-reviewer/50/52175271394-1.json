@@ -1,0 +1,47 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 50,
+  "title": "feat: give the dashboard a logo instead of a score",
+  "sha": "74ed28a68e61a9992d1387689aee9ff28214a347",
+  "engine": "ea3827024cb08a8db0c9bc2ec0070487e6f4e9f3",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "diff-review[bot]",
+  "startedAt": "2026-12-27T21:38:04Z",
+  "finishedAt": "2026-12-27T21:41:30.331Z",
+  "openedAt": "2026-12-27T21:37:41Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 4,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "nitpick",
+      "title": "The new word \"logo\" is not in the glossary",
+      "path": "engine/src/dashboard/components/app-picture.tsx",
+      "line": 14,
+      "body": "`engine/AGENTS.md` asks to add a new word to `engine/GLOSSARY.md` first, also when it is used in names. \"Logo\" is now in two file names and a test, and **Look** only covers what is shown for a score, which the logo is not. Add a row such as: **Logo**: the ring without a number that stands for the reviewer in the dashboard, when its look is `rings`.",
+      "proof": "```sh\ngrep -ci logo engine/GLOSSARY.md # 0\n```",
+      "rule": "engine/AGENTS.md",
+      "commentId": 5068616912
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 118,
+    "turns": 17,
+    "cost": 0.37674379999999996,
+    "inputTokens": 626863,
+    "outputTokens": 7220,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 907,
+  "title": "feat(engine): type JSON merged with || or trimmed with - and #-",
+  "sha": "261b0b60c91bed85112c8e1d5b701ecc872ddd5d",
+  "engine": "ebc99787e25d3b111817106d7699b63d412f892e",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-27T23:01:40Z",
+  "finishedAt": "2026-12-27T23:07:04.557Z",
+  "openedAt": "2026-12-27T22:46:30Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 4,
+  "findings": [
+    {
+      "number": 5,
+      "severity": "nitpick",
+      "title": "The `patternProperties` test passes without the check it guards",
+      "path": "packages/conformance/corpus/safeql/json-schema-checks/merged-columns-with-a-schema.sql",
+      "line": 40,
+      "body": "The schema of `labels` has no `properties`, so the column is `any` before `patternProperties` is looked at. Removing `|| \"patternProperties\" in schema` changes no case in this file. Add a property to the schema, such as `\"properties\": { \"size\": { \"type\": \"integer\" } }`, and the case fails without the check.",
+      "proof": "```sql\n-- json-schema.ts without: || \"patternProperties\" in schema\n\nSELECT jsonb_build_object('x-id', id) || labels AS doc FROM member\n--> { doc: any }   -- still passes\n\n-- the same query, with \"properties\": { \"size\": { \"type\": \"integer\" } } in the schema\n--> { doc: any }   -- { doc: { 'x-id': number; size?: number } }\n```",
+      "rule": "CONTRIBUTING.md",
+      "commentId": 5068962912
+    }
+  ],
+  "resolved": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 222,
+    "turns": 10,
+    "cost": 1.3695119999999998,
+    "inputTokens": 2525926,
+    "outputTokens": 39416,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}

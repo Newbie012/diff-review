@@ -1,0 +1,58 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 16,
+  "title": "feat: let approved people in, with the role that GitHub gives them",
+  "sha": "9c3df047710881203be15055b80f728307e59da8",
+  "mode": "review",
+  "status": "done",
+  "finishedAt": "2026-12-27T11:03:00.976Z",
+  "score": 3,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "moderate",
+      "title": "Button does nothing when a developer added the label",
+      "path": "worker/index.ts",
+      "line": 61,
+      "body": "A developer adds the label on GitHub, nothing happens, and then they press `Review` in the dashboard. The server allows it and starts a run, but `review/start.ts` skips every PR whose label isn't from an admin or the app, so no review ever comes and nothing says why. The server has already checked the role for `again`, so skip the check of the labeler for that trigger: with that change this test and the tests in `start.spec.ts` and `fork.spec.ts` pass.",
+      "proof": "```ts\nit(\"should review a PR that the developer labeled themselves\", async ({ driver }) => {\n  const dana = driver.createPerson({ login: \"dana\" });\n  driver.setAccess({ person: dana, repository: \"acme/shop\", access: \"write\" });\n  driver.createApproval(dana);\n  const pull = driver.createPull({ labeledBy: dana });\n  await driver.signIn({ person: dana });\n\n  await driver.pressButton({ pull });\n  await driver.runNextWorkflow({});\n\n  expect(driver.findStatus({ pull })).toMatchObject({ description: \"5/5\" }); // undefined\n});\n```",
+      "rule": "",
+      "commentId": 5065906730
+    },
+    {
+      "number": 2,
+      "severity": "nitpick",
+      "title": "Own memory still names repositories you can't open",
+      "path": "worker/filter-data.ts",
+      "line": 43,
+      "body": "The description says that without access a repository isn't there, \"not even its name\". Each rule about a contributor ends with its repository, such as `(acme/api#7)`, so someone who lost access to `acme/api` still gets its name and what was learned there. Leave out the rules of repositories without a role, or name this exception in the README.",
+      "proof": "```ts\nit(\"should not name a repository that the person can no longer open\", async ({ driver }) => {\n  const dana = driver.createPerson({ login: \"dana\" });\n  driver.createApproval(dana);\n  driver.setAccess({ person: dana, repository: \"acme/api\", access: \"none\" });\n  driver.createMemory({ about: \"contributors/dana\", text: \"- Often misses a test (acme/api#7).\" });\n  await driver.signIn({ person: dana });\n\n  const data = await driver.readDashboard();\n\n  expect(JSON.stringify(data)).not.toContain(\"acme/api\"); // \"contributors/dana\":{\"text\":\"- Often misses a test (acme/api#7).\"\n});\n```",
+      "rule": "",
+      "commentId": 5065906734
+    },
+    {
+      "number": 3,
+      "severity": "nitpick",
+      "title": "\"Visitor\" and \"bot\" are words the glossary rules out",
+      "path": "worker/visitor.ts",
+      "line": 17,
+      "body": "The glossary lists \"visitor\" as a word not to use for a stranger, who is a person without an approval. Here `Visitor` is the opposite: someone who was let in. The new README text also says \"the bot\" twice, where the glossary asks for \"reviewer\".",
+      "proof": "",
+      "rule": "GLOSSARY.md",
+      "commentId": 5065906737
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 261,
+    "turns": 20,
+    "cost": 0.7868105000000001,
+    "inputTokens": 1127394,
+    "outputTokens": 15609
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 47,
+  "title": "feat: take webhooks on a second address",
+  "sha": "9cfee226fdf7072b49dfc2c360784a0a688cbe3f",
+  "engine": "67ee41cf5af3ba4ad24b88d89bd7fe9b0d7957bc",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "diff-review[bot]",
+  "startedAt": "2026-12-27T20:53:49Z",
+  "finishedAt": "2026-12-27T20:56:04.514Z",
+  "openedAt": "2026-12-27T20:53:25Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 5,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 42,
+    "turns": 9,
+    "cost": 0.21250999999999998,
+    "inputTokens": 212350,
+    "outputTokens": 2790,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}

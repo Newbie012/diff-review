@@ -1,0 +1,58 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 902,
+  "title": "feat(plugin-typeorm): check the values of query()",
+  "sha": "98bccd67e40b94ff9b5f791a96553bd1776625c2",
+  "mode": "review",
+  "status": "done",
+  "finishedAt": "2026-12-27T03:41:23.385Z",
+  "score": 2,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "major",
+      "title": "Columns with a JSON Schema become `any`",
+      "path": "packages/plugin-utils/src/node-postgres.ts",
+      "line": 18,
+      "body": "An override of `jsonb` wins over the JSON Schema of a column, and this default now sets one for every project that uses `PostgresDialect` or TypeORM. A `profile` column whose schema says `{ theme: string }` is typed `any`, so a wrong annotation passes and the autofix writes `any`. The default should only say which values the column takes, and leave the result type alone.",
+      "proof": "```ts\n// profile JSONB NOT NULL CHECK (jsonb_matches_schema('{ \"type\": \"object\",\n//   \"properties\": { \"theme\": { \"type\": \"string\" } }, \"required\": [\"theme\"] }', profile))\npgRuleTester.run(\"check-sql\", rules[\"check-sql\"], {\n  valid: [],\n  invalid: [\n    {\n      name: \"should report a type that differs from the JSON Schema\",\n      options: withConnection(),\n      code: toKyselySource(\"sql<{ profile: { theme: number } }>`SELECT profile FROM member`\"),\n      output: toKyselySource(\"sql<{ profile: { theme: string } }>`SELECT profile FROM member`\"),\n      errors: [{ messageId: \"incorrectTypeAnnotations\" }], // Should have 1 error but had 0 (passes on main)\n    },\n  ],\n});\n```",
+      "rule": "",
+      "commentId": 5064312161
+    },
+    {
+      "number": 2,
+      "severity": "major",
+      "title": "Queries that fail when they run are no longer reported",
+      "path": "packages/eslint-plugin/src/adapters/text-query.ts",
+      "line": 77,
+      "body": "TypeORM sends a plain `$1`, but the query SafeQL checks as the sent one has `$1::date` for a `Date`, the text itself for a fixed string, and new numbers when `$1` is skipped. So `date_trunc('day', $1)` with a `Date` passes although PostgreSQL refuses it, and `SELECT $1 AS at` is typed `Date` although the driver returns a string; main gets both right. Using the original text as the sent query would solve all of these.",
+      "proof": "```ts\ninvalid: [\n  {\n    name: \"should report a date without a type\",\n    options: withConnection(),\n    code: toSource(dedent`\n      declare const at: Date;\n      dataSource.query<{ day: Date }[]>(\"SELECT date_trunc('day', $1) AS day\", [at]);\n    `),\n    // PostgreSQL: function date_trunc(unknown, unknown) is not unique\n    errors: [{ messageId: \"invalidQuery\" }], // Should have 1 error but had 0 (passes on main)\n  },\n  {\n    name: \"should report a text without a type\",\n    options: withConnection(),\n    code: toSource('dataSource.query<{ id: number }[]>(\"SELECT id FROM member WHERE $1 IS NULL OR name = $1\", [\"x\"]);'),\n    // PostgreSQL: could not determine data type of parameter $1\n    errors: [{ messageId: \"invalidQuery\" }], // Should have 1 error but had 0 (passes on main)\n  },\n  {\n    name: \"should report a value the query never uses\",\n    options: withConnection(),\n    code: toSource('dataSource.query(\"UPDATE member SET name = $2\", [\"a\", \"b\"]);'),\n    // PostgreSQL: could not determine data type of parameter $1\n    errors: [{ messageId: \"invalidQuery\" }], // Should have 1 error but had 0 (passes on main)\n  },\n],\n```",
+      "rule": "",
+      "commentId": 5064312165
+    },
+    {
+      "number": 3,
+      "severity": "moderate",
+      "title": "The type of an optional value isn't checked",
+      "path": "packages/eslint-plugin/src/adapters/text-query.ts",
+      "line": 83,
+      "body": "A value of type `string | undefined`, such as an optional field, is treated as unknown, so `WHERE id = $1` accepts it for an `integer` column, while `string | null` is reported. The description leaves out only types SafeQL doesn't know, such as an object or `any`. `isPresent: true` here fixes it, and the plugin's tests still pass with it.",
+      "proof": "```ts\n{\n  name: \"should report an optional value whose type its column does not take\",\n  options: withConnection(),\n  code: toSource(dedent`\n    declare const name: string | undefined;\n    dataSource.query(\"DELETE FROM member WHERE id = $1\", [name]);\n  `),\n  errors: [{ messageId: \"invalidQuery\" }], // Should have 1 error but had 0\n},\n```",
+      "rule": "",
+      "commentId": 5064312174
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 431,
+    "turns": 30,
+    "cost": 1.1524155,
+    "inputTokens": 2143055,
+    "outputTokens": 34466
+  }
+}

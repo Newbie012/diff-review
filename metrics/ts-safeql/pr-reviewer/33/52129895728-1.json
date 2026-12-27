@@ -1,0 +1,34 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 33,
+  "title": "docs: make the README short, and move the details to a guide",
+  "sha": "e1e7445d3cac9444aa76f370e2bf731100e14502",
+  "mode": "learn",
+  "status": "done",
+  "trigger": "learn",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-27T15:25:45Z",
+  "finishedAt": "2026-12-27T15:27:51.562Z",
+  "openedAt": "2026-12-27T15:17:50Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": null,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 3,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 63,
+    "turns": 7,
+    "cost": 0.8380016999999998,
+    "inputTokens": 1610465,
+    "outputTokens": 22072,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 901,
+  "title": "feat(plugin-typeorm): expect the rows and their count from an update or delete",
+  "sha": "0f4580be8968a6fb4a9eda56cf945f79e9fdd607",
+  "mode": "review",
+  "status": "done",
+  "finishedAt": "2026-12-27T03:19:24.210Z",
+  "score": 4,
+  "findings": [
+    {
+      "number": 6,
+      "severity": "nitpick",
+      "title": "The changeset promises more than generic types get",
+      "path": ".changeset/tuple-result-types.md",
+      "line": 5,
+      "body": "\"Every way to write the same type\" doesn't hold when the `transform` has a generic type, such as `[{type}[], Map<string, number>]`. Only the exact text passes then: named parts or an alias of the same tuple are reported, and the autofix clears it. Naming what works, another field order and named parts of a tuple like `[{type}[], number]`, keeps the note true.",
+      "proof": "```ts\n{\n  name: \"transform: tuple with a generic type, held in an alias\",\n  options: withConnection(connections.base, {\n    targets: [{ tag: \"sql\", transform: \"[{type}[], Map<string, number>]\" }],\n  }),\n  code: \"type Result = [{ id: number }[], Map<string, number>]; sql<Result>`select id from member`\",\n  // Should have no errors but had 1:\n  // - [{ id: number }[], Map]\n  // + [{ id: number }[], Map<string, number>]\n},\n```",
+      "rule": "",
+      "commentId": 5064240992
+    }
+  ],
+  "resolved": [
+    5
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 60,
+    "turns": 4,
+    "cost": 1.6604368999999999,
+    "inputTokens": 3717907,
+    "outputTokens": 50462
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 34,
+  "title": "feat: let setup only create the app, and start the server from one file",
+  "sha": "281c9c0d1bcff2b7577c359dfe773c0e3fcad650",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-27T15:27:47Z",
+  "finishedAt": "2026-12-27T15:31:08.059Z",
+  "openedAt": "2026-12-27T15:18:39Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 4,
+      "severity": "moderate",
+      "title": "Setup sends an empty key and says it's ready",
+      "path": "setup/index.ts",
+      "line": 16,
+      "body": "When `secrets.env` has no usable `APP_PRIVATE_KEY`, setup still hands it to `gh secret set` and says \"The app is ready\". This happens when `key.pem` has another name, because the docs' command then writes an empty `APP_PRIVATE_KEY=`. When moving a live app, that can replace the workflow's working key, so stop before the first `gh` call when the client ID is missing or `createPrivateKey` can't read the key.",
+      "proof": "```sh\n# secrets.env has the other four secrets, and key.pem isn't there\nopenssl pkcs8 -topk8 -nocrypt -in key.pem | awk 'BEGIN { printf \"\\nAPP_PRIVATE_KEY=\" } { printf \"%s\\\\n\", $0 } END { print \"\" }' >> secrets.env\ntail -1 secrets.env\n# APP_PRIVATE_KEY=\n\nnode setup/index.ts # with a gh that writes down its calls\n# The app is ready, and secrets.env has the secrets for its server.\n# gh secret set APP_PRIVATE_KEY -R acme/copy\n# stdin: (empty)\n```",
+      "rule": "",
+      "commentId": 5067048165
+    },
+    {
+      "number": 5,
+      "severity": "moderate",
+      "title": "The install link can open someone else's app",
+      "path": "setup/index.ts",
+      "line": 28,
+      "body": "GitHub lets a person change the name while creating the app, for example because `reviewer` is taken. Setup used to print the address that GitHub returned, but now builds it from `name` in `app.json`, so the link opens the app that already has that name. Ask GitHub for the app with its key (`GET /app`), print its `html_url`, and say so when its name differs from `app.json`.",
+      "proof": "```sh\n# app.json has \"name\": \"reviewer\", and GitHub answers with\n# html_url: \"https://github.com/apps/acme-reviewer\"\nnode setup/index.ts\n# Then choose the app's repositories, with acme/copy among them:\n# https://github.com/apps/reviewer/installations/new\n```",
+      "rule": "",
+      "commentId": 5067048167
+    }
+  ],
+  "resolved": [
+    1,
+    2,
+    3
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 107,
+    "turns": 7,
+    "cost": 0.7177781999999999,
+    "inputTokens": 995991,
+    "outputTokens": 19803,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}

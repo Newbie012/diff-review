@@ -1,0 +1,15 @@
+{
+  "defaults": {
+    "reviewEveryPull": false,
+    "maxCodeLines": 500,
+    "maxReviews": 10,
+    "tone": "Dry and brief. No jokes."
+  },
+  "repositories": {},
+  "optedIn": [
+    {
+      "login": "Newbie012",
+      "id": 10504365
+    }
+  ]
+}

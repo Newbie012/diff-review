@@ -1,0 +1,47 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 53,
+  "title": "feat: load the rings from the home repository by default",
+  "sha": "7838aaf0e4f6d8ed28a0b8c25a19bce200a554cd",
+  "engine": "176298542b56b816943e3fd45be836716eb1976b",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "diff-review[bot]",
+  "startedAt": "2026-12-27T22:30:45Z",
+  "finishedAt": "2026-12-27T22:34:07.325Z",
+  "openedAt": "2026-12-27T22:30:19Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 4,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "nitpick",
+      "title": "The guide rules out rings in another private repository",
+      "path": "engine/docs/set-up.md",
+      "line": 22,
+      "body": "The old text said that a copy of the rings \"may also be in a private repository on GitHub that everyone who reads the PRs can read\". Now an address \"has to be public\", so an organization that keeps its home repository closed to most developers would publish the pictures for nothing, or see none. Keep the exception after the sentence about `rings`: \"That copy may also be in another private repository on GitHub that everyone who reads the PRs can open.\"",
+      "proof": "",
+      "rule": "",
+      "commentId": 5068827943
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 110,
+    "turns": 15,
+    "cost": 0.43200829999999996,
+    "inputTokens": 462977,
+    "outputTokens": 7402,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}

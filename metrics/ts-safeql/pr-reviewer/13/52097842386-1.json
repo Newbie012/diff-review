@@ -1,0 +1,24 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 13,
+  "title": "refactor: follow the lint rules in the server and the scripts",
+  "sha": "ff4fa603fd4fee26a877d9c97f9a363dbd5505aa",
+  "mode": "learn",
+  "status": "done",
+  "finishedAt": "2026-12-27T10:55:46.916Z",
+  "score": null,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 9,
+    "turns": 4,
+    "cost": 0.3868494,
+    "inputTokens": 562098,
+    "outputTokens": 5667
+  }
+}

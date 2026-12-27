@@ -1,0 +1,24 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 12,
+  "title": "test: make the driver one class with one way to name things",
+  "sha": "5a796a0353ca80321315532499294140eea75ea5",
+  "mode": "learn",
+  "status": "done",
+  "finishedAt": "2026-12-27T10:49:42.571Z",
+  "score": null,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 12,
+    "turns": 4,
+    "cost": 0.5875346,
+    "inputTokens": 765166,
+    "outputTokens": 8177
+  }
+}

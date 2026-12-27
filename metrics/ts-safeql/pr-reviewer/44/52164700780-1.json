@@ -1,0 +1,37 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 44,
+  "title": "feat: let an organization turn off the memory of people",
+  "sha": "62ecc1e5a3680e97a6fc32dabb22178d580e9559",
+  "engine": "aa54707c8bfb35c1de0a259216f05a6922b6e56b",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-27T20:09:56Z",
+  "finishedAt": "2026-12-27T20:12:50.013Z",
+  "openedAt": "2026-12-27T19:52:30Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 5,
+  "findings": [],
+  "resolved": [
+    2
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 91,
+    "turns": 4,
+    "cost": 0.6734289999999999,
+    "inputTokens": 1256689,
+    "outputTokens": 15482,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}

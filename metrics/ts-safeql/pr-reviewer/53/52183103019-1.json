@@ -1,0 +1,35 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 53,
+  "title": "feat: load the rings from the home repository by default",
+  "sha": "6288144435cc5466b771f7c2f9edfa0b7783d883",
+  "engine": "ebc99787e25d3b111817106d7699b63d412f892e",
+  "mode": "learn",
+  "status": "done",
+  "trigger": "learn",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-27T22:44:38Z",
+  "finishedAt": "2026-12-27T22:47:01.227Z",
+  "openedAt": "2026-12-27T22:30:19Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": null,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 1,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 67,
+    "turns": 5,
+    "cost": 0.7028395000000001,
+    "inputTokens": 1223568,
+    "outputTokens": 18318,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}

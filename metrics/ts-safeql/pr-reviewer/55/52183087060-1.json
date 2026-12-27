@@ -1,0 +1,69 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 55,
+  "title": "feat: choose which files count for the size of a PR, and limit tests on their own",
+  "sha": "51bc3dd80a4484b51e61cf21cd1f642faf1f65c0",
+  "engine": "ef6444334400c867cfad28c63fbc0fd24f123e21",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-27T22:44:33Z",
+  "finishedAt": "2026-12-27T22:51:37.048Z",
+  "openedAt": "2026-12-27T22:40:23Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "moderate",
+      "title": "A folder without a closing slash still counts",
+      "path": "engine/src/review/file-patterns.ts",
+      "line": 34,
+      "body": "The guide says the lists work like in `.gitignore`, but `src/api`, `/src/api` and `src/*` don't match the files inside those folders, so a PR with 501 generated lines there is still rejected. A line such as `!shoe.ts` after `*.ts` does nothing either. For the lists, end the pattern with `(?:/.*)?` when it has no closing slash, but not for `.gitattributes`, where git doesn't do this; support `!` or say in the guide that it doesn't work.",
+      "proof": "```ts\nit(\"should not count a folder without a closing slash\", async ({ driver }) => {\n  const files = [{ filename: \"src/api/shoe.ts\", additions: 501, deletions: 0, status: \"added\" }];\n  const pull = driver.createPull({ labeledBy: driver.admin, files });\n  const changes = { uncountedFiles: [\"src/api\"] };\n  driver.setSettings({ repository: pull.repository, changes });\n\n  const { outputs } = await driver.startRun({ trigger: \"review\", pull });\n\n  expect(outputs.mode).toBe(\"review\"); // \"rejected\"\n});\n```",
+      "rule": "",
+      "commentId": 5068899946
+    },
+    {
+      "number": 2,
+      "severity": "nitpick",
+      "title": "No test notices when folders or the second list break",
+      "path": "engine/test/dashboard/settings.spec.ts",
+      "line": 24,
+      "body": "The description promises tests for both lists, but all of them still pass when `test/` no longer matches the files in that folder, or when the server drops `uncountedFiles` on save. The only test file in the size tests is `test/shoe.spec.ts`, which `*.spec.*` matches too. Add a file such as `test/shoe.ts` there, and fill in \"Files that don't count\" in this test.",
+      "proof": "```sh\n# in a copy: folders in the lists match nothing\nsed -i 's/path.endsWith(\"\\/\") ? \"\\.\\*\" : \"\"/\"\"/' src/review/file-patterns.ts\nnpx vitest run test/review/start.spec.ts src/settings test/dashboard/settings.spec.ts test/server/settings.spec.ts\n# Tests  68 passed (68)\n\n# in a copy: the server drops the second list\nsed -i '/uncountedFiles: readPatterns/d' src/settings/settings.ts\nnpx vitest run test/review/start.spec.ts src/settings test/dashboard/settings.spec.ts test/server/settings.spec.ts\n# Tests  68 passed (68)\n```",
+      "rule": "",
+      "commentId": 5068899949
+    },
+    {
+      "number": 3,
+      "severity": "nitpick",
+      "title": "The guide still says that tests don't count",
+      "path": "engine/docs/guide.md",
+      "line": 55,
+      "body": "Line 12 of this page still says \"Tests, docs and deleted files don't count\" under what stops a review. With `maxTestLines` set to 800, a PR with 900 lines of tests is rejected, and a repository can now count docs too. Say there that these are the first values, and link to the settings.",
+      "proof": "",
+      "rule": "",
+      "commentId": 5068899952
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 316,
+    "turns": 15,
+    "cost": 0.5569062,
+    "inputTokens": 623066,
+    "outputTokens": 12956,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}

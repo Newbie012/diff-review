@@ -1,0 +1,50 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 904,
+  "title": "feat(plugin-typeorm): run TypeORM migrations",
+  "sha": "0f3af6cfee7777859ab833eda32455bc56574f8d",
+  "mode": "review",
+  "status": "done",
+  "finishedAt": "2026-12-27T04:53:51.711Z",
+  "score": 3,
+  "findings": [
+    {
+      "number": 12,
+      "severity": "moderate",
+      "title": "Extension types in capitals are not found",
+      "path": "packages/plugins/typeorm/src/migrate.ts",
+      "line": 23,
+      "body": "A migration written by hand often has `email CITEXT NOT NULL` or `UUID_GENERATE_V4()`. Only lowercase names match, so the extension isn't added and every query gets an error; this worked before the last push. An `i` flag on these patterns fixes it.",
+      "proof": "```ts\nit(\"should add an extension for a type in capitals\", async () => {\n  writeFile(\"a.ts\", toMigration(\"CreateMember1700000000000\", \"CREATE TABLE member (email CITEXT NOT NULL)\"));\n\n  await runMigrations(); // TypeORM migration failed (in \"CreateMember1700000000000\"): type \"citext\" does not exist\n});\n```",
+      "rule": "",
+      "commentId": 5064553607
+    },
+    {
+      "number": 13,
+      "severity": "moderate",
+      "title": "Extensions used outside the up method are missed",
+      "path": "packages/plugins/typeorm/src/migrate.ts",
+      "line": 96,
+      "body": "Only the text of `up` is searched, so SQL in a `const` or a `new Table({ … generationStrategy: \"uuid\" })` in a class property doesn't get its extension, and every query gets an error. This also worked before the last push. Keeping the old retry on a missing extension, next to this search, fixes both in migrations with a transaction.",
+      "proof": "```ts\nit(\"should add an extension for a table defined outside of up\", async () => {\n  writeFile(\"a.ts\", `import { Table } from \"typeorm\";\n  export class CreateMember1700000000000 {\n    table = new Table({ name: \"member\", columns: [\n      { name: \"id\", type: \"uuid\", isPrimary: true, isGenerated: true, generationStrategy: \"uuid\" },\n    ] });\n    async up(queryRunner) { await queryRunner.createTable(this.table); }\n  }`);\n\n  await runMigrations(); // TypeORM migration failed (in \"CreateMember1700000000000\"): function uuid_generate_v4() does not exist\n});\n```",
+      "rule": "",
+      "commentId": 5064553609
+    }
+  ],
+  "resolved": [
+    10,
+    11
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 69,
+    "turns": 6,
+    "cost": 1.5597151,
+    "inputTokens": 3533895,
+    "outputTokens": 50856
+  }
+}

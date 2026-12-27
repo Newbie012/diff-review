@@ -1,0 +1,24 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 10,
+  "title": "test: use one TestDriver and a glossary",
+  "sha": "93927d27469498f4c58ba4eb7b8fb34c46a06a2c",
+  "mode": "learn",
+  "status": "done",
+  "finishedAt": "2026-12-27T10:48:26.698Z",
+  "score": null,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 13,
+    "turns": 4,
+    "cost": 0.9810955000000001,
+    "inputTokens": 1396749,
+    "outputTokens": 15161
+  }
+}

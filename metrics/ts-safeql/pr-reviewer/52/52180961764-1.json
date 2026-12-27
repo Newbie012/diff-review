@@ -1,0 +1,37 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 52,
+  "title": "feat: the title as one picture, with a button at the top right",
+  "sha": "38a457f293e35266a1c32f7389f72205817a0f8c",
+  "engine": "4f61e498527c31c51a94d1b69f67f68ecb9a653e",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-27T22:26:10Z",
+  "finishedAt": "2026-12-27T22:27:53.568Z",
+  "openedAt": "2026-12-27T22:13:42Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 5,
+  "findings": [],
+  "resolved": [
+    4
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 14,
+    "turns": 4,
+    "cost": 0.7426649000000002,
+    "inputTokens": 1483739,
+    "outputTokens": 14424,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}

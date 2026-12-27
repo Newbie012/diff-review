@@ -1,0 +1,47 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 899,
+  "title": "fix(eslint-plugin): build the shadow database once for all ESLint threads and processes",
+  "sha": "7ca44aa5c8493a3c98b629307397628e2f54ca10",
+  "mode": "review",
+  "status": "done",
+  "finishedAt": "2026-12-27T01:51:02.878Z",
+  "score": 3,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "moderate",
+      "title": "Two ESLint processes still drop each other's database with a plugin",
+      "path": "packages/eslint-plugin/src/utils/connections.ts",
+      "line": 194,
+      "body": "The lock ends when the build is done, not when the run is done. With the Kysely plugin, the second process then sees another process's hash and drops the database while the first still checks files, so correct queries are reported as `relation \"person\" does not exist`. The description says two processes at once now work, and its example is a project where a plugin runs the migrations.",
+      "proof": "```bash\ncd demos/plugin-kysely\nnpx eslint src & npx eslint src; wait\n# 10:77  error  Invalid Query: relation \"person\" does not exist\n# 13:10  error  Internal error: database \"safeql_plugin_kysely_bcb1191c\" does not exist\n# one run alone reports nothing\n```",
+      "rule": "",
+      "commentId": 5063952037
+    },
+    {
+      "number": 2,
+      "severity": "moderate",
+      "title": "Waiting threads fail when the build outlasts `statement_timeout`",
+      "path": "packages/eslint-plugin/src/utils/connections.ts",
+      "line": 262,
+      "body": "Waiting for the lock is one statement, so the server's `statement_timeout` also limits the wait. With a timeout of 1s and two migrations of 0.7s, the build works, but the thread that waits for it fails with `canceling statement due to statement timeout`. Turn off `statement_timeout` and `lock_timeout` on this admin connection before taking the lock; the migrations use their own connection and keep theirs.",
+      "proof": "```ts\nit(\"should wait for a build that takes longer than the statement timeout\", async () => {\n  const migrationsDir = writeMigrations({ \"1.sql\": \"SELECT pg_sleep(0.7)\", \"2.sql\": \"SELECT pg_sleep(0.7)\" });\n  const connection = buildMigrationsConnection(migrationsDir);\n  const connectionUrl = `${connection.connectionUrl}?statement_timeout=1000`;\n  const request = buildWorkerRequest(projectDir(), { ...connection, connectionUrl });\n  const openers = [new ConnectionOpener(), new ConnectionOpener()];\n\n  await Promise.all(openers.map((opener) => opener.open(request)));\n  // Error: Database initialization failed (canceling statement due to statement timeout)\n});\n```",
+      "rule": "",
+      "commentId": 5063952038
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 556,
+    "turns": 24,
+    "cost": 0.6687730999999999,
+    "inputTokens": 1125851,
+    "outputTokens": 18535
+  }
+}

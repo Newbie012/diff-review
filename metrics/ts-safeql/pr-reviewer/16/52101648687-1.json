@@ -1,0 +1,24 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 16,
+  "title": "feat: let approved people in, with the role that GitHub gives them",
+  "sha": "ed1a33db6f6273ad7d32a5846b4e78221dc9f299",
+  "mode": "learn",
+  "status": "done",
+  "finishedAt": "2026-12-27T11:30:05.001Z",
+  "score": null,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 4,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 30,
+    "turns": 3,
+    "cost": 1.2645033000000003,
+    "inputTokens": 2886858,
+    "outputTokens": 28793
+  }
+}

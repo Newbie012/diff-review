@@ -1,0 +1,69 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 27,
+  "title": "feat: run the dashboard and its server on Node",
+  "sha": "e68292d2aeca21a5708cf7b53f5c498254f6cbff",
+  "mode": "review",
+  "status": "done",
+  "finishedAt": "2026-12-27T14:04:06.605Z",
+  "score": 3,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "moderate",
+      "title": "People can keep the old dashboard after an update",
+      "path": "worker/node.ts",
+      "line": 31,
+      "body": "`index.html` is sent with `last-modified` but without `cache-control`, so a browser may guess how long to keep it, often a tenth of the file's age. With an image that was built 10 days ago, that is about a day in which someone still opens the old page and its old code against the new server. Cloudflare sends `public, max-age=0, must-revalidate` here; `onFound: (_, c) => c.header(\"cache-control\", \"no-cache\")` on this `serveStatic` does the same job.",
+      "proof": "```ts\nit(\"should let the browser check for a new page after an update\", async () => {\n  await using server = new NodeServer(secrets);\n  const port = await server[\"findPort\"]();\n  const headers = { host: new URL(appInfo.site).host };\n  const [page] = await once(request({ port, headers }).end(), \"response\");\n  expect(page.headers[\"cache-control\"]).toContain(\"max-age=0\"); // undefined\n});\n```",
+      "rule": "",
+      "commentId": 5066661741
+    },
+    {
+      "number": 2,
+      "severity": "moderate",
+      "title": "Without the Worker, no review starts",
+      "path": "README.md",
+      "line": 102,
+      "body": "`pnpm run setup` points the app's webhook at the Worker's `workers.dev` address, and this section doesn't say to change it. Someone who follows it and has no Worker gets a dashboard that opens, but GitHub's events never reach this server, so new PRs, pushes and tags start nothing. Add that the webhook URL of the app has to be the address in `site`, and how to create the app without `pnpm run setup`, which always deploys a Worker.",
+      "proof": "",
+      "rule": "",
+      "commentId": 5066661746
+    },
+    {
+      "number": 3,
+      "severity": "nitpick",
+      "title": "An unused open connection keeps the server from stopping",
+      "path": "worker/node.ts",
+      "line": 41,
+      "body": "`close()` waits for a connection that was opened but has sent nothing yet, such as a spare one from a browser or a proxy. The server was still running 15 seconds after `SIGTERM`, so Docker waits its 10 seconds and then kills it, while the description says that it stops at once. Calling `closeAllConnections()` a few seconds after `close()` puts an end to it and leaves running requests time to finish.",
+      "proof": "```ts\nit(\"should stop while a connection is open that sent nothing\", async () => {\n  await using server = new NodeServer(secrets);\n  const socket = connect(Number(await server[\"findPort\"]()), \"127.0.0.1\");\n  await once(socket, \"connect\");\n  await new Promise((resolve) => setTimeout(resolve, 300));\n  expect(await server.stop()).toBe(0); // Test timed out in 15000ms.\n}, 15_000);\n```",
+      "rule": "",
+      "commentId": 5066661748
+    },
+    {
+      "number": 4,
+      "severity": "nitpick",
+      "title": "The glossary doesn't know the image or its tests",
+      "path": "README.md",
+      "line": 95,
+      "body": "The glossary asks to add a new word there first, and \"image\" isn't in it. Its part about the tests also names each folder and where it runs, but not `test/node/`, which starts the real server as its own process.",
+      "proof": "",
+      "rule": "GLOSSARY.md",
+      "commentId": 5066661749
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 192,
+    "turns": 22,
+    "cost": 0.5876200000000001,
+    "inputTokens": 745087,
+    "outputTokens": 14491
+  }
+}

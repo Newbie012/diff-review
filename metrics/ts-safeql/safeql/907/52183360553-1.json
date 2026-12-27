@@ -1,0 +1,80 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 907,
+  "title": "feat(engine): type JSON merged with || or trimmed with - and #-",
+  "sha": "38e761cbdba98abbe8dcfbfd532b4ce56ab62a2c",
+  "engine": "ebc99787e25d3b111817106d7699b63d412f892e",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "diff-review[bot]",
+  "startedAt": "2026-12-27T22:46:55Z",
+  "finishedAt": "2026-12-27T22:56:26.637Z",
+  "openedAt": "2026-12-27T22:46:30Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "moderate",
+      "title": "`to_jsonb(t.*) - 'id'` is typed `| null` but never null",
+      "path": "packages/engine/src/core/json.ts",
+      "line": 196,
+      "body": "`to_jsonb(t.*)` is non-null, but removing a key or merging it adds `| null`, so a correct annotation is now reported. On `main` the `any` hid this, and `to_jsonb(t)` without the star works. The shape now comes from the operands, but the nullability still comes from the general operator rule, which doesn't know `t.*`; resolve the operands with `resolveNullability` of this class.",
+      "proof": "```ts\n{\n  name: \"to_jsonb of a starred row minus a key\",\n  options: withConnection(connections.withTag),\n  code: \"sql<{ t: { name: string } }>`select to_jsonb(t.*) - 'id' as t from team t`\",\n  // Type annotation doesn't match the query\n  // fix: <{ t: { name: string } | null }>\n}\n```",
+      "rule": "",
+      "commentId": 5068919320
+    },
+    {
+      "number": 2,
+      "severity": "moderate",
+      "title": "A `jsonb` override is ignored after merging a schema column",
+      "path": "packages/engine/src/core/json.ts",
+      "line": 545,
+      "body": "With `overrides.types: { jsonb: \"Json\" }`, `profile || …` and `profile - 'name'` on a column with a JSON Schema were `Json` on `main`, and now get the type of the schema. The docs say that overrides win over the schema, and `coalesce(profile, '{}')` still gives `Json`. Give the new shape the `from` of its `jsonb` type when an operand is stored, as `listResults` does; for `||` that brings `Json` back.",
+      "proof": "```sql\n--# options {\"overrides\":{\"types\":{\"jsonb\":\"Json\"}}}\n\nSELECT coalesce(profile, '{}') AS doc FROM member\n--> { doc: Json }\n\nSELECT profile || jsonb_build_object('age', 1) AS doc FROM member\n--> { doc: Json }   -- { doc: { name: string; age: number } }\n\nSELECT profile - 'name' AS doc FROM member\n--> { doc: Json }   -- { doc: { age?: number } }\n```",
+      "rule": "",
+      "commentId": 5068919324
+    },
+    {
+      "number": 3,
+      "severity": "nitpick",
+      "title": "No test notices when a changed object forgets its hidden keys",
+      "path": "packages/engine/src/core/json.ts",
+      "line": 1047,
+      "body": "Dropping `open` here, in `removeKeys`, or the `patternProperties` check in `json-schema.ts` leaves every JSON operator, aggregate and merged-schema case with the same result. Without them, `jsonb_build_object('id', id) || (profile - 'name')` would be typed `id: number`, although a hidden `id` can replace it. Add that case, one with `(profile || …)` on the right, and one with `patternProperties`.",
+      "proof": "```ts\nreturn { kind: \"object\", fields }; // was: fields, open: left.open\n// -t \"safeql/json-(op|agg)\": 163 passed\n// queries of merged-columns-with-a-schema: same types\n```",
+      "rule": "CONTRIBUTING.md",
+      "commentId": 5068919330
+    },
+    {
+      "number": 4,
+      "severity": "nitpick",
+      "title": "The docs still say `additionalProperties` is not read",
+      "path": "packages/engine/src/core/json-schema.ts",
+      "line": 177,
+      "body": "`docs/api/index.md` (line 592) says \"`additionalProperties` is not read\", but it now decides whether `jsonb_build_object(…) || theme` is typed or `any`. Someone who gets `any` there can't find out that `\"additionalProperties\": false` solves it. Say in that list that it counts when the column is on the right side of `||`.",
+      "proof": "",
+      "rule": "",
+      "commentId": 5068919332
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 333,
+    "turns": 31,
+    "cost": 0.9304884999999999,
+    "inputTokens": 1440539,
+    "outputTokens": 27422,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}

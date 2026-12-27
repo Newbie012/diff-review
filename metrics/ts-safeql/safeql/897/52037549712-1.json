@@ -1,0 +1,24 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 897,
+  "title": "fix(eslint-plugin): apply skipTypeAnnotations only to the tag it is set on",
+  "sha": "6f628848c11fdef0bab975b40b7378853f2d8103",
+  "mode": "learn",
+  "status": "done",
+  "finishedAt": "2026-12-27T01:24:59.533Z",
+  "score": null,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 4,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 30,
+    "turns": 4,
+    "cost": 1.9416322000000001,
+    "inputTokens": 3602347,
+    "outputTokens": 32659
+  }
+}

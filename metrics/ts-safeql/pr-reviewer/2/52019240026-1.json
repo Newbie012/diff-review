@@ -1,0 +1,38 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 2,
+  "title": "feat: show the slowest review",
+  "sha": "7b4af5d83134c10368ab78d9284f676839f96427",
+  "mode": "review",
+  "status": "done",
+  "finishedAt": "2026-12-26T22:39:54.485Z",
+  "score": 3,
+  "findings": [
+    {
+      "number": 4,
+      "severity": "moderate",
+      "title": "A type error in the test fails `pnpm check`",
+      "path": "metrics-report/test/report.spec.ts",
+      "line": 28,
+      "body": "`review` is typed as `RunMetrics`, so `review.usage` can be `null`, and spreading it makes `turns`, `cost` and the token counts optional. `tsc` rejects that, so `pnpm check` stops before it runs the tests. This passes: `usage: review.usage && { ...review.usage, seconds: 240 }`.",
+      "proof": "`npx tsc` exits with 2, and with 0 after the fix above:\n\n`metrics-report/test/report.spec.ts(28,9): error TS2322: Type '{ turns?: number | undefined; ... seconds: number; }' is not assignable to type 'Usage'.`",
+      "rule": "README.md",
+      "commentId": 5063180410
+    }
+  ],
+  "resolved": [
+    3
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 31,
+    "turns": 5,
+    "cost": 0.45829329999999996,
+    "inputTokens": 860312,
+    "outputTokens": 6844
+  }
+}

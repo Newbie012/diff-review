@@ -1,0 +1,26 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 899,
+  "title": "fix(eslint-plugin): build the shadow database once for all ESLint threads",
+  "sha": "0d6cf412e4d1cb61317a23ba17d507e9608c62d3",
+  "mode": "review",
+  "status": "done",
+  "finishedAt": "2026-12-27T02:00:32.403Z",
+  "score": 5,
+  "findings": [],
+  "resolved": [
+    3
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 58,
+    "turns": 4,
+    "cost": 0.9393655999999998,
+    "inputTokens": 2067064,
+    "outputTokens": 23772
+  }
+}

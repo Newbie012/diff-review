@@ -1,0 +1,24 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 904,
+  "title": "feat(plugin-typeorm): run TypeORM migrations",
+  "sha": "d7ec2955c7b6eb17ff1bbd882172e12ff032e175",
+  "mode": "learn",
+  "status": "done",
+  "finishedAt": "2026-12-27T05:15:38.465Z",
+  "score": null,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 11,
+    "declined": 2,
+    "missed": 2
+  },
+  "usage": {
+    "seconds": 83,
+    "turns": 7,
+    "cost": 2.0895578,
+    "inputTokens": 5496344,
+    "outputTokens": 67394
+  }
+}

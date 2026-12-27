@@ -1,0 +1,35 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 43,
+  "title": "feat: answer health checks",
+  "sha": "9ac7ef5129f06f9ab86e25056b07a1c2fe419a7e",
+  "engine": "4c19bc592a30570bfec8246e53a7dbc924deed27",
+  "mode": "learn",
+  "status": "done",
+  "trigger": "learn",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-27T19:59:01Z",
+  "finishedAt": "2026-12-27T20:01:01.846Z",
+  "openedAt": "2026-12-27T19:51:16Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": null,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 1,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 50,
+    "turns": 6,
+    "cost": 0.4896651999999999,
+    "inputTokens": 754839,
+    "outputTokens": 13723,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}

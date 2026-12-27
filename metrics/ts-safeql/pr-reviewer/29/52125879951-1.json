@@ -1,0 +1,33 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 29,
+  "title": "feat: record who and what started a run, and when",
+  "sha": "3789ce18cf4c3d78689199890ba9a830b53e522e",
+  "mode": "learn",
+  "status": "done",
+  "trigger": "learn",
+  "startedAt": "2026-12-27T14:53:38Z",
+  "finishedAt": "2026-12-27T14:55:19.704Z",
+  "openedAt": "2026-12-27T14:41:24Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": null,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 1,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 29,
+    "turns": 4,
+    "cost": 0.7090791999999999,
+    "inputTokens": 1475200,
+    "outputTokens": 14227,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}

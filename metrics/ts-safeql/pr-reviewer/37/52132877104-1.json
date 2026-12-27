@@ -1,0 +1,36 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 37,
+  "title": "refactor: move the shared code to engine/",
+  "sha": "aef3861828c8a384649f9e95d708ff0deac233a4",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-27T15:50:14Z",
+  "finishedAt": "2026-12-27T15:52:00.911Z",
+  "openedAt": "2026-12-27T15:41:25Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 5,
+  "findings": [],
+  "resolved": [
+    1
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 14,
+    "turns": 5,
+    "cost": 0.6268776000000001,
+    "inputTokens": 1120409,
+    "outputTokens": 11480,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}

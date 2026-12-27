@@ -1,0 +1,68 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 39,
+  "title": "fix: learn again when the memory changed in the meantime",
+  "sha": "7fe3f6499e8658cfdb6ad416ceed6e4c850794c5",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "diff-review[bot]",
+  "startedAt": "2026-12-27T16:11:38Z",
+  "finishedAt": "2026-12-27T16:16:25.660Z",
+  "openedAt": "2026-12-27T16:11:14Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "moderate",
+      "title": "Each extra try counts the same findings again",
+      "path": "engine/src/review/save-memory.ts",
+      "line": 62,
+      "body": "A run that starts again still saves its metrics as `done`, with its `outcome`, and the next run saves the same outcome again. `METRICS.md` and the dashboard add up all runs, so a PR with 4 fixed findings shows 8 after one extra try, and up to 20 after five. Save an empty `outcome` for a run that starts again, but keep its cost.",
+      "proof": "```ts\nit(\"should count what became of the findings once\", async ({ driver }) => {\n  driver.createMemory({ about: \"acme/shop\", text: \"- An old rule.\\n\" });\n  const pull = driver.createPull({ author: driver.admin, labeledBy: driver.admin });\n  const run = await driver.startRun({ trigger: \"learn\", pull });\n  driver.createMemory({ about: \"acme/shop\", text: \"- By an admin.\\n\" });\n  const outcome = { fixed: 4, declined: 1, missed: 2 };\n  const answer = { memory: { ...nothing, repository: rule }, outcome };\n\n  await driver.finishRun({ run, answer });\n  await driver.runNextWorkflow({ answer });\n  const metrics = await driver.listMetrics();\n\n  const fixed = metrics.reduce((total, run) => total + run.outcome.fixed, 0);\n  expect(fixed).toBe(4); // 8\n});\n```",
+      "rule": "",
+      "commentId": 5067247747
+    },
+    {
+      "number": 2,
+      "severity": "moderate",
+      "title": "The next try can overwrite the other PR's lesson",
+      "path": "engine/src/review/save-memory.ts",
+      "line": 66,
+      "body": "The new run restores the session of the failed try from the cache and gets the same prompt, so Claude still has the old memory and its own finished answer in front of it. Nothing says that the save failed or that the files changed. If it repeats that answer, the save succeeds with the newest `sha` and removes the other PR's lesson. When `earlier-tries` isn't 0, start without `--resume`, or say in the prompt that nothing was saved and the memory must be read again.",
+      "proof": "",
+      "rule": "",
+      "commentId": 5067247752
+    },
+    {
+      "number": 3,
+      "severity": "nitpick",
+      "title": "No test notices when it gives up too early",
+      "path": "engine/test/review/learn.spec.ts",
+      "line": 120,
+      "body": "The test starts at `earlierTries: 4`, so it only notices a limit above five. With `MAX_TRIES = 2`, all tests for learning still pass, although the description promises five tries. Add a case with `earlierTries: 3` that expects one more run.",
+      "proof": "```sh\nsed -i 's/MAX_TRIES = 5/MAX_TRIES = 2/' src/review/save-memory.ts\nnpx vitest run --project review test/review/learn.spec.ts\n# Tests  15 passed (15)\n```",
+      "rule": "",
+      "commentId": 5067247760
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 190,
+    "turns": 17,
+    "cost": 0.5541246,
+    "inputTokens": 792190,
+    "outputTokens": 11315,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}

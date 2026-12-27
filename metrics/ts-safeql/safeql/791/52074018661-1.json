@@ -1,0 +1,47 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 791,
+  "title": "fix(engine): type row-wise IS [NOT] DISTINCT FROM as non-null",
+  "sha": "d7712bd9302d41024c76970ac0463288a14789d5",
+  "mode": "review",
+  "status": "done",
+  "finishedAt": "2026-12-27T07:23:15.775Z",
+  "score": 3,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "moderate",
+      "title": "The new test passes without the fix",
+      "path": "packages/engine/test/expr.spec.ts",
+      "line": 127,
+      "body": "With the old condition back in `listFieldPairs`, all five queries are still `nonnull`, because the test catalog has no user-defined `=` operator or cast. Add a case that has one, such as `SELECT (id, last_name) IS NOT DISTINCT FROM (1, NULL) AS same FROM member` in `user-defined-operators.sql`. Check that it fails without the change, and paste that output under \"Failing test\" in the description, a section that is missing now.",
+      "proof": "```sh\n# listFieldPairs with the old condition: if (kind !== \"AEXPR_OP\" || ...)\npnpm --filter @ts-safeql/engine test --run test/expr.spec.ts -t 'row-wise'\n# Tests  1 passed | 11 skipped (12)\n```",
+      "rule": "CONTRIBUTING.md",
+      "commentId": 5065063712
+    },
+    {
+      "number": 2,
+      "severity": "moderate",
+      "title": "No person has confirmed reading and running this change",
+      "path": "packages/engine/src/core/builtins.ts",
+      "line": 954,
+      "body": "The description says the change was written with AI, and the box \"I read every line of this PR, ran it, and can explain it\" is not ticked. PRs that only AI has written and reviewed aren't accepted. Read and run the change, then tick the box yourself.",
+      "proof": "",
+      "rule": "CONTRIBUTING.md",
+      "commentId": 5065063717
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 139,
+    "turns": 88,
+    "cost": 2.169676,
+    "inputTokens": 764607,
+    "outputTokens": 17209
+  }
+}

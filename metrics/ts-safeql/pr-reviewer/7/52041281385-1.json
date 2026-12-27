@@ -1,0 +1,28 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 7,
+  "title": "feat: review a PR from a fork once, when someone asks",
+  "sha": "42743b34c09f05f363a2a2cba8a9e1ad374aa8ea",
+  "mode": "review",
+  "status": "done",
+  "finishedAt": "2026-12-27T02:01:21.896Z",
+  "score": 5,
+  "findings": [],
+  "resolved": [
+    1,
+    2,
+    3
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 43,
+    "turns": 5,
+    "cost": 0.6754699000000001,
+    "inputTokens": 826476,
+    "outputTokens": 19424
+  }
+}

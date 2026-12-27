@@ -1,0 +1,26 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 2,
+  "title": "feat: show the slowest review",
+  "sha": "68306800cd228c3093d1f3dac3391413c0802027",
+  "mode": "review",
+  "status": "done",
+  "finishedAt": "2026-12-26T22:44:00.825Z",
+  "score": 5,
+  "findings": [],
+  "resolved": [
+    4
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 20,
+    "turns": 4,
+    "cost": 0.5247897999999999,
+    "inputTokens": 1182653,
+    "outputTokens": 8183
+  }
+}

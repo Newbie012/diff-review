@@ -1,0 +1,267 @@
+import { describe, expect } from "vitest";
+import { app } from "../fakes/github.ts";
+import { type AccessTestModel, generateFindingTestModel } from "../glossary.ts";
+import { it } from "../test-driver.ts";
+
+const tooBig = [
+  { filename: "src/shoe.ts", additions: 400, deletions: 101, status: "modified" },
+  { filename: "test/shoe.spec.ts", additions: 900, deletions: 0, status: "added" },
+];
+
+const mostlyDeleted = [
+  { filename: "src/shoe.ts", additions: 400, deletions: 100, status: "modified" },
+  { filename: "src/boot.ts", additions: 0, deletions: 900, status: "removed" },
+];
+
+describe("start of a review", () => {
+  it("should show on the PR that it is reviewing", async ({ driver }) => {
+    // ARRANGE
+    const pull = driver.createPull({ labeledBy: driver.admin });
+
+    // ACT
+    await driver.startRun({ trigger: "review", pull });
+    const comment = driver.findMainComment({ pull });
+    const status = driver.findStatus({ pull });
+
+    // ASSERT
+    expect(comment).toMatchObject({ title: "Reviewing", picture: "reading", button: null });
+    expect(comment?.text).toContain("This takes a few minutes.");
+
+    expect(status).toEqual({
+      sha: "abc",
+      name: app.name,
+      state: "pending",
+      description: "Reviewing",
+    });
+  });
+
+  it("should draw the words of a running review next to the ring", async ({ driver }) => {
+    // ARRANGE
+    driver.setLook("rings");
+    const pull = driver.createPull({ labeledBy: driver.admin });
+
+    // ACT
+    await driver.startRun({ trigger: "review", pull });
+    const comment = driver.findMainComment({ pull });
+
+    // ASSERT
+    const words = "Reviewing · This takes a few minutes";
+    expect(comment).toMatchObject({ title: words, picture: "reading", button: null });
+    expect(driver.readRing("reading")).toEqual([words, words]);
+  });
+
+  it("should keep the last score and summary while it reviews a push", async ({ driver }) => {
+    // ARRANGE
+    const pull = driver.createPull({ labeledBy: driver.admin });
+    await driver.reviewPull({ pull, findings: [generateFindingTestModel()] });
+
+    // ACT
+    await driver.startRun({ trigger: "review", pull });
+    const comment = driver.findMainComment({ pull });
+
+    // ASSERT
+    expect(comment?.title).toBe("Reviewing");
+    expect(comment?.text).toContain("The last score was 3/5.");
+    expect(comment?.text).toContain("Sells shoes in the shop.");
+    expect(driver.listComments({ pull })).toHaveLength(1);
+  });
+
+  it("should review a PR that the reviewer labeled, because someone tagged it", async ({
+    driver,
+  }) => {
+    // ARRANGE
+    const pull = driver.createPull({ labeledBy: driver.reviewer });
+
+    // ACT
+    await driver.runWorkflow({ trigger: "review", pull });
+    const status = driver.findStatus({ pull });
+
+    // ASSERT
+    expect(status).toMatchObject({ state: "success", description: "5/5" });
+  });
+
+  it.for<{ access: AccessTestModel; isApproved: boolean; mode: string }>([
+    { access: "write", isApproved: true, mode: "review" },
+    { access: "admin", isApproved: true, mode: "review" },
+    { access: "triage", isApproved: true, mode: "skip" },
+    { access: "admin", isApproved: false, mode: "skip" },
+  ])("should $mode with $access access, approved: $isApproved", async (example, { driver }) => {
+    // ARRANGE
+    const { access, isApproved, mode } = example;
+    const person = driver.createPerson({ login: "dana" });
+    driver.setAccess({ person, repository: "acme/shop", access });
+    const pull = driver.createPull({ labeledBy: person });
+
+    if (isApproved) {
+      driver.createApproval(person);
+    }
+
+    // ACT
+    const { outputs } = await driver.startRun({ trigger: "review", pull });
+
+    // ASSERT
+    expect(outputs.mode).toBe(mode);
+  });
+
+  it("should skip a PR when whoever labeled it has no account anymore", async ({ driver }) => {
+    // ARRANGE
+    const person = driver.createPerson({ login: "dana" });
+    driver.setAccess({ person, repository: "acme/shop", access: "admin" });
+    driver.createApproval(person);
+    const pull = driver.createPull({ labeledBy: person });
+    driver.deletePerson(person);
+
+    // ACT
+    const { outputs, isStarted } = await driver.startRun({ trigger: "review", pull });
+
+    // ASSERT
+    expect(isStarted).toBe(true);
+    expect(outputs.mode).toBe("skip");
+  });
+
+  it("should leave a PR alone that a stranger labeled", async ({ driver }) => {
+    // ARRANGE
+    const stranger = driver.createPerson({ login: "stranger" });
+    const pull = driver.createPull({ labeledBy: stranger });
+
+    // ACT
+    const { conclusion } = await driver.runWorkflow({ trigger: "review", pull });
+    const metrics = await driver.listMetrics();
+
+    // ASSERT
+    expect(conclusion).toBe("success");
+    expect(driver.listComments({ pull })).toEqual([]);
+    expect(driver.listStatuses({ pull })).toEqual([]);
+    expect(metrics).toEqual([]);
+  });
+
+  it("should reject a PR with too much code, without counting its tests", async ({ driver }) => {
+    // ARRANGE
+    const pull = driver.createPull({ labeledBy: driver.admin, files: tooBig });
+
+    // ACT
+    await driver.runWorkflow({ trigger: "review", pull });
+    const comment = driver.findMainComment({ pull });
+    const status = driver.findStatus({ pull });
+
+    // ASSERT
+    expect(comment?.title).toBe("Needs a rethink · 1/5");
+    expect(comment?.text).toContain("This PR is too big to review. It changes 501 lines of code");
+    expect(status).toMatchObject({ state: "failure", description: "1/5: too big (501 lines)" });
+  });
+
+  it("should not count the files that a PR deletes", async ({ driver }) => {
+    // ARRANGE
+    const pull = driver.createPull({ labeledBy: driver.admin, files: mostlyDeleted });
+
+    // ACT
+    const { outputs } = await driver.startRun({ trigger: "review", pull });
+
+    // ASSERT
+    expect(outputs.mode).toBe("review");
+  });
+
+  it("should review a PR first when it gets a comment before that", async ({ driver }) => {
+    // ARRANGE
+    const pull = driver.createPull({ labeledBy: driver.admin });
+
+    // ACT
+    await driver.runWorkflow({ trigger: "reply", pull });
+    const metrics = await driver.listMetrics();
+
+    // ASSERT
+    expect(metrics).toMatchObject([{ mode: "review", status: "done" }]);
+  });
+
+  it("should answer a comment on a PR that is too big for another review", async ({ driver }) => {
+    // ARRANGE
+    const pull = driver.createPull({ labeledBy: driver.admin });
+    await driver.reviewPull({ pull });
+    pull.files = tooBig;
+
+    // ACT
+    await driver.runWorkflow({
+      trigger: "reply",
+      pull,
+      commentedAt: "2999-01-01T00:00:00Z",
+      answer: { answer: "It runs on 17." },
+    });
+
+    const comment = driver.listComments({ pull }).at(-1);
+
+    // ASSERT
+    expect(comment?.text).toBe("It runs on 17.");
+  });
+});
+
+describe("pause", () => {
+  it("should come after too many reviews, and count the pushes it leaves out", async ({
+    driver,
+  }) => {
+    // ARRANGE
+    driver.setSettings({ repository: "acme/shop", changes: { maxReviews: 2 } });
+    const pull = driver.createPull({ labeledBy: driver.admin });
+    await driver.reviewPull({ pull });
+    await driver.reviewPull({ pull, findings: [generateFindingTestModel()] });
+    await driver.runWorkflow({ trigger: "review", pull });
+
+    // ACT
+    await driver.runWorkflow({ trigger: "review", pull });
+    const comment = driver.findMainComment({ pull });
+    const status = driver.findStatus({ pull });
+
+    // ASSERT
+    expect(status).toMatchObject({ state: "pending", description: "Paused after 2 reviews" });
+    expect(comment?.title).toBe("Needs a fix · 3/5");
+
+    expect(comment?.text).toContain(
+      "I stopped after 2 reviews. The last 2 pushes aren't reviewed.",
+    );
+
+    expect(comment?.button).toEqual({
+      label: "Continue",
+      address: `${app.site}/again/acme/shop/7`,
+    });
+  });
+
+  it("should end for as many reviews again once someone presses the button", async ({ driver }) => {
+    // ARRANGE
+    driver.setSettings({ repository: "acme/shop", changes: { maxReviews: 2 } });
+    const pull = driver.createPull({ labeledBy: driver.admin });
+    await driver.reviewPull({ pull });
+    await driver.reviewPull({ pull });
+    await driver.runWorkflow({ trigger: "review", pull });
+
+    // ACT
+    await driver.runWorkflow({ trigger: "again", pull });
+    await driver.runWorkflow({ trigger: "review", pull });
+    const afterTwoMore = driver.findStatus({ pull });
+    await driver.runWorkflow({ trigger: "review", pull });
+    const afterThree = driver.findStatus({ pull });
+
+    // ASSERT
+    expect(afterTwoMore).toMatchObject({ state: "success", description: "5/5" });
+    expect(afterThree).toMatchObject({ state: "pending", description: "Paused after 4 reviews" });
+  });
+
+  it("should go on after an answer", async ({ driver }) => {
+    // ARRANGE
+    driver.setSettings({ repository: "acme/shop", changes: { maxReviews: 1 } });
+    const pull = driver.createPull({ labeledBy: driver.admin });
+    await driver.reviewPull({ pull });
+    await driver.runWorkflow({ trigger: "review", pull });
+
+    // ACT
+    await driver.runWorkflow({
+      trigger: "reply",
+      pull,
+      commentedAt: "2999-01-01T00:00:00Z",
+      answer: { answer: "Yes." },
+    });
+
+    const status = driver.findStatus({ pull });
+
+    // ASSERT
+    expect(status).toMatchObject({ state: "pending", description: "Paused after 1 reviews" });
+  });
+});

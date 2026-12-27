@@ -1,0 +1,58 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 7,
+  "title": "feat: review a PR from a fork once, when someone asks",
+  "sha": "fe9d91f36ad37cfb9a30926f4df92268f78e96fc",
+  "mode": "review",
+  "status": "done",
+  "finishedAt": "2026-12-27T01:54:39.276Z",
+  "score": 3,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "moderate",
+      "title": "Code from a fork can read saved sessions of other reviews",
+      "path": ".github/workflows/review-fork.yml",
+      "line": 116,
+      "body": "`cache-mode: read` stops writes, but the job can still restore any cache of this repository's main branch. `review.yml` saves `~/.claude/projects` there under keys such as `ts-safeql/safeql-894-…`, and those sessions hold the code, comments and memory that earlier reviews read, also from private repositories. The PR's code can take the runner's cache token from memory, since `sudo` needs no password there, so give this job no cache access or keep the sessions out of the cache.",
+      "proof": "",
+      "rule": "",
+      "commentId": 5063964190
+    },
+    {
+      "number": 2,
+      "severity": "moderate",
+      "title": "Tagging the app on a labeled fork PR does nothing",
+      "path": "review/start.ts",
+      "line": 41,
+      "body": "When a fork PR still has the label, for example from before this change, the Worker sends a tag as `reply`, and this line skips it. The person gets 👀 and no review, while the README says that a comment that tags the app counts as asking. Treat `reply` on a labeled fork PR as a request for a review.",
+      "proof": "```ts\nit(\"should review a labeled PR from a fork when someone tags the app\", () => {\n  const run = new ReviewRun({ \"pulls/7\": fork });\n  // The Worker sends \"reply\" for a tag on a PR that has the label.\n  const { mode } = run.start(\"reply\");\n  expect(mode).toBe(\"review\"); // \"skip\"\n});\n```",
+      "rule": "",
+      "commentId": 5063964196
+    },
+    {
+      "number": 3,
+      "severity": "nitpick",
+      "title": "A maintainer's own fork PR does start by itself",
+      "path": "README.md",
+      "line": 19,
+      "body": "The README says that nothing starts by itself on a PR from a fork. With `autoStart` on, a PR that someone in `app.json` opens from their own fork gets the label right away, and so a review. Say so here, or leave forks out of the automatic start.",
+      "proof": "```ts\nit(\"should not start by itself on a PR from a fork\", () => {\n  const pull = { number: 7, merged: false, draft: false, user: maintainer, labels: [], head: { repo: { full_name: \"Newbie012/shop\" } } };\n  const trigger = findTrigger(\"pull_request\", { ...event, action: \"opened\", pull_request: pull });\n  expect(trigger).toBeNull(); // { kind: \"label\", number: 7, isAutomatic: true }\n});\n```",
+      "rule": "",
+      "commentId": 5063964200
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 197,
+    "turns": 16,
+    "cost": 0.586611,
+    "inputTokens": 482120,
+    "outputTokens": 17423
+  }
+}

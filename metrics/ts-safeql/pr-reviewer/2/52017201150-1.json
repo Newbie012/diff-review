@@ -1,0 +1,47 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 2,
+  "title": "feat: show the slowest review",
+  "sha": "86f0f45fdfeabe10ba6bd09b45c840487dfd4de2",
+  "mode": "review",
+  "status": "done",
+  "finishedAt": "2026-12-26T22:22:19.050Z",
+  "score": 3,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "moderate",
+      "title": "Slowest shows -Infinity when no review has a time",
+      "path": "metrics-report/report.ts",
+      "line": 81,
+      "body": "When a repository or month has only PRs that were too big or reviews that failed without usage, `Math.max()` gets no values and the cell becomes `-Infinity`. **Minutes** shows `–` for the same row. Return `–` when `reviewUsages` is empty, as `formatAverage` does.",
+      "proof": "`buildReport` with one too-big PR in `acme/api` (`mode: \"rejected\"`, `usage: null`):\n\nMinutes and Slowest came out as `| – | -Infinity |`, and should be `| – | – |`.",
+      "rule": "",
+      "commentId": 5063095951
+    },
+    {
+      "number": 2,
+      "severity": "moderate",
+      "title": "The new column breaks the report test",
+      "path": "metrics-report/report.ts",
+      "line": 17,
+      "body": "`metrics-report/test/report.spec.ts` still expects rows without **Slowest**, so `pnpm check` fails. Add the new cell to both expected rows, and give `acme/shop` two reviews of different lengths. Both now take 120 seconds, so the test couldn't tell the slowest from the average.",
+      "proof": "`npx vitest --run --project review metrics-report` gives `1 failed | 1 passed`.\n\nExpected: `| 60% | 2.0 | $3.00 |`\nReceived: `| 60% | 2.0 | 2.0 | $3.00 |`",
+      "rule": "README.md",
+      "commentId": 5063095956
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 27,
+    "turns": 8,
+    "cost": 0.2550742,
+    "inputTokens": 194279,
+    "outputTokens": 2398
+  }
+}

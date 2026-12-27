@@ -1,0 +1,27 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 28,
+  "title": "refactor: keep the paths of the data in one place",
+  "sha": "3947d66cc33303173f54ee986c7d92456193b64f",
+  "mode": "review",
+  "status": "done",
+  "finishedAt": "2026-12-27T14:39:12.383Z",
+  "score": 5,
+  "findings": [],
+  "resolved": [
+    1,
+    2
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 520,
+    "turns": 5,
+    "cost": 0.5369372,
+    "inputTokens": 1144592,
+    "outputTokens": 8935
+  }
+}

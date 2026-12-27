@@ -1,0 +1,24 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 18,
+  "title": "refactor: name the addresses of the server after things",
+  "sha": "c33db3c286f9095a46600415cb9aafb9db039e03",
+  "mode": "learn",
+  "status": "done",
+  "finishedAt": "2026-12-27T11:50:10.830Z",
+  "score": null,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 9,
+    "turns": 4,
+    "cost": 0.4027714,
+    "inputTokens": 553952,
+    "outputTokens": 6407
+  }
+}

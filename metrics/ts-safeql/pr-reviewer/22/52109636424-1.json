@@ -1,0 +1,36 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 22,
+  "title": "feat: keep a log of who did what",
+  "sha": "507a8c86b3b6c61e12b9470c0ba74413d3e71505",
+  "mode": "review",
+  "status": "done",
+  "finishedAt": "2026-12-27T12:41:41.297Z",
+  "score": 3,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "moderate",
+      "title": "A refused press of the button looks like a started review",
+      "path": "worker/log.ts",
+      "line": 13,
+      "body": "When a person whose approval was taken away presses `Review again`, the server sends them to the sign-in page with a 302. A press that starts a review also ends in a 302, so both write `{\"person\":\"dana\",\"request\":\"GET /again/acme/shop/7\",\"status\":302}`, and the log says nothing about the refusal. Let `requireInsider` mark the request as refused when it knows the person but they can't come in, and write that in the line.",
+      "proof": "```ts\nit(\"should show that the button was refused\", async ({ driver }) => {\n  const pull = driver.createPull({ labeledBy: driver.admin });\n  await driver.setEarlierSession(driver.createPerson({ login: \"dana\" })); // no approval\n\n  await driver.pressButton({ pull });\n  expect(driver.listRuns()).toEqual([]); // passes: nothing started\n\n  const started = { person: \"dana\", request: \"GET /again/acme/shop/7\", status: 302 };\n  expect(driver.listLog()).not.toEqual([started]); // fails: it is exactly this line\n});\n```",
+      "rule": "",
+      "commentId": 5066310559
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 114,
+    "turns": 20,
+    "cost": 0.5034763,
+    "inputTokens": 755850,
+    "outputTokens": 9868
+  }
+}

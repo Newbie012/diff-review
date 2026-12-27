@@ -1,0 +1,58 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 903,
+  "title": "feat(plugin-typeorm): check the sql tag",
+  "sha": "74456ff0dcbdb8c37ec76f9da54b90d6c1e08181",
+  "mode": "review",
+  "status": "done",
+  "finishedAt": "2026-12-27T04:10:11.814Z",
+  "score": 3,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "moderate",
+      "title": "Queries with a date or boolean pass, then fail in TypeORM",
+      "path": "packages/eslint-plugin/src/adapters/source-ts.ts",
+      "line": 548,
+      "body": "The query is still described with casts such as `$1::date` and `$1::boolean`, but TypeORM sends a plain `$1`. So `date_trunc('day', ${at})` passes here and fails when it runs with \"function date_trunc(unknown, unknown) is not unique\", which `query()` does report. Row types are wrong too: `SELECT ${true} AS active` is typed `boolean`, but TypeORM returns `\"true\"`. Describe the sent query without casts, as for text queries.",
+      "proof": "```ts\n// invalid\n{\n  name: \"should report a value whose type PostgreSQL cannot tell\",\n  options: withConnection(),\n  code: toSource(dedent`\n    declare const at: Date;\n    dataSource.sql<{ day: Date }[]>\\`SELECT date_trunc('day', \\${at}) AS day\\`;\n  `),\n  errors: [{ messageId: \"invalidQuery\" }], // Should have 1 error but had 0: []\n},\n```",
+      "rule": "",
+      "commentId": 5064406751
+    },
+    {
+      "number": 2,
+      "severity": "nitpick",
+      "title": "No test needs the code that writes `NULL`",
+      "path": "packages/plugins/typeorm/src/plugin.ts",
+      "line": 58,
+      "body": "Without these three lines, all 30 tests of the plugin still pass, because `name = ${null}` also works as a plain value. The case that needs them is `WHERE location IS ${null}`, which is reported as an error without them. Add that one to the valid cases.",
+      "proof": "",
+      "rule": "CONTRIBUTING.md",
+      "commentId": 5064406753
+    },
+    {
+      "number": 3,
+      "severity": "nitpick",
+      "title": "The example checks every template tag as SQL",
+      "path": ".changeset/plugin-tag-results.md",
+      "line": 9,
+      "body": "`onTarget` runs for each tagged template, and this example returns a match for all of them. A plugin that copies it reports ``css`color: red;` `` with `syntax error at or near \"color\"`. Check the tag's name in the example, and return `undefined` for the others.",
+      "proof": "",
+      "rule": "",
+      "commentId": 5064406759
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 243,
+    "turns": 28,
+    "cost": 0.8041280999999999,
+    "inputTokens": 1285361,
+    "outputTokens": 23280
+  }
+}

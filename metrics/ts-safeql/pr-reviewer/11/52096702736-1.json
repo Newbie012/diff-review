@@ -1,0 +1,24 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 11,
+  "title": "refactor: let the dashboard use the types of the server's routes",
+  "sha": "01c93246b394b7eae4b1129c7e91c0b94d566a25",
+  "mode": "learn",
+  "status": "done",
+  "finishedAt": "2026-12-27T10:45:40.410Z",
+  "score": null,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 1,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 22,
+    "turns": 3,
+    "cost": 0.8055852999999998,
+    "inputTokens": 1734102,
+    "outputTokens": 18163
+  }
+}

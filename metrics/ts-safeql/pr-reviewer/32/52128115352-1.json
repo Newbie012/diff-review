@@ -1,0 +1,33 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 32,
+  "title": "test: run the server's tests on Node, and again on Cloudflare",
+  "sha": "1d6762abc490a14c2f3c8c1e5f5344710d7957ae",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedAt": "2026-12-27T15:11:45Z",
+  "finishedAt": "2026-12-27T15:17:31.000Z",
+  "openedAt": "2026-12-27T15:11:17Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 5,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 247,
+    "turns": 12,
+    "cost": 0.36910719999999997,
+    "inputTokens": 433801,
+    "outputTokens": 4354,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}

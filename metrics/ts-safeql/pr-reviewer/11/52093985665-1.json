@@ -1,0 +1,36 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 11,
+  "title": "refactor: let the dashboard use the types of the server's routes",
+  "sha": "9fb5f8c24e6fe602cc087e3a5cbee2e42e7c2c69",
+  "mode": "review",
+  "status": "done",
+  "finishedAt": "2026-12-27T10:24:11.139Z",
+  "score": 4,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "nitpick",
+      "title": "Settings sent without a JSON content type are wiped",
+      "path": "worker/api.ts",
+      "line": 13,
+      "body": "Hono's `validator(\"json\")` passes `{}` on when the request has no JSON content type, and `{}` is valid here: `PUT /api/settings/acme/shop` with `{\"maxReviews\":7}` answers 200 and removes all settings of that repository. Before, it saved them, and broken JSON without that type also gets 200 instead of the promised 400. The dashboard always sends the type, so only a hand-made request hits this: refuse other types with 400, and add a server test for that and for broken JSON, which has none yet.",
+      "proof": "```ts\n// With the \"content-type\" line taken out of `request()` in test/test-driver.ts.\nit(\"should not wipe the settings without a content type\", async ({ driver }) => {\n  driver.settings.set({ repository: \"acme/shop\", changes: { maxReviews: 3 } });\n\n  await driver.settings.save({ repository: \"acme/shop\", changes: { maxReviews: 7 } });\n  const { settings } = await driver.dashboard.read();\n\n  expect(settings.repositories).toEqual({ \"acme/shop\": { maxReviews: 7 } }); // {}, and the status is 200\n});\n```",
+      "rule": "",
+      "commentId": 5065752586
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 134,
+    "turns": 17,
+    "cost": 0.5101991,
+    "inputTokens": 772451,
+    "outputTokens": 10261
+  }
+}

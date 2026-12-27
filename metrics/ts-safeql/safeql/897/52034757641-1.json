@@ -1,0 +1,47 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 897,
+  "title": "fix(eslint-plugin): apply skipTypeAnnotations only to the tag it is set on",
+  "sha": "d3ce59c95f48c99e5e4ed0d6f6d4baaf197f5121",
+  "mode": "review",
+  "status": "done",
+  "finishedAt": "2026-12-27T01:02:40.566Z",
+  "score": 2,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "major",
+      "title": "Correct `tx` queries are reported and fixed to a wrong type",
+      "path": "packages/eslint-plugin/src/rules/check-sql.rule.ts",
+      "line": 246,
+      "body": "With `[{ tag: \"sql\", transform: \"{type}[]\" }, { tag: \"legacySql\", skipTypeAnnotations: true }]`, a correct `tx<{ id: number }[]>` query is now also checked against the `legacySql` target, which has no `transform`, so the autofix removes the `[]`. `main` accepts this query, and the changeset's own example does the same to a correct `sql<{ id: number }[]>`. Leaving skipped tag targets out of this fallback when another target remains fixes `tx`, and the changeset example needs a `transform`.",
+      "proof": "```ts\nruleTester.run(\"skipTypeAnnotations of one tag\", rules[\"check-sql\"], {\n  valid: [\n    {\n      name: \"should accept a correct query on a tag that no target names\",\n      options: withConnection({\n        targets: [\n          { tag: \"sql\", transform: \"{type}[]\" },\n          { tag: \"legacySql\", skipTypeAnnotations: true },\n        ],\n      }),\n      code: toPostgresSource(\n        \"sql.begin(async (tx) => { await tx<{ id: number }[]>`SELECT id FROM users`; });\",\n      ), // incorrectTypeAnnotations: \"- { ... }[]  + { ... }\", fix: \"<{ id: number }>\". Passes on main\n    },\n  ],\n  invalid: [],\n});\n```",
+      "rule": "",
+      "commentId": 5063787735
+    },
+    {
+      "number": 2,
+      "severity": "nitpick",
+      "title": "The release note promises Slonik a skip that doesn't happen",
+      "path": ".changeset/tag-target-options.md",
+      "line": 5,
+      "body": "With Slonik, a target that names `sql.type(...)` and sets `skipTypeAnnotations` still reports a schema that doesn't match, as on `main`, because the plugin's schema check runs before the option is read. `sql.unsafe` is always skipped, so the option changes nothing there. Leave Slonik out of the changeset and the description, or make the schema check respect the option.",
+      "proof": "```ts\nruleTester.run(\"skipTypeAnnotations\", rules[\"check-sql\"], {\n  valid: [\n    {\n      name: \"should skip the schema of the tag it is set for\",\n      options: withConnection({\n        targets: [{ tag: { regex: \"sql\\\\.type.*\" }, skipTypeAnnotations: true }],\n      }),\n      code: 'import { sql } from \"slonik\"; import { z } from \"zod\"; sql.type(z.object({ id: z.string() }))`SELECT id FROM users`',\n      // pluginError: \"Zod schema does not match query result. Expected: z.object({ id: z.number() })\"\n    },\n  ],\n  invalid: [],\n});\n```",
+      "rule": "",
+      "commentId": 5063787736
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 178,
+    "turns": 19,
+    "cost": 0.4952248,
+    "inputTokens": 666210,
+    "outputTokens": 11050
+  }
+}

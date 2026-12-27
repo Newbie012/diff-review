@@ -1,0 +1,38 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 901,
+  "title": "feat(plugin-typeorm): expect the rows and their count from an update or delete",
+  "sha": "afdbcf3c22c10ee4f61d87c695c5cec45522fa1f",
+  "mode": "review",
+  "status": "done",
+  "finishedAt": "2026-12-27T03:13:16.866Z",
+  "score": 3,
+  "findings": [
+    {
+      "number": 5,
+      "severity": "moderate",
+      "title": "A target's tuple with a generic type rejects its own fix",
+      "path": "packages/eslint-plugin/src/rules/check-sql.rule.ts",
+      "line": 544,
+      "body": "With `transform: \"[{type}[], Map<string, number>]\"`, the annotation `[{ id: number }[], Map<string, number>]` passes on `main` and is now reported, and the autofix writes the same text again. `[Page<{type}>, number]` breaks the same way, because names before `<` are left out here and the check of the exact text was removed. Putting that check back next to the names makes both pass.",
+      "proof": "```ts\n{\n  name: \"transform: tuple with a generic type\",\n  options: withConnection(connections.base, {\n    targets: [{ tag: \"sql\", transform: \"[{type}[], Map<string, number>]\" }],\n  }),\n  code: \"sql<[{ id: number }[], Map<string, number>]>`select id from member`\",\n  // Should have no errors but had 1:\n  // - [{ id: number }[], Map]\n  // + [{ id: number }[], Map<string, number>]\n},\n```",
+      "rule": "",
+      "commentId": 5064222079
+    }
+  ],
+  "resolved": [
+    4
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 217,
+    "turns": 6,
+    "cost": 1.4885182,
+    "inputTokens": 3085302,
+    "outputTokens": 45397
+  }
+}

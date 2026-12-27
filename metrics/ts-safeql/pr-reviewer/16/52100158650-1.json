@@ -1,0 +1,40 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 16,
+  "title": "feat: let approved people in, with the role that GitHub gives them",
+  "sha": "0c2622d94683d7f6a3747599a8c5f9d0fb9780a2",
+  "mode": "review",
+  "status": "done",
+  "finishedAt": "2026-12-27T11:19:44.298Z",
+  "score": 3,
+  "findings": [
+    {
+      "number": 4,
+      "severity": "moderate",
+      "title": "Admins get no answer when a developer added the label",
+      "path": "review/start.ts",
+      "line": 46,
+      "body": "A developer labels a PR and gets a review with the button. When an admin then replies to a finding or tags the reviewer, the comment gets 👀 but never an answer, and after the merge nothing is learned: only `again` skips the check of the label, so `reply` and `learn` still stop there. Let those two through as well when the PR already had a review: with that change this test and all others in `test/review/` pass.",
+      "proof": "```ts\nit(\"should answer an admin after a review from a developer's button\", async ({ driver }) => {\n  const dana = driver.createPerson({ login: \"dana\" });\n  driver.setAccess({ person: dana, repository: \"acme/shop\", access: \"write\" });\n  driver.createApproval(dana);\n  const pull = driver.createPull({ labeledBy: dana });\n  await driver.signIn({ person: dana });\n  await driver.pressButton({ pull });\n  await driver.runNextWorkflow({});\n\n  await driver.commentOnPull({ pull, by: driver.admin, text: \"@diff-review why?\" });\n  await driver.runNextWorkflow({ answer: { answer: \"Because.\" } });\n  await driver.mergePull({ pull, by: driver.admin });\n  await driver.runNextWorkflow({});\n\n  const metrics = await driver.listMetrics();\n  expect(metrics.map(({ mode }) => mode)).toEqual([\"review\", \"reply\", \"learn\"]); // [\"review\"]\n});\n```",
+      "rule": "",
+      "commentId": 5065971440
+    }
+  ],
+  "resolved": [
+    1,
+    2,
+    3
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 148,
+    "turns": 7,
+    "cost": 0.9981004000000001,
+    "inputTokens": 1785995,
+    "outputTokens": 21253
+  }
+}

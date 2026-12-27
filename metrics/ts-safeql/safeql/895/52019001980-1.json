@@ -1,0 +1,47 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 895,
+  "title": "fix(eslint-plugin): accept a string for uuid, bigint and other types read as strings",
+  "sha": "12d280f0baceff946dd5acaa52d82e07f039a01a",
+  "mode": "review",
+  "status": "done",
+  "finishedAt": "2026-12-26T22:44:42.524Z",
+  "score": 3,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "moderate",
+      "title": "A domain's own id type no longer refuses a string",
+      "path": "packages/engine/src/core/string-parameters.ts",
+      "line": 103,
+      "body": "With `CREATE DOMAIN member_uuid AS uuid` and `types: { member_uuid: \"Id\" }`, a plain `string` is now accepted in `WHERE uid = ${text}` and `uid = ANY(${texts})`. PostgreSQL reports the parameter as `uuid`, not `member_uuid`, so the override is never found. An `INSERT` into the same column is still an error, and so was the `WHERE` before this PR.",
+      "proof": "Column `uid member_uuid`, overrides `{ member_uuid: \"Id\" }`, query `SELECT id FROM dom WHERE uid = ${text}` with `text: string`.\nBase: error (`Invalid Query`). PR: no error.\nExpected: an error, as the docs say for a type with its own override. `INSERT INTO dom VALUES (1, ${text}, ...)` does report `column \"uid\" is of type member_uuid but expression is of type text`.",
+      "rule": "",
+      "commentId": 5063203536
+    },
+    {
+      "number": 2,
+      "severity": "moderate",
+      "title": "An override named `bigint` doesn't refuse a plain string",
+      "path": "packages/engine/src/core/string-parameters.ts",
+      "line": 79,
+      "body": "The docs name `bigint` as a type to override, but the lookup uses PostgreSQL's internal name, `int8`. With `types: { bigint: \"Id\" }`, a plain `string` is accepted for a `bigint` column, and `decimal` for a `numeric` column has the same problem. Map these aliases to the internal name before the lookup, or tell users to write `int8`.",
+      "proof": "`SELECT id FROM all_types WHERE bigint_column = ${text}` with `text: string`:\n- `{ bigint: \"Id\" }`: base reports an error, PR reports none.\n- `{ int8: \"Id\" }`: PR reports `operator does not exist: bigint = text`, as expected.\n- `{ decimal: \"Id\" }` with `numeric_column = ${text}`: base reports an error, PR reports none.",
+      "rule": "",
+      "commentId": 5063203546
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 331,
+    "turns": 25,
+    "cost": 0.8424520999999998,
+    "inputTokens": 1343692,
+    "outputTokens": 23620
+  }
+}

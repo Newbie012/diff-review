@@ -1,0 +1,68 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 42,
+  "title": "feat: show scores as plain rings",
+  "sha": "61a154ca2691b05a77128620bd6f69cd7323b694",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "diff-review[bot]",
+  "startedAt": "2026-12-27T19:49:01Z",
+  "finishedAt": "2026-12-27T19:53:43.203Z",
+  "openedAt": "2026-12-27T19:48:37Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "moderate",
+      "title": "Pictures on an internal address stay broken in comments",
+      "path": "engine/docs/set-up.md",
+      "line": 20,
+      "body": "The old text asked for a public address. Now it's enough that everyone who reads the PRs can open it, which also fits a server behind the company's VPN, such as `https://files.acme.internal/rings`. GitHub fetches pictures from other sites through its own proxy, without the reader's network or sign-in, so every comment there shows a broken picture. Say again that the address has to be public.",
+      "proof": "",
+      "rule": "",
+      "commentId": 5068179264
+    },
+    {
+      "number": 2,
+      "severity": "nitpick",
+      "title": "A PR with only nitpicks gets a warning colour",
+      "path": "engine/src/dashboard/public/rings/4-light.svg",
+      "line": 1,
+      "body": "A 4/5 has the same yellow as a 3/5, \"Needs a fix\". The status on the commit is a success for a 4, and the dashboard gives it the same tone as a 5. Make both rings for a 4 green, like the one for a 5.",
+      "proof": "```sh\ngrep -c '#2da44e' engine/src/dashboard/public/rings/4-light.svg # 0, all four dashes are #d4a72c, as in 3-light.svg\n```",
+      "rule": "",
+      "commentId": 5068179272
+    },
+    {
+      "number": 3,
+      "severity": "nitpick",
+      "title": "The tab icon's number disappears in a dark browser",
+      "path": "engine/src/dashboard/app.tsx",
+      "line": 86,
+      "body": "The icon is always the light ring, so its \"5\" is nearly black on a dark tab. Add a second icon with `media=\"(prefers-color-scheme: dark)\"` that points to `/rings/5-dark.svg`, and limit this one to light.",
+      "proof": "```ts\nit(\"should have an icon for dark tabs\", async ({ driver }) => {\n  driver.setLook(\"rings\");\n  await driver.openPage({ path: \"/\" });\n\n  const icons = [...document.querySelectorAll('link[rel=\"icon\"]')].map((link) => link.outerHTML);\n  expect(icons.join()).toContain(\"/rings/5-dark.svg\"); // '<link rel=\"icon\" href=\"/rings/5-light.svg\">'\n});\n```",
+      "rule": "",
+      "commentId": 5068179277
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 183,
+    "turns": 22,
+    "cost": 0.6230756000000001,
+    "inputTokens": 898919,
+    "outputTokens": 14589,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}

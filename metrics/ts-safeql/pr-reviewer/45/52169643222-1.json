@@ -1,0 +1,37 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 45,
+  "title": "feat: show the score as a ring here too",
+  "sha": "d6982c146cafdfba62f33f87ded119355836a00b",
+  "engine": "67ee41cf5af3ba4ad24b88d89bd7fe9b0d7957bc",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-27T20:51:12Z",
+  "finishedAt": "2026-12-27T20:52:49.213Z",
+  "openedAt": "2026-12-27T20:33:43Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 5,
+  "findings": [],
+  "resolved": [
+    1
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 11,
+    "turns": 4,
+    "cost": 0.4311262,
+    "inputTokens": 642640,
+    "outputTokens": 8348,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 896,
+  "title": "fix(plugin-kysely): type the arrays node-postgres returns as text",
+  "sha": "1411a2795f5a17cb3d5e3bcfea5dca8a516e05d9",
+  "mode": "reply",
+  "status": "done",
+  "finishedAt": "2026-12-27T00:55:36.875Z",
+  "score": 5,
+  "findings": [],
+  "resolved": [
+    3
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 20,
+    "turns": 3,
+    "cost": 1.2556155,
+    "inputTokens": 3225582,
+    "outputTokens": 35494
+  }
+}

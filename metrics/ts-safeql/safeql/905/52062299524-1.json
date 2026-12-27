@@ -1,0 +1,58 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 905,
+  "title": "feat(plugin-typeorm): publish the TypeORM plugin",
+  "sha": "6b50899535e3ab3f38f4fd041bf5138045fbf14a",
+  "mode": "review",
+  "status": "done",
+  "finishedAt": "2026-12-27T05:31:04.685Z",
+  "score": 3,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "moderate",
+      "title": "Sharing one database breaks lint in a monorepo",
+      "path": "docs/compatibility/typeorm.md",
+      "line": 78,
+      "body": "When two packages share a `databaseName` and are linted at the same time, as Turborepo does, correct queries fail with `relation \"member\" does not exist`. Each ESLint process builds the database again and drops the one the other is using, so one package failed in each of 5 runs at once. `docs/guide/configuration.md` says the opposite: give processes that run at the same time their own `databaseName`; limit this tip to one ESLint process that lints all packages.",
+      "proof": "```sh\n# packages/a and packages/b: databaseName: \"safeql_mono\", the same absolute migrationsDir, plugins: [typeorm()]\n# every file: ds.query<{ id: number }[]>(\"SELECT id FROM member WHERE id > 1\")\n(cd packages/a && eslint src) & (cd packages/b && eslint src) & wait\n# 3:1   error  Internal error: database \"safeql_mono\" does not exist\n# 3:44  error  Invalid Query: relation \"member\" does not exist\n# Without databaseName, both pass.\n```",
+      "rule": "",
+      "commentId": 5064683820
+    },
+    {
+      "number": 2,
+      "severity": "moderate",
+      "title": "A target for your own method checks nothing",
+      "path": "docs/compatibility/typeorm.md",
+      "line": 117,
+      "body": "With `targets: [{ wrapper: \"db.run\" }]`, a method that passes its SQL string on to `query()` is still not checked, so `db.run(\"SELECT nope FROM member\", [])` gives no error. The linked `wrapper` target only looks for a `sql` tag inside the call, as in ``db.run(sql`...`)``. Say that the method has to take a tagged query, or be a tag itself.",
+      "proof": "```ts\nruleTester.run(\"check-sql\", rules[\"check-sql\"], {\n  valid: [],\n  invalid: [\n    {\n      name: \"should check a method of your own that has a target\",\n      options: withConnection({ targets: [{ wrapper: \"db.run\" }] }),\n      code: toSource(dedent`\n        const db = { run: (text: string, values: unknown[]) => dataSource.query(text, values) };\n        db.run(\"SELECT nope FROM member\", []);\n      `),\n      errors: [{ messageId: \"invalidQuery\" }], // Should have 1 error but had 0: []\n    },\n  ],\n});\n```",
+      "rule": "",
+      "commentId": 5064683825
+    },
+    {
+      "number": 3,
+      "severity": "nitpick",
+      "title": "The new plugin has no demo",
+      "path": "packages/plugins/typeorm/package.json",
+      "line": 3,
+      "body": "The plugin checklist asks for a demo under `demos/plugin-<name>/`, and every other published plugin has a demo that uses it. `demos/typeorm` uses `@ts-safeql/sql-tag` with a target instead, so no demo shows this plugin.",
+      "proof": "",
+      "rule": ".agents/docs/authoring-plugin.md",
+      "commentId": 5064683827
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 372,
+    "turns": 32,
+    "cost": 0.8955242999999999,
+    "inputTokens": 1642914,
+    "outputTokens": 21363
+  }
+}

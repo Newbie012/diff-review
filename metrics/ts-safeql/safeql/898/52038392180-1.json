@@ -1,0 +1,24 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 898,
+  "title": "fix(eslint-plugin): read an absolute migrationsDir",
+  "sha": "d4a0c55c448214157028e0fdbe73281e25c119d8",
+  "mode": "learn",
+  "status": "done",
+  "finishedAt": "2026-12-27T01:32:49.493Z",
+  "score": null,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 1,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 15,
+    "turns": 4,
+    "cost": 0.6560497000000001,
+    "inputTokens": 1459805,
+    "outputTokens": 13507
+  }
+}

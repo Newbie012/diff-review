@@ -1,0 +1,24 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 24,
+  "title": "chore: remove the setting that only the old server read",
+  "sha": "e02f046496ee5e5dac5e6a4f655b96749f0ac803",
+  "mode": "review",
+  "status": "done",
+  "finishedAt": "2026-12-27T13:36:37.622Z",
+  "score": 5,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 116,
+    "turns": 10,
+    "cost": 0.2161827,
+    "inputTokens": 265512,
+    "outputTokens": 2430
+  }
+}

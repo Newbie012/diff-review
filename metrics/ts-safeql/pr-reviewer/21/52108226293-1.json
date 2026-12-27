@@ -1,0 +1,39 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 21,
+  "title": "feat: check in code who may change which memory",
+  "sha": "72ba8478aae98e933990eff40111ca37060c9796",
+  "mode": "review",
+  "status": "done",
+  "finishedAt": "2026-12-27T12:29:06.220Z",
+  "score": 4,
+  "findings": [
+    {
+      "number": 3,
+      "severity": "nitpick",
+      "title": "A description still says Claude can't access the repository",
+      "path": ".github/workflows/review.yml",
+      "line": 155,
+      "body": "This token lets Claude read the code, issues and PRs of the repository under review. The description in `.github/actions/read-pull/action.yml` still says that Claude \"gets no access to the repository\", which now only holds for forks. Change it to, for example, \"saves its text for Claude, which can read this repository but not change it, and gets no access at all for a fork\".",
+      "proof": "",
+      "rule": "",
+      "commentId": 5066255973
+    }
+  ],
+  "resolved": [
+    1,
+    2
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 92,
+    "turns": 8,
+    "cost": 0.6096573000000001,
+    "inputTokens": 894752,
+    "outputTokens": 13860
+  }
+}

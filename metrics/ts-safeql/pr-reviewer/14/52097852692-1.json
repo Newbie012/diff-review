@@ -1,0 +1,24 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 14,
+  "title": "refactor: follow the lint rules in the pages of the dashboard",
+  "sha": "437aa39c92bb7536f7674fa320e428b8772748bf",
+  "mode": "learn",
+  "status": "done",
+  "finishedAt": "2026-12-27T10:55:53.672Z",
+  "score": null,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 10,
+    "turns": 3,
+    "cost": 0.39019139999999997,
+    "inputTokens": 556239,
+    "outputTokens": 4970
+  }
+}

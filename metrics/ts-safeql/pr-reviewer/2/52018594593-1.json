@@ -1,0 +1,38 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 2,
+  "title": "feat: show the slowest review",
+  "sha": "7b8ce4486a7e9a7203b9d1c7480af40e6d86e5f0",
+  "mode": "review",
+  "status": "done",
+  "finishedAt": "2026-12-26T22:34:09.627Z",
+  "score": 2,
+  "findings": [
+    {
+      "number": 3,
+      "severity": "major",
+      "title": "Slowest shows seconds instead of minutes",
+      "path": "metrics-report/report.ts",
+      "line": 81,
+      "body": "The last push removed `/ 60`, so a review of 120 seconds shows `120.0` in **Slowest** next to `2.0` in **Minutes**, while the report says that Slowest is in minutes. Pass `seconds / 60` again. The test now expects the wrong `120.0`: give its two `acme/shop` reviews different lengths, such as 120 and 240 seconds, and expect `4.0`.",
+      "proof": "`buildReport` with the test's `acme/shop` reviews, 120 seconds each:\n\nCame out: `| 60% | 2.0 | 120.0 | $3.00 |`\nShould be: `| 60% | 2.0 | 2.0 | $3.00 |`",
+      "rule": "",
+      "commentId": 5063152182
+    }
+  ],
+  "resolved": [
+    2
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 25,
+    "turns": 3,
+    "cost": 0.33737429999999996,
+    "inputTokens": 436035,
+    "outputTokens": 4408
+  }
+}

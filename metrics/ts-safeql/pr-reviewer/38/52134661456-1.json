@@ -1,0 +1,37 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 38,
+  "title": "docs: move the docs to engine/",
+  "sha": "b3326eea8e3bbbafab1c11a6f2bb6eb4d7e8720c",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-27T16:04:23Z",
+  "finishedAt": "2026-12-27T16:06:30.634Z",
+  "openedAt": "2026-12-27T15:58:00Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 5,
+  "findings": [],
+  "resolved": [
+    1,
+    2
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 38,
+    "turns": 6,
+    "cost": 0.47371170000000007,
+    "inputTokens": 811511,
+    "outputTokens": 11161,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}

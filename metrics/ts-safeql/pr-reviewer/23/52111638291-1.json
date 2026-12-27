@@ -1,0 +1,47 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 23,
+  "title": "test: use the dashboard like a person does",
+  "sha": "499ecca8bb71d0e1ff672666e5ce96519e5a513e",
+  "mode": "review",
+  "status": "done",
+  "finishedAt": "2026-12-27T13:09:16.318Z",
+  "score": 3,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "moderate",
+      "title": "Three breaks that the old tests caught now pass",
+      "path": "test/dashboard/overview.spec.ts",
+      "line": 132,
+      "body": "The description says that everything the old tests checked is still checked, but only 7 days are compared with the days before, so a 30-day period that is compared with 7 days passes. The end of the last week in 90 days isn't checked either, nor that closed PRs come last, which is the order in the search. Open the overview with `days=30` and a review from 45 days ago, and check the other two on the page as well.",
+      "proof": "```ts\n// Each line broken on purpose, one at a time:\nprevious: { start: addDays(start, -7), end: start }     // period.ts, was -days\nend: addDays(start, (index + 1) * step)                 // period.ts, was Math.min(…, days)\nreturn [...closed, ...open.toSorted(compareUrgency)];   // pulls.ts, closed was last\n\n// Old tests: 1 failed, each time\n// This PR:   35 passed (35), each time\n```",
+      "rule": "",
+      "commentId": 5066426559
+    },
+    {
+      "number": 2,
+      "severity": "nitpick",
+      "title": "Dashboard tests can time out on a busy machine",
+      "path": "vitest.config.ts",
+      "line": 18,
+      "body": "The first test of each file also loads the whole dashboard, which takes 2.9 to 3.7 of its 5 seconds on a GitHub runner with two cores. With two other busy processes, all five first tests timed out and 25 later ones failed with them. With `testTimeout: 20_000`, as the `review` project has, all 35 passed under the same load.",
+      "proof": "```sh\n# two busy loops next to it, on two cores\nnpx vitest --run --project dashboard\n# TestTimeoutError: Test timed out in 5000ms.\n# Tests  30 failed | 5 passed (35)\n```",
+      "rule": "",
+      "commentId": 5066426563
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 751,
+    "turns": 24,
+    "cost": 0.5784052000000001,
+    "inputTokens": 941691,
+    "outputTokens": 11463
+  }
+}

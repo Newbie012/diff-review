@@ -1,0 +1,47 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 21,
+  "title": "feat: check in code who may change which memory",
+  "sha": "83aa33f4a76c6c1e794e0fc0ff389315b79580ad",
+  "mode": "review",
+  "status": "done",
+  "finishedAt": "2026-12-27T12:23:57.893Z",
+  "score": 3,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "moderate",
+      "title": "A review can still read other repositories' settings and memory",
+      "path": ".github/workflows/review.yml",
+      "line": 122,
+      "body": "The files leave the folder, but `.git` stays and Claude has Bash: `git show HEAD:settings.json` prints the deleted file. `git show HEAD:memory/<owner>/<other>.md` fetches a file that was never checked out, because the Claude action gives git the `github_token`, which can read this repository. Before Claude starts, replace `.git` with an empty repository, and pass a token that can't read this one.",
+      "proof": "```sh\n# A local copy with the same kind of checkout: --filter=blob:none --depth=1, sparse, without memory/acme/other.md\nrm settings.json\ngit show HEAD:settings.json          # { \"defaults\": { \"autoStart\": true, ...\ngit show HEAD:memory/acme/other.md   # \"secret rule of other\", when git can reach the remote\n```",
+      "rule": "",
+      "commentId": 5066234918
+    },
+    {
+      "number": 2,
+      "severity": "nitpick",
+      "title": "The new word \"participant\" isn't in the glossary",
+      "path": "review/start.ts",
+      "line": 12,
+      "body": "`Participant`, `readParticipants` and \"took part\" name a new idea that decides who can change the memory. The glossary asks for a new word to be added there first. Add a row such as \"**Participant**: a person who opened the PR, commented on it or reviewed it. Adding the label or merging doesn't count.\"",
+      "proof": "",
+      "rule": "GLOSSARY.md",
+      "commentId": 5066234922
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 149,
+    "turns": 13,
+    "cost": 0.40337680000000004,
+    "inputTokens": 367167,
+    "outputTokens": 9145
+  }
+}

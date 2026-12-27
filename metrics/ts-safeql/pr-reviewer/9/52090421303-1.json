@@ -1,0 +1,26 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 9,
+  "title": "feat: add roles and a list of approved people",
+  "sha": "af1821b1b92d6c8cc479ad559486e523a4de390d",
+  "mode": "review",
+  "status": "done",
+  "finishedAt": "2026-12-27T09:51:23.087Z",
+  "score": 5,
+  "findings": [],
+  "resolved": [
+    1
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 66,
+    "turns": 4,
+    "cost": 0.5242954999999999,
+    "inputTokens": 694362,
+    "outputTokens": 8947
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 4,
+  "title": "feat: show the fastest review",
+  "sha": "c145d279fb44b37dce7050598646cd18d2c2e22e",
+  "mode": "review",
+  "status": "done",
+  "finishedAt": "2026-12-26T23:20:14.995Z",
+  "score": 3,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "moderate",
+      "title": "Fastest shows Infinity when no review has a time",
+      "path": "metrics-report/report.ts",
+      "line": 81,
+      "body": "When a month or repository has only failed reviews without usage, or only PRs that were too big, the list of times is empty and `Math.min()` returns `Infinity`. The row then reads `| – | Infinity | $0.00 |`, while Minutes next to it shows a dash. Return `\"–\"` for an empty list, as `formatAverage` does.",
+      "proof": "```ts\nit(\"should show a dash when no review has a time\", () => {\n  const report = buildReport([{ ...review, usage: null }]);\n  expect(report).toContain(\"| – | – | $0.00 |\"); // \"| – | Infinity | $0.00 |\"\n});\n```",
+      "rule": "",
+      "commentId": 5063411222
+    },
+    {
+      "number": 2,
+      "severity": "moderate",
+      "title": "The existing report test fails with the new column",
+      "path": "metrics-report/report.ts",
+      "line": 17,
+      "body": "`report.spec.ts` compares whole rows, and they don't have the new cell yet, so `pnpm check` can't pass. For `acme/shop` it expects `| 2.0 | $3.00 |` and now gets `| 2.0 | 2.0 | $3.00 |`. Update both rows, and give the two `acme/shop` reviews different times, so that the test can tell the fastest from the average.",
+      "proof": "```sh\nnpx vitest --run metrics-report\n# FAIL metrics-report/test/report.spec.ts > metrics report > should sum up each repository, with a PR's last score\n# Tests  1 failed | 1 passed (2)\n```",
+      "rule": "README.md",
+      "commentId": 5063411231
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 32,
+    "turns": 10,
+    "cost": 0.24950479999999997,
+    "inputTokens": 234201,
+    "outputTokens": 3178
+  }
+}

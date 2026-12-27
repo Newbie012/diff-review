@@ -1,0 +1,58 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 12,
+  "title": "test: make the driver one class with one way to name things",
+  "sha": "5a796a0353ca80321315532499294140eea75ea5",
+  "mode": "review",
+  "status": "done",
+  "finishedAt": "2026-12-27T10:48:22.442Z",
+  "score": 4,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "nitpick",
+      "title": "A wrong repository name still does nothing in setSettings",
+      "path": "test/test-driver.ts",
+      "line": 390,
+      "body": "The description says that a wrong name in a test now fails at once, but only `setAccess` checks the repository. `setSettings({ repository: \"acme/shpo\", … })` saves settings that nothing reads, so the test runs with the defaults. `createPull` and `createPreparation` accept an unknown repository too; one shared lookup that throws would cover all four.",
+      "proof": "```ts\nit(\"should refuse settings for a repository that doesn't exist\", ({ driver }) => {\n  const changes = { autoStart: false };\n  expect(() => driver.setSettings({ repository: \"acme/shpo\", changes })).toThrow(); // expected [Function] to throw an error\n});\n```",
+      "rule": "",
+      "commentId": 5065849308
+    },
+    {
+      "number": 2,
+      "severity": "nitpick",
+      "title": "findMemory and listMetrics sign in as the admin",
+      "path": "test/test-driver.ts",
+      "line": 433,
+      "body": "The description says that `find…`, `list…` and `read…` only look, but these two replace the session of the test with the admin's. A test that calls `findMemory` while signed out, and then checks that a request is refused, gets a 200 instead of a 401. Read the memory and the metrics without touching the cookies, or say it in the name, as `readDashboardAsAdmin` does.",
+      "proof": "```ts\nit(\"should stay signed out after looking at the memory\", async ({ driver }) => {\n  await driver.findMemory({ about: \"organization\" });\n  const response = await driver.sendRequest({ path: \"/api/dashboard\" });\n  expect(response.status).toBe(401); // expected 200 to be 401\n});\n```",
+      "rule": "",
+      "commentId": 5065849315
+    },
+    {
+      "number": 3,
+      "severity": "nitpick",
+      "title": "createPreparation gives nothing back",
+      "path": "test/test-driver.ts",
+      "line": 451,
+      "body": "The glossary now says that `create` takes any part of the model and returns the whole model. `createPreparation({ repository: \"acme/shop\" })` returns `undefined`, and it has no model or defaults. Give it a `PreparationTestModel` like the others, or call it `setPreparation`.",
+      "proof": "```ts\nit(\"should give the whole preparation back\", ({ driver }) => {\n  const preparation = driver.createPreparation({ repository: \"acme/shop\" });\n  expect(preparation).toEqual({ repository: \"acme/shop\" }); // Received: undefined\n});\n```",
+      "rule": "GLOSSARY.md",
+      "commentId": 5065849325
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 122,
+    "turns": 19,
+    "cost": 0.49746209999999996,
+    "inputTokens": 524125,
+    "outputTokens": 6757
+  }
+}

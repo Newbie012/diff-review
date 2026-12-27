@@ -1,0 +1,49 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 50,
+  "title": "feat: give the dashboard a logo instead of a score",
+  "sha": "5e9199365cdbc50e8cd52f43fa62e080eacd61c1",
+  "engine": "f27fd735bf16338024605ef3b0fbefb9f6c21c4b",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-27T21:44:46Z",
+  "finishedAt": "2026-12-27T21:46:59.073Z",
+  "openedAt": "2026-12-27T21:37:41Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 2,
+      "severity": "moderate",
+      "title": "The new glossary row makes `pnpm check` fail",
+      "path": "engine/GLOSSARY.md",
+      "line": 35,
+      "body": "The row for **Logo** isn't aligned with the rest of its table, so Prettier rejects the file. `pnpm check` runs Prettier before the build and the tests, so CI fails and never gets to them. Run `pnpm format`: it widens the whole table, because this row is the longest.",
+      "proof": "```sh\npnpm -C engine exec prettier --check .\n# [warn] GLOSSARY.md\n# [warn] Code style issues found in the above file. Run Prettier with --write to fix.\n```",
+      "rule": "engine/AGENTS.md",
+      "commentId": 5068638758
+    }
+  ],
+  "resolved": [
+    1
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 28,
+    "turns": 6,
+    "cost": 0.466065,
+    "inputTokens": 969272,
+    "outputTokens": 9463,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}

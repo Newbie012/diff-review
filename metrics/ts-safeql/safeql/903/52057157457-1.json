@@ -1,0 +1,24 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 903,
+  "title": "feat(plugin-typeorm): check the sql tag",
+  "sha": "bbb4fcb5b9e51cad9c2ffd9118bb88aee0b6ccfc",
+  "mode": "learn",
+  "status": "done",
+  "finishedAt": "2026-12-27T04:33:45.280Z",
+  "score": null,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 4,
+    "declined": 0,
+    "missed": 4
+  },
+  "usage": {
+    "seconds": 51,
+    "turns": 4,
+    "cost": 1.3795325,
+    "inputTokens": 3110156,
+    "outputTokens": 41692
+  }
+}

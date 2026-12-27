@@ -1,0 +1,24 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 5,
+  "title": "docs: link to the metrics report",
+  "sha": "0cc27ecd63319683f10848bbdecdaed13f3c9c58",
+  "mode": "review",
+  "status": "done",
+  "finishedAt": "2026-12-26T23:29:28.312Z",
+  "score": 5,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 43,
+    "turns": 6,
+    "cost": 0.1371606,
+    "inputTokens": 139672,
+    "outputTokens": 1089
+  }
+}

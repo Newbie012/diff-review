@@ -1,0 +1,51 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 42,
+  "title": "feat: show scores as plain rings",
+  "sha": "08065da74406c793a3adc8729beb9348707a5b13",
+  "engine": "bc8e7ccf3d026cffab1e8bc713b7e7e827ebb4f7",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-27T19:56:08Z",
+  "finishedAt": "2026-12-27T19:59:36.727Z",
+  "openedAt": "2026-12-27T19:48:37Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 4,
+      "severity": "moderate",
+      "title": "Your own pictures in a private repository break the dashboard",
+      "path": "engine/docs/set-up.md",
+      "line": 20,
+      "body": "The page now offers a repository that only the PR's readers can read. Without `look`, the dashboard loads `pictures` too, and an address such as `https://github.com/acme/reviewer/raw/main/pictures` redirects to another host, which the dashboard's own security policy blocks. The sign-in page and the menu then show a broken picture, so offer the repository only with `rings`, and ask for a public address without a redirect for your own pictures.",
+      "proof": "```sh\n# app.json without `look`. localhost:4001 stands in for github.com and redirects to localhost:4002, as GitHub does for /raw/\nchromium --headless --enable-logging=stderr --screenshot http://localhost:3977/\n# Loading the image 'http://localhost:4002/o/r/raw/main/reading.png' violates the following Content Security Policy directive: \"img-src 'self' http://localhost:4001\". The action has been blocked.\n```",
+      "rule": "",
+      "commentId": 5068203231
+    }
+  ],
+  "resolved": [
+    1,
+    2,
+    3
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 102,
+    "turns": 9,
+    "cost": 0.7983019000000001,
+    "inputTokens": 1527310,
+    "outputTokens": 19415,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}

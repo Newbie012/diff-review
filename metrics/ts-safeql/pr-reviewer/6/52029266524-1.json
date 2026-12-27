@@ -1,0 +1,24 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 6,
+  "title": "fix: answer HEAD requests to the dashboard",
+  "sha": "e652b67c7d768f03ac784e0e2c093928add6e5b8",
+  "mode": "review",
+  "status": "done",
+  "finishedAt": "2026-12-27T00:11:01.003Z",
+  "score": 5,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 106,
+    "turns": 12,
+    "cost": 0.25344859999999997,
+    "inputTokens": 276485,
+    "outputTokens": 3756
+  }
+}

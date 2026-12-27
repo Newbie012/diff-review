@@ -1,0 +1,69 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 56,
+  "title": "feat: choose people's roles for every repository or for one",
+  "sha": "ecf988535399f2de9a7b80d31bdfba331a141ba1",
+  "engine": "ef6444334400c867cfad28c63fbc0fd24f123e21",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "diff-review[bot]",
+  "startedAt": "2026-12-27T22:44:27Z",
+  "finishedAt": "2026-12-27T22:50:18.367Z",
+  "openedAt": "2026-12-27T22:44:00Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "moderate",
+      "title": "A second role chosen quickly isn't saved",
+      "path": "engine/src/dashboard/components/people-roles.tsx",
+      "line": 96,
+      "body": "Each row only locks itself while it saves. Choose Viewer for dana and then for sam before the first commit is done: sam stays \"From GitHub\", with \"It changed while you were editing. Copy your text and reload.\" The old list locked every row and the form during a save, so share one pending state between the rows, `Remove` and `Approve`.",
+      "proof": "```ts\nit(\"should save the roles of two people at once\", async ({ driver }) => {\n  const dana = driver.createPerson({ login: \"dana\" });\n  const sam = driver.createPerson({ login: \"sam\" });\n  driver.createApproval(dana);\n  driver.createApproval(sam);\n  await driver.signIn({ person: driver.admin });\n\n  const responses = await Promise.all([\n    driver.saveRole({ person: dana, repository: null, role: \"viewer\" }),\n    driver.saveRole({ person: sam, repository: null, role: \"viewer\" }),\n  ]);\n\n  expect(responses.map(({ status }) => status)).toEqual([200, 200]); // [200, 409]\n});\n```",
+      "rule": "",
+      "commentId": 5068894824
+    },
+    {
+      "number": 2,
+      "severity": "moderate",
+      "title": "Other texts still say only GitHub access counts",
+      "path": "engine/docs/guide.md",
+      "line": 45,
+      "body": "Someone with maintain access who was made a viewer reads \"Only people who manage this repository on GitHub can see and change its settings\" (`settings.tsx:71`), which they do. The same goes for \"write access\" in `README.md:7` and `guide.md:5`, \"maintain access\" in `guide.md:67` and `:72`, \"can write to\" in `how-it-works.md:16` and `:18`, and the opt-in text in `opt-in.tsx`. Name the role there, such as \"Only repo managers and admins can see and change its settings.\"",
+      "proof": "```ts\nit(\"should not say that managing it on GitHub is enough\", async ({ driver }) => {\n  const person = driver.createPerson({ login: \"dana\" });\n  driver.setAccess({ person, repository: \"acme/shop\", access: \"maintain\" });\n  driver.createApproval({ ...person, repositoryRoles: { \"acme/shop\": \"viewer\" } });\n\n  await driver.openPage({ person, path: \"/settings?repository=acme/shop\" });\n\n  expect(driver.readPage()).not.toContain(\"Only people who manage this repository on GitHub\");\n  // \"Only people who manage this repository on GitHub can see and change its settings.\"\n});\n```",
+      "rule": "engine/AGENTS.md",
+      "commentId": 5068894829
+    },
+    {
+      "number": 3,
+      "severity": "nitpick",
+      "title": "No test shows a chosen admin in the table",
+      "path": "engine/src/dashboard/components/people-roles.tsx",
+      "line": 30,
+      "body": "When every admin is treated as one from `app.json`, a chosen admin can't be changed or removed in the dashboard anymore, and all tests still pass. The same goes for \"Admin, in every repository\" on a repository's page. One test with an approval that has `role: \"admin\"`, opened on both pages, covers both.",
+      "proof": "```sh\n# people-roles.tsx: const fixedAdmins = admins;\nnpx vitest run --project server --project dashboard test/server/roles.spec.ts test/dashboard/settings.spec.ts\n# Tests  58 passed (58)\n```",
+      "rule": "",
+      "commentId": 5068894833
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 241,
+    "turns": 25,
+    "cost": 0.8007783000000002,
+    "inputTokens": 1224552,
+    "outputTokens": 16486,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}

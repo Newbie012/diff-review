@@ -1,0 +1,35 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 50,
+  "title": "feat: give the dashboard a logo instead of a score",
+  "sha": "94ec5483252f96c25835844d67723a83ec517da5",
+  "engine": "8986ce8e60a49cecc4c705bec6d9f69b321c5261",
+  "mode": "learn",
+  "status": "done",
+  "trigger": "learn",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-27T21:51:12Z",
+  "finishedAt": "2026-12-27T21:53:21.732Z",
+  "openedAt": "2026-12-27T21:37:41Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": null,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 2,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 57,
+    "turns": 3,
+    "cost": 0.6262225,
+    "inputTokens": 1337399,
+    "outputTokens": 19080,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}

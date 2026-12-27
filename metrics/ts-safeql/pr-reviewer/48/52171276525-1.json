@@ -1,0 +1,39 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 48,
+  "title": "feat: call this home's reviewer diff-review",
+  "sha": "fd2f6d70b0bcd0dad25072faef675ef8f7b5b4d3",
+  "engine": "ea3827024cb08a8db0c9bc2ec0070487e6f4e9f3",
+  "mode": "reply",
+  "status": "done",
+  "trigger": "reply",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-27T21:04:49Z",
+  "finishedAt": "2026-12-27T21:07:14.478Z",
+  "openedAt": "2026-12-27T20:58:40Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 5,
+  "findings": [],
+  "resolved": [
+    1,
+    2,
+    3
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 31,
+    "turns": 4,
+    "cost": 0.7604211,
+    "inputTokens": 1338153,
+    "outputTokens": 17030,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}

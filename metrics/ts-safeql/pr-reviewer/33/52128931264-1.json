@@ -1,0 +1,67 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 33,
+  "title": "docs: make the README short, and move the details to a guide",
+  "sha": "f4cfb0a512f9021399025364caed0e36a7311c96",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedAt": "2026-12-27T15:18:12Z",
+  "finishedAt": "2026-12-27T15:21:34.835Z",
+  "openedAt": "2026-12-27T15:17:50Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 4,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "nitpick",
+      "title": "An approval alone isn't enough to get a review",
+      "path": "README.md",
+      "line": 7,
+      "body": "Someone with an approval and only read access follows these steps, tags the app, and gets no review, no 👀 and no explanation. The old README asked for write access here, and now only the guide does. Say: \"You need write access to the repository, and an admin who lets you in. Then:\"",
+      "proof": "```ts\nit(\"should review a PR when an approved person tags the app\", async ({ driver }) => {\n  const dana = driver.createPerson({ login: \"dana\" });\n  driver.setAccess({ person: dana, repository: \"acme/shop\", access: \"read\" });\n  driver.createApproval(dana);\n  const pull = driver.createPull({});\n\n  await driver.commentOnPull({ pull, by: dana, text: `@${app.name} have a look` });\n\n  expect(driver.listLabels({ pull })).toEqual([app.name]); // [], and [\"review-owl\"] with \"write\"\n});\n```",
+      "rule": "",
+      "commentId": 5067005577
+    },
+    {
+      "number": 2,
+      "severity": "nitpick",
+      "title": "\"Every push\" isn't true for forks and paused PRs",
+      "path": "README.md",
+      "line": 12,
+      "body": "Tag the app on a PR from a fork and it gets one review, while later pushes get none. Any PR also pauses after 10 reviews. The old README had these exceptions on the same page, and the link to the guide below doesn't mention them: say \"it reviews every push, with [a few exceptions](docs/guide.md#start-a-review)\".",
+      "proof": "```ts\nit(\"should review a push to a PR from a fork\", async ({ driver }) => {\n  const pull = driver.createPull({ isFork: true, labeledBy: driver.admin });\n\n  await driver.pushToPull({ pull, by: driver.admin });\n\n  expect(driver.listRuns()).toMatchObject([{ trigger: \"review\" }]); // [], and one run without isFork\n});\n```",
+      "rule": "",
+      "commentId": 5067005581
+    },
+    {
+      "number": 3,
+      "severity": "nitpick",
+      "title": "Most people can't read the memory, as this says",
+      "path": "docs/guide.md",
+      "line": 60,
+      "body": "\"You can read and edit it in the dashboard\" only holds for the people in the table below. Someone with write access sees neither the organization's part nor the repository's, only what it remembers about their own PRs. The table says who can edit, not who can read: say \"The people in this table can read and edit it\".",
+      "proof": "```ts\nit(\"should show the memory of a repository to a developer\", async ({ driver }) => {\n  const dana = driver.createPerson({ login: \"dana\" });\n  driver.setAccess({ person: dana, repository: \"acme/shop\", access: \"write\" });\n  driver.createApproval(dana);\n  driver.createMemory({ about: \"acme/shop\", text: \"- Be brief (acme/shop#7).\" });\n  await driver.signIn({ person: dana });\n\n  const { memories } = await driver.readDashboard();\n\n  expect(memories).toHaveProperty([\"acme/shop\"]); // {}, and it's there with \"maintain\"\n});\n```",
+      "rule": "",
+      "commentId": 5067005584
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 109,
+    "turns": 20,
+    "cost": 0.5248415,
+    "inputTokens": 771332,
+    "outputTokens": 10880,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}

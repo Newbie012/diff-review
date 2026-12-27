@@ -1,0 +1,18 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 13,
+  "title": "refactor: follow the lint rules everywhere",
+  "sha": "f536305da43abf860ec531a7031430ff25d43a20",
+  "mode": "rejected",
+  "status": "rejected",
+  "finishedAt": "2026-12-27T10:47:11.741Z",
+  "score": 1,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": null
+}

@@ -1,0 +1,34 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 39,
+  "title": "fix: learn again when the memory changed in the meantime",
+  "sha": "841184d243c994cf83ab7013e26a25798dc96191",
+  "mode": "learn",
+  "status": "done",
+  "trigger": "learn",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-27T19:43:22Z",
+  "finishedAt": "2026-12-27T19:45:54.623Z",
+  "openedAt": "2026-12-27T16:11:14Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": null,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 3,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 72,
+    "turns": 4,
+    "cost": 1.3341424999999998,
+    "inputTokens": 1570840,
+    "outputTokens": 23973,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}

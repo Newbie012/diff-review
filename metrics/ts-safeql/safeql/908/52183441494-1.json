@@ -1,0 +1,35 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 908,
+  "title": "ci: stop closing pull requests automatically",
+  "sha": "f94828c10d3cb254eec1b7e791191665fc0d5542",
+  "engine": "ebc99787e25d3b111817106d7699b63d412f892e",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "diff-review[bot]",
+  "startedAt": "2026-12-27T22:49:54Z",
+  "finishedAt": "2026-12-27T22:52:56.673Z",
+  "openedAt": "2026-12-27T22:47:13Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 5,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 43,
+    "turns": 14,
+    "cost": 0.2733705,
+    "inputTokens": 418768,
+    "outputTokens": 3705,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}

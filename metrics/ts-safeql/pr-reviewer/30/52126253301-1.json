@@ -1,0 +1,67 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 30,
+  "title": "docs: make the README about using the reviewer, and add notes for agents",
+  "sha": "d8b306848ffc900063cefea564b7829f980b7d3b",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedAt": "2026-12-27T14:56:45Z",
+  "finishedAt": "2026-12-27T15:01:00.059Z",
+  "openedAt": "2026-12-27T14:53:05Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "moderate",
+      "title": "An app moved with the same secrets can't start reviews",
+      "path": "docs/set-up.md",
+      "line": 52,
+      "body": "A private key downloaded from GitHub starts with `BEGIN RSA PRIVATE KEY`. Node accepts it, but on Cloudflare every webhook that starts a review gets a 500, because only `pnpm run setup` converts the key. The other way, `pnpm run setup` never shows the secrets and Cloudflare doesn't give them back, so there is nothing to copy: say to make a new key, client secret and webhook secret, and for Cloudflare to convert the key with `openssl pkcs8 -topk8 -nocrypt -in key.pem` and deploy with `pnpm run deploy`, not `setup`.",
+      "proof": "```sh\n# .dev.vars has APP_PRIVATE_KEY=\"-----BEGIN RSA PRIVATE KEY-----…\", then a signed `labeled` webhook\nnpx wrangler dev\n# Error: [universal-github-app-jwt] Private Key is in PKCS#1 format, but only PKCS#8 is supported.\n# POST / 500 Internal Server Error\n\n# The same key and webhook with `node worker/node.ts` get as far as GitHub:\n# RequestError [HttpError]: Integration not found (the app in this test is made up)\n```",
+      "rule": "",
+      "commentId": 5066914569
+    },
+    {
+      "number": 2,
+      "severity": "nitpick",
+      "title": "The page doesn't say that setup only works with Cloudflare",
+      "path": "docs/set-up.md",
+      "line": 24,
+      "body": "The description says that the setup page tells people this, but the sentence from the old README, \"`pnpm run setup` always deploys a Worker\", is gone. `AGENTS.md` says that `setup/` \"Creates the app\", so someone on Node can run it and get a deploy to Cloudflare. Add here: \"`pnpm run setup` only works with Cloudflare, so create the app by hand.\"",
+      "proof": "```sh\ngrep -n \"pnpm run setup\" docs/*.md README.md\n# docs/set-up.md:48: Sign in with `gh auth login`, then run … `pnpm run setup`. (only under Cloudflare)\n```",
+      "rule": "",
+      "commentId": 5066914579
+    },
+    {
+      "number": 3,
+      "severity": "nitpick",
+      "title": "The rule about visible files leaves out reviews of forks",
+      "path": "AGENTS.md",
+      "line": 35,
+      "body": "Reviews of forks don't use the list in `review.yml`. `review-fork.yml` has its own, without `settings/`, and its `try` job gets only `review/actions.ts` and `review/fork/`. An agent that lets `review/actions.ts` import something from `settings/` finds it in `review.yml`, and still breaks every review of a fork: name both lists here.",
+      "proof": "```sh\ngrep -nE \"^ *[/]settings|cp -r review\" .github/workflows/*.yml\n# review.yml:94:            /settings/\n# review.yml:95:            /settings.json\n# review-fork.yml:83:          cp -r review/actions.ts review/fork tests/review/\n```",
+      "rule": "",
+      "commentId": 5066914585
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 159,
+    "turns": 27,
+    "cost": 0.6441475,
+    "inputTokens": 971123,
+    "outputTokens": 15969,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}

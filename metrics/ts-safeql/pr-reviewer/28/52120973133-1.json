@@ -1,0 +1,47 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 28,
+  "title": "refactor: keep the paths of the data in one place",
+  "sha": "41f522907c0364542a6e59df57e4821fc141c83b",
+  "mode": "review",
+  "status": "done",
+  "finishedAt": "2026-12-27T14:25:43.023Z",
+  "score": 4,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "nitpick",
+      "title": "Tests don't notice a changed preparation or report path",
+      "path": "settings/paths.ts",
+      "line": 5,
+      "body": "The description says that the tests notice when a path changes, but all 289 pass with `PREPARE = \"prepare2\"`, and also with another `REPORT` or `action.yml`. With a wrong `PREPARE`, the dashboard would say that no repository has its test steps. `readTrees` in `test/fakes/github.ts` ignores the paths in the query and always answers from `prepare`; let it read the `HEAD:<path>` expressions that the server sends, and cover or name the other two.",
+      "proof": "```sh\nsed -i 's#\"prepare\"#\"prepare2\"#' settings/paths.ts\nnpx vitest --run test metrics-report settings\n# Test Files  26 passed (26)\n#      Tests  289 passed (289)\n```",
+      "rule": "",
+      "commentId": 5066756811
+    },
+    {
+      "number": 2,
+      "severity": "nitpick",
+      "title": "The Worker still names `app.json` itself",
+      "path": "settings/paths.ts",
+      "line": 1,
+      "body": "The description says that only the workflows and the text for Claude still spell out paths, but `worker/index.ts` imports `../app.json` directly. When `APP_INFO` changes, the Node server follows and the Cloudflare Worker doesn't. A static import can't use the constant, so name this third place in the description or in a comment here.",
+      "proof": "```sh\ngrep -rn 'app\\.json\"' worker/*.ts review settings --include=*.ts\n# worker/index.ts:1:import appInfo from \"../app.json\" with { type: \"json\" };\n# settings/paths.ts:1:export const APP_INFO = \"app.json\";\n```",
+      "rule": "",
+      "commentId": 5066756816
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 647,
+    "turns": 18,
+    "cost": 0.4339806,
+    "inputTokens": 751006,
+    "outputTokens": 6481
+  }
+}

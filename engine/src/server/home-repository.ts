@@ -1,0 +1,266 @@
+import type { App, Octokit } from "octokit";
+import type { AppInfo } from "../settings/app-info.ts";
+import { MEMORY, METRICS, PREPARE, SETTINGS, toMemoryPath } from "../settings/paths.ts";
+import { isOptedIn } from "../settings/people.ts";
+import type { Person, Settings, SettingsFile } from "../settings/settings.ts";
+import type { ActiveRun, HomeData, Memory, PastRun } from "./dashboard-data.ts";
+
+type TreeObject = {
+  oid?: string;
+  text?: string;
+  entries?: { name: string; object: TreeObject }[];
+};
+
+type TreesResponse = {
+  repository: Record<"settings" | "metrics" | "memory" | "prepare", TreeObject | null>;
+};
+
+type RepositoryChange = { repository: string; changes: Partial<Settings>; person: Person };
+
+type MemoryChange = { name: string; memory: Memory; person: Person };
+
+type SettingsChange = {
+  message: string;
+  person: Person;
+  change: (settings: SettingsFile) => SettingsFile;
+};
+
+type RepositoryName = { owner: string; repo: string };
+
+type RepositoryFile = { path: string; oid: string; text: string };
+
+export class HomeRepository {
+  private readonly github: Octokit;
+  private readonly address: string;
+  private readonly name: RepositoryName;
+
+  constructor(github: Octokit, { home }: AppInfo) {
+    this.github = github;
+    this.address = `https://github.com/${home}`;
+    this.name = splitName(home);
+  }
+
+  async readAll(): Promise<HomeData> {
+    const { repository } = await this.github.graphql<TreesResponse>(
+      `query ($owner: String!, $repo: String!) {
+        repository(owner: $owner, name: $repo) {
+          settings: object(expression: "HEAD:${SETTINGS}") { ${selectFiles(0)} }
+          metrics: object(expression: "HEAD:${METRICS}") { ${selectFiles(4)} }
+          memory: object(expression: "HEAD:${MEMORY}") { ${selectFiles(2)} }
+          prepare: object(expression: "HEAD:${PREPARE}") { ${selectFiles(3)} }
+        }
+      }`,
+      this.name,
+    );
+
+    const settings: SettingsFile = JSON.parse(repository.settings?.text ?? "");
+
+    const runs: PastRun[] = listFiles(repository.metrics, "").map(({ path, text }) => ({
+      ...JSON.parse(text),
+      address: `${this.address}/actions/runs/${toAttempt(path)}`,
+    }));
+
+    return {
+      settings,
+      runs,
+      memories: Object.fromEntries(
+        listFiles(repository.memory, "").map(({ path, oid, text }) => {
+          return [path.replace(/\.md$/, ""), { text, sha: oid }];
+        }),
+      ),
+      prepared: listFiles(repository.prepare, "").map(({ path }) => path.replace(/\/[^/]+$/, "")),
+    };
+  }
+
+  async readSettings(): Promise<SettingsFile> {
+    return (await this.readSettingsFile()).settings;
+  }
+
+  async findActiveRuns(): Promise<ActiveRun[]> {
+    const { data } = await this.github.rest.actions.listWorkflowRuns({
+      ...this.name,
+      workflow_id: "review.yml",
+      per_page: 20,
+    });
+
+    const runs = data.workflow_runs.flatMap(
+      ({ status, display_title: title, html_url: address }) => {
+        const [, trigger, repository, number] = /^(\w+) (\S+)#(\d+)$/.exec(title) ?? [];
+
+        return status === "completed" || trigger === undefined || repository === undefined
+          ? []
+          : { trigger, repository, number: Number(number), address };
+      },
+    );
+
+    const toName = ({ repository, number }: ActiveRun) => `${repository}#${number}`;
+    return [...new Map(runs.map((run) => [toName(run), run])).values()];
+  }
+
+  async saveDefaults(changes: Partial<Settings>, person: Person) {
+    await this.changeSettings({
+      message: "Change the default settings",
+      person,
+      change: (settings) => ({
+        ...settings,
+        defaults: { ...settings.defaults, ...changes },
+      }),
+    });
+  }
+
+  async saveRepository({ repository, changes, person }: RepositoryChange) {
+    await this.changeSettings({
+      message: `Change the settings of ${repository}`,
+      person,
+      change: (settings) => {
+        const { [repository]: _, ...others } = settings.repositories;
+        const isDefault = Object.keys(changes).length === 0;
+
+        return {
+          ...settings,
+          repositories: isDefault ? others : { ...others, [repository]: changes },
+        };
+      },
+    });
+  }
+
+  async addApproval(approved: Person, person: Person) {
+    await this.changeSettings({
+      message: `Approve ${approved.login}`,
+      person,
+      change: (settings) => {
+        const others = (settings.approved ?? []).filter(({ id }) => id !== approved.id);
+        return { ...settings, approved: [...others, approved] };
+      },
+    });
+  }
+
+  async removeApproval(approved: Person, person: Person) {
+    await this.changeSettings({
+      message: `Remove the approval of ${approved.login}`,
+      person,
+      change: (settings) => ({
+        ...settings,
+        approved: settings.approved?.filter(({ id }) => id !== approved.id),
+        optedIn: settings.optedIn?.filter(({ id }) => id !== approved.id),
+      }),
+    });
+  }
+
+  async saveOptIn(person: Person, isOn: boolean) {
+    await this.changeSettings({
+      message: `Turn ${isOn ? "on" : "off"} automatic reviews for ${person.login}`,
+      person,
+      change: (settings) => {
+        if (isOn === isOptedIn(person, settings)) {
+          return settings;
+        }
+
+        const others = (settings.optedIn ?? []).filter(({ id }) => id !== person.id);
+        return { ...settings, optedIn: isOn ? [...others, person] : others };
+      },
+    });
+  }
+
+  async saveMemory({ name, memory, person }: MemoryChange) {
+    await this.commit({
+      path: toMemoryPath(name),
+      message: `Edit the memory of ${name}`,
+      text: `${memory.text.replaceAll("\r\n", "\n").trimEnd()}\n`,
+      sha: memory.sha,
+      person,
+    });
+  }
+
+  private async changeSettings({ message, person, change }: SettingsChange) {
+    const { settings, sha } = await this.readSettingsFile();
+    const text = toText(change(settings));
+
+    if (text !== toText(settings)) {
+      await this.commit({ path: SETTINGS, message, text, sha, person });
+    }
+  }
+
+  private async readSettingsFile(): Promise<{ settings: SettingsFile; sha: string }> {
+    const { data } = await this.github.rest.repos.getContent({
+      ...this.name,
+      path: SETTINGS,
+    });
+
+    if (!("content" in data)) {
+      throw new Error(`${SETTINGS} is not a file.`);
+    }
+
+    return { settings: JSON.parse(decode(data.content)), sha: data.sha };
+  }
+
+  private async commit(commit: {
+    path: string;
+    message: string;
+    text: string;
+    sha: string;
+    person: Person;
+  }) {
+    const { path, message, text, sha, person } = commit;
+
+    await this.github.rest.repos.createOrUpdateFileContents({
+      ...this.name,
+      path,
+      message,
+      content: encode(text),
+      sha: sha === "" ? undefined : sha,
+      request: { retries: 0 },
+      author: {
+        name: person.login,
+        email: `${person.id}+${person.login}@users.noreply.github.com`,
+      },
+    });
+  }
+}
+
+export async function openHome(app: App, { home }: AppInfo): Promise<Octokit> {
+  const { data } = await app.octokit.rest.apps.getRepoInstallation(splitName(home));
+  return app.getInstallationOctokit(data.id);
+}
+
+function selectFiles(depth: number): string {
+  const file = "... on Blob { oid text }";
+
+  return depth === 0
+    ? file
+    : `${file} ... on Tree { entries { name object { ${selectFiles(depth - 1)} } } }`;
+}
+
+function listFiles(object: TreeObject | null, path: string): RepositoryFile[] {
+  if (object?.oid !== undefined && object.text !== undefined) {
+    return [{ path, oid: object.oid, text: object.text }];
+  }
+
+  return (object?.entries ?? []).flatMap((entry) => {
+    return listFiles(entry.object, path === "" ? entry.name : `${path}/${entry.name}`);
+  });
+}
+
+function splitName(name: string): RepositoryName {
+  const [owner = "", repo = ""] = name.split("/");
+  return { owner, repo };
+}
+
+function toAttempt(path: string): string {
+  const [run, attempt] = path.replace(/^.*\/|\.json$/g, "").split("-");
+  return `${run}/attempts/${attempt}`;
+}
+
+function toText(settings: SettingsFile): string {
+  return `${JSON.stringify(settings, null, 2)}\n`;
+}
+
+function encode(text: string): string {
+  return btoa(
+    Array.from(new TextEncoder().encode(text), (byte) => String.fromCharCode(byte)).join(""),
+  );
+}
+
+function decode(content: string): string {
+  return new TextDecoder().decode(Uint8Array.from(atob(content), (letter) => letter.charCodeAt(0)));
+}

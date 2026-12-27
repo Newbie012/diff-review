@@ -1,0 +1,26 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 20,
+  "title": "feat: review the PRs of people who opted in, or every PR",
+  "sha": "b0180c7ae4b2aa2c97ed458862ab087a187bb654",
+  "mode": "review",
+  "status": "done",
+  "finishedAt": "2026-12-27T12:15:17.724Z",
+  "score": 5,
+  "findings": [],
+  "resolved": [
+    3
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 23,
+    "turns": 4,
+    "cost": 0.7766085999999999,
+    "inputTokens": 1394009,
+    "outputTokens": 15352
+  }
+}

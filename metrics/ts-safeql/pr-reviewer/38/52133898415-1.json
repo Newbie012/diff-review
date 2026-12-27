@@ -1,0 +1,57 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 38,
+  "title": "docs: move the docs to engine/",
+  "sha": "e5d25f810503e7e3195a3610f623c6ed87e6d0ac",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "diff-review[bot]",
+  "startedAt": "2026-12-27T15:58:26Z",
+  "finishedAt": "2026-12-27T16:01:46.380Z",
+  "openedAt": "2026-12-27T15:58:00Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "moderate",
+      "title": "A failed build leaves the review waiting for its exit code",
+      "path": "engine/docs/prepare.md",
+      "line": 26,
+      "body": "`shell: bash` runs with `-e`, so when `pnpm build` fails, the group stops before the `echo` and `context/prepared.txt` is never written. A review then waits for a file that doesn't come, and a review of a fork waits its full 10 minutes. Put `set +e` on the first line inside the braces: then the file says `exit code 1`. `prepare/ts-safeql/safeql/action.yml` has the same gap.",
+      "proof": "```sh\n# step.sh is the example, with `true && false` for an install that works and a build that fails\ncd pr && bash --noprofile --norc -eo pipefail ../step.sh; sleep 0.5\ncat ../context/prepared.txt\n# cat: ../context/prepared.txt: No such file or directory\n# with `set +e` as the first line in the braces: exit code 1\n```",
+      "rule": "",
+      "commentId": 5067184533
+    },
+    {
+      "number": 2,
+      "severity": "nitpick",
+      "title": "Five paths don't start in the main folder",
+      "path": "engine/AGENTS.md",
+      "line": 3,
+      "body": "This line says that the paths here start in the main folder, but `docs/guide.md`, `docs/how-it-works.md`, `docs/set-up.md`, `GLOSSARY.md` and `.agents/docs/testing.md` start in `engine/`. An agent that follows the line looks for `docs/set-up.md` in the main folder and finds nothing. Add that links start in this folder.",
+      "proof": "```sh\n# in the main folder\nls docs/set-up.md GLOSSARY.md\n# ls: cannot access 'docs/set-up.md': No such file or directory\n# ls: cannot access 'GLOSSARY.md': No such file or directory\n```",
+      "rule": "",
+      "commentId": 5067184538
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 94,
+    "turns": 16,
+    "cost": 0.36874330000000005,
+    "inputTokens": 468014,
+    "outputTokens": 7909,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 19,
+  "title": "feat: let developers start and steer reviews on GitHub",
+  "sha": "a4ba939b55ad170c42cac1196c71f572a73ea3b2",
+  "mode": "review",
+  "status": "done",
+  "finishedAt": "2026-12-27T11:53:14.667Z",
+  "score": 3,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "moderate",
+      "title": "Reviews continue after a developer who tagged loses access",
+      "path": "review/start.ts",
+      "line": 106,
+      "body": "When a developer tags the app on a PR without the label, the server adds the label as the reviewer, and this line always accepts the reviewer. Take away dana's approval and access after `@diff-review look`, and every later push is still reviewed, while the README says that taking access away also works for tags. Save who asked and check that person here, or say in the README that a tag keeps counting.",
+      "proof": "```ts\nit(\"should stop after a push when whoever tagged it lost access\", async ({ driver }) => {\n  const dana = driver.createPerson({ login: \"dana\" });\n  driver.setAccess({ person: dana, repository: \"acme/shop\", access: \"write\" });\n  await driver.signIn({ person: driver.admin });\n  await driver.approvePerson(dana);\n  const pull = driver.createPull();\n  await driver.commentOnPull({ pull, by: dana, text: `@${app.name} look` });\n  await driver.runNextWorkflow({});\n\n  await driver.removeApproval(dana);\n  driver.setAccess({ person: dana, repository: \"acme/shop\", access: \"none\" });\n  await driver.pushToPull({ pull, by: pull.author });\n  const { outputs } = await driver.startRun({ trigger: \"review\", pull });\n\n  expect(outputs.mode).toBe(\"skip\"); // \"review\", and \"skip\" when dana added the label by hand\n});\n```",
+      "rule": "",
+      "commentId": 5066111126
+    },
+    {
+      "number": 2,
+      "severity": "moderate",
+      "title": "A comment made while a review starts is ignored",
+      "path": "review/start.ts",
+      "line": 32,
+      "body": "The list of people is made in the first job, but the comments are read later, in the next one. When an admin opens a PR and tags the app before that second job reads the comments, Claude sees the comment next to \"People who decide: nobody yet\", and the run for the tag then stops because the review \"already read this comment\". Before, Claude knew the admins from `app.json`; save the time of this list as `read-at`, so that a later comment gets its own answer.",
+      "proof": "```ts\nit(\"should answer a tag that came while the review started\", async ({ driver }) => {\n  const pull = driver.createPull({ labeledBy: driver.admin });\n  const review = await driver.startRun({ trigger: \"review\", pull, readAt: \"2026-12-27T01:10:40Z\" });\n  await driver.commentOnPull({ pull, by: driver.admin, text: `@${app.name} leave the names alone` });\n  await driver.finishRun({ run: review });\n\n  // The run for the tag does nothing: \"Sure.\" is never posted.\n  const commentedAt = \"2026-12-27T01:10:30Z\";\n  await driver.runWorkflow({ trigger: \"reply\", pull, commentedAt, answer: { answer: \"Sure.\" } });\n\n  expect(review.outputs.people).toContain(\"admin\"); // \"nobody yet\"\n});\n```",
+      "rule": "",
+      "commentId": 5066111130
+    },
+    {
+      "number": 3,
+      "severity": "nitpick",
+      "title": "A finding that a developer declined can become a rule",
+      "path": "review/instructions.md",
+      "line": 103,
+      "body": "This line lets Claude learn from everything that was \"declined\", without saying by whom, and also says that what a developer asks for counts on this PR only. When a developer replies \"it's on purpose\", both apply, so it can still end up in the memory as \"Don't report X\". Write \"declined by a `manager` or an `admin`\".",
+      "proof": "",
+      "rule": "",
+      "commentId": 5066111133
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 167,
+    "turns": 19,
+    "cost": 0.5792894,
+    "inputTokens": 648035,
+    "outputTokens": 9989
+  }
+}

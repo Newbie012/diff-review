@@ -1,0 +1,26 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 902,
+  "title": "feat(plugin-typeorm): check the values of query()",
+  "sha": "025d0feef33ca6943f8ec389bc8fdcc36f6a366f",
+  "mode": "reply",
+  "status": "done",
+  "finishedAt": "2026-12-27T03:59:23.398Z",
+  "score": 5,
+  "findings": [],
+  "resolved": [
+    4
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 10,
+    "turns": 3,
+    "cost": 1.6470850000000001,
+    "inputTokens": 3788349,
+    "outputTokens": 47438
+  }
+}

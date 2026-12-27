@@ -1,0 +1,29 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 27,
+  "title": "feat: run the dashboard and its server on Node",
+  "sha": "a13a1b42b5811cc02662af549529e8a3f8efd006",
+  "mode": "review",
+  "status": "done",
+  "finishedAt": "2026-12-27T14:10:16.985Z",
+  "score": 5,
+  "findings": [],
+  "resolved": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 77,
+    "turns": 6,
+    "cost": 0.7415564000000001,
+    "inputTokens": 1110548,
+    "outputTokens": 18955
+  }
+}

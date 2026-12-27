@@ -1,0 +1,39 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 897,
+  "title": "fix(eslint-plugin): apply skipTypeAnnotations only to the tag it is set on",
+  "sha": "7e0808f3cb6dbb5bb9dc9f764606b9b82978e952",
+  "mode": "review",
+  "status": "done",
+  "finishedAt": "2026-12-27T01:10:07.080Z",
+  "score": 2,
+  "findings": [
+    {
+      "number": 3,
+      "severity": "major",
+      "title": "`skipTypeAnnotations` on `sql` no longer skips anything",
+      "path": "packages/eslint-plugin/src/rules/check-sql.rule.ts",
+      "line": 691,
+      "body": "With `targets: [{ tag: \"sql\", skipTypeAnnotations: true }]`, the plugin's own `sql` target is now added next to it, so both name `sql` and the second one still checks its types. The same happens with `tag: \"*\"` and with the `tag: \"@(sql|tx)\"` that the changeset recommends, and all three skip `sql` on `main`. Using only the first target that names the tag, `named.slice(0, 1)`, fixes all three and keeps the plugin's tests green.",
+      "proof": "```ts\nruleTester.run(\"skipTypeAnnotations of one tag\", rules[\"check-sql\"], {\n  valid: [\"sql\", \"@(sql|tx)\", \"*\"].map((tag) => ({\n    name: `should skip the types of sql with the tag ${tag}`,\n    options: withConnection({ targets: [{ tag, skipTypeAnnotations: true }] }),\n    code: toPostgresSource(\"sql<{ id: string }[]>`SELECT id FROM users`\"),\n    // incorrectTypeAnnotations, fix: \"<{ id: number }[]>\". All three pass on main\n  })),\n  invalid: [],\n});\n```",
+      "rule": "",
+      "commentId": 5063812701
+    }
+  ],
+  "resolved": [
+    1,
+    2
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 123,
+    "turns": 9,
+    "cost": 0.6963436,
+    "inputTokens": 1215899,
+    "outputTokens": 16837
+  }
+}

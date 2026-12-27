@@ -1,0 +1,34 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 35,
+  "title": "feat: leave deleted files out of the size of a PR",
+  "sha": "ed352cd460a8fe53b51ef949da8a0a942bc7e8f7",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "diff-review[bot]",
+  "startedAt": "2026-12-27T15:28:26Z",
+  "finishedAt": "2026-12-27T15:31:02.193Z",
+  "openedAt": "2026-12-27T15:28:03Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 5,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 72,
+    "turns": 11,
+    "cost": 0.34460009999999996,
+    "inputTokens": 277038,
+    "outputTokens": 3467,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}

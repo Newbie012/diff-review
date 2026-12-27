@@ -1,0 +1,28 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 905,
+  "title": "feat(plugin-typeorm): publish the TypeORM plugin",
+  "sha": "bc37abc9da20ca694e846b358146ce2d585df097",
+  "mode": "review",
+  "status": "done",
+  "finishedAt": "2026-12-27T05:37:46.096Z",
+  "score": 5,
+  "findings": [],
+  "resolved": [
+    1,
+    2,
+    3
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 85,
+    "turns": 8,
+    "cost": 1.1165461,
+    "inputTokens": 2310006,
+    "outputTokens": 25028
+  }
+}

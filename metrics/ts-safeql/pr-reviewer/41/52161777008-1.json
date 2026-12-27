@@ -1,0 +1,57 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 41,
+  "title": "feat: save the version of the engine with each run",
+  "sha": "b29b64109ee5dd4c529981376b5850740b769b16",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "diff-review[bot]",
+  "startedAt": "2026-12-27T19:45:23Z",
+  "finishedAt": "2026-12-27T19:48:06.908Z",
+  "openedAt": "2026-12-27T19:44:58Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 4,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "nitpick",
+      "title": "A new prompt in the workflow keeps the same version",
+      "path": "engine/docs/how-it-works.md",
+      "line": 37,
+      "body": "This says `engine` is the version that ran, but the prompt and the pinned Claude action are in `review.yml`, outside `engine/`. A change to either can change the score or the cost, and the runs before and after it still have the same hash. Say so here, for example: \"It leaves out the workflows, so a new prompt or Claude action there doesn't change it.\"",
+      "proof": "```sh\ngit rev-parse HEAD:engine # 4e07435afb29afd7783f573e4543b47a1f9f603c\nsed -i 's/Your tone:/Tone:/' .github/workflows/review.yml\ngit commit -qam \"change the prompt\"\ngit rev-parse HEAD:engine # 4e07435afb29afd7783f573e4543b47a1f9f603c, the same\n```",
+      "rule": "",
+      "commentId": 5068155871
+    },
+    {
+      "number": 2,
+      "severity": "nitpick",
+      "title": "The glossary doesn't have the new word \"engine\"",
+      "path": "engine/src/review/run-metrics.ts",
+      "line": 31,
+      "body": "`engine` is now a name in the saved metrics and means a version, but `engine/GLOSSARY.md` has neither \"engine\" nor \"version\". New words go there first. For example: \"**Engine**: the reviewer's own code in `engine/`, the same for every organization. Its version is the hash of that folder.\"",
+      "proof": "",
+      "rule": "engine/AGENTS.md",
+      "commentId": 5068155878
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 78,
+    "turns": 15,
+    "cost": 0.3045518,
+    "inputTokens": 322245,
+    "outputTokens": 7043,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 900,
+  "title": "feat(plugin-typeorm): check the SQL and the row type of query()",
+  "sha": "02b4beb936c3d7ec12b1ee07533acfa9dc7e6c21",
+  "mode": "review",
+  "status": "done",
+  "finishedAt": "2026-12-27T02:33:44.486Z",
+  "score": 5,
+  "findings": [],
+  "resolved": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 142,
+    "turns": 8,
+    "cost": 0.8248477999999999,
+    "inputTokens": 1244850,
+    "outputTokens": 22798
+  }
+}

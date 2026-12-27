@@ -1,0 +1,35 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 42,
+  "title": "feat: show scores as plain rings",
+  "sha": "eda6849acfe01664b0004ace8a49078c5fff3309",
+  "engine": "aa54707c8bfb35c1de0a259216f05a6922b6e56b",
+  "mode": "learn",
+  "status": "done",
+  "trigger": "learn",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-27T20:05:08Z",
+  "finishedAt": "2026-12-27T20:07:57.569Z",
+  "openedAt": "2026-12-27T19:48:37Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": null,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 3,
+    "declined": 1,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 85,
+    "turns": 5,
+    "cost": 1.1739590000000002,
+    "inputTokens": 2552465,
+    "outputTokens": 33619,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}

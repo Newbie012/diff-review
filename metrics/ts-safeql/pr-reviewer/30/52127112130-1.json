@@ -1,0 +1,60 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 30,
+  "title": "docs: make the README about using the reviewer, and add notes for agents",
+  "sha": "368bb09bb1dfa19eaf4375eb52b43afeb08b2096",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedAt": "2026-12-27T15:03:48Z",
+  "finishedAt": "2026-12-27T15:06:24.817Z",
+  "openedAt": "2026-12-27T14:53:05Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 4,
+  "findings": [
+    {
+      "number": 4,
+      "severity": "nitpick",
+      "title": "A move to Cloudflare deploys with the old address",
+      "path": "docs/set-up.md",
+      "line": 55,
+      "body": "These steps deploy first and change `site` after that, but the address is part of what gets deployed, so every page on a new address answers 404 until a second deploy. They also leave out `wrangler.jsonc`, which someone on Node never had to change and which still has the address of this app. Say to change `site` and `wrangler.jsonc` before the deploy, and to sign in with `npx wrangler login`.",
+      "proof": "```sh\n# The server with the old `site`, asked for its page on both addresses\ncurl -s -o /dev/null -w \"%{http_code}\\n\" -H \"Host: diff-review.eliya.app\" http://127.0.0.1:8833/ # 200\ncurl -s -o /dev/null -w \"%{http_code}\\n\" -H \"Host: new.acme.dev\" http://127.0.0.1:8833/        # 404\n```",
+      "rule": "",
+      "commentId": 5066939099
+    },
+    {
+      "number": 5,
+      "severity": "nitpick",
+      "title": "A key pasted into the JSON file loses all five secrets",
+      "path": "docs/set-up.md",
+      "line": 59,
+      "body": "`converted.pem` has many lines, and a JSON text can't. When someone pastes it as it is, Wrangler reads the file as `.env` instead and finds one secret, named after a piece of the key, and none of the five. Say to write each line break as `\\n`, or let `jq -n --rawfile key converted.pem '{APP_PRIVATE_KEY: $key, ...}'` make the file.",
+      "proof": "```sh\n# secrets.json has the five secrets, with converted.pem pasted between the quotes\nnpx wrangler deploy --dry-run --secrets-file secrets.json\n# env.ASSETS                                   Assets\n# env.fLJOIDUEtScxPVZDf8dbIQ (\"(hidden)\")      Secret   <- the only secret, a piece of the test key\n\n# With \\n for each line break, all five secrets are listed\n```",
+      "rule": "",
+      "commentId": 5066939104
+    }
+  ],
+  "resolved": [
+    1,
+    2,
+    3
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 61,
+    "turns": 5,
+    "cost": 0.8127232,
+    "inputTokens": 1479786,
+    "outputTokens": 21273,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}

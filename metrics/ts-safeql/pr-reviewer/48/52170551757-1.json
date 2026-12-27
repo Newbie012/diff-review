@@ -1,0 +1,69 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 48,
+  "title": "feat: call this home's reviewer diff-review",
+  "sha": "fd2f6d70b0bcd0dad25072faef675ef8f7b5b4d3",
+  "engine": "ea3827024cb08a8db0c9bc2ec0070487e6f4e9f3",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "codenanny[bot]",
+  "startedAt": "2026-12-27T20:59:03Z",
+  "finishedAt": "2026-12-27T21:03:33.067Z",
+  "openedAt": "2026-12-27T20:58:40Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "moderate",
+      "title": "Open PRs stop getting reviews after the label is renamed",
+      "path": "app.json",
+      "line": 3,
+      "body": "GitHub keeps the old name in a PR's `labeled` events when a label is renamed: facebook/react#1355 has the label `Partner`, but its events only say `Facebook`. `findLabeler` looks for `diff-review` in those events and finds nobody, so each later push to an open PR is skipped, without a word on the PR. After the deploy, take the label off each open PR and add it again, and put that step in the description next to \"rename the labels\".",
+      "proof": "```ts\nit(\"should review a push after the label was renamed\", async ({ driver }) => {\n  const pull = driver.createPull({ labeledBy: driver.admin });\n  await driver.reviewPull({ pull });\n  // As on GitHub: the PR has the new label, its event has the old name\n  driver.state.pulls[0].labelEvents[0].label = \"old-owl\";\n\n  const { outputs } = await driver.startRun({ trigger: \"review\", pull });\n\n  expect(outputs.mode).toBe(\"review\"); // \"skip\"\n});\n```",
+      "rule": "",
+      "commentId": 5068464095
+    },
+    {
+      "number": 2,
+      "severity": "moderate",
+      "title": "Open PRs lose their findings and can turn green",
+      "path": "app.json",
+      "line": 3,
+      "body": "The main comment of an open PR starts with `<!-- codenanny `, so the next review doesn't find it and starts from nothing in a second comment. A PR at 3/5 with an open finding then gets 5/5, and the old comment keeps a `Review again` link that answers 404 after the deploy. Before those PRs are reviewed again, change the start of their main comments to `<!-- diff-review `, or let `MainComment` accept any name there, since it already checks the author.",
+      "proof": "```ts\nit(\"should keep an open finding after the app was renamed\", async ({ driver }) => {\n  const pull = driver.createPull({ labeledBy: driver.admin });\n  await driver.reviewPull({ pull, findings: [generateFindingTestModel()] }); // 3/5\n  const [comment] = driver.listComments({ pull });\n  comment.text = comment.text.replace(\"<!-- review-owl \", \"<!-- old-owl \");\n\n  await driver.runWorkflow({ trigger: \"review\", pull });\n\n  expect(driver.findStatus({ pull })).toMatchObject({ description: \"3/5\" }); // \"5/5\"\n});\n```",
+      "rule": "",
+      "commentId": 5068464100
+    },
+    {
+      "number": 3,
+      "severity": "nitpick",
+      "title": "Saved metrics no longer match what was posted",
+      "path": "metrics/ts-safeql/pr-reviewer/16/52100158650-1.json",
+      "line": 18,
+      "body": "The guidelines say that only the reviewer writes `metrics/`, and this PR edits 17 of its files by hand. Five of them change the text of old findings, so the dashboard shows a proof with `@diff-review` where the comment on GitHub has `@codenanny`. Leave these files out, or add the exception for a rename to the guidelines.",
+      "proof": "",
+      "rule": "engine/AGENTS.md",
+      "commentId": 5068464105
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 174,
+    "turns": 20,
+    "cost": 0.6595702,
+    "inputTokens": 946079,
+    "outputTokens": 14041,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}

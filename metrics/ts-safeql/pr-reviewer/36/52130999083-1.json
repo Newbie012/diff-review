@@ -1,0 +1,34 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 36,
+  "title": "refactor: give the server its own type for its settings",
+  "sha": "4d2392d503f48035d9a9b7d58e225ceaacc8e2df",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "diff-review[bot]",
+  "startedAt": "2026-12-27T15:34:37Z",
+  "finishedAt": "2026-12-27T15:38:41.027Z",
+  "openedAt": "2026-12-27T15:34:15Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 5,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 165,
+    "turns": 13,
+    "cost": 0.28213760000000004,
+    "inputTokens": 396443,
+    "outputTokens": 5189,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}

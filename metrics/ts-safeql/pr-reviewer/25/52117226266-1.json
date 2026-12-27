@@ -1,0 +1,24 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 25,
+  "title": "refactor: let the dashboard ask the server for the app's name",
+  "sha": "de2ff5e23ccb44ede4f5159b0d182ee2d04a6e16",
+  "mode": "review",
+  "status": "done",
+  "finishedAt": "2026-12-27T13:47:25.920Z",
+  "score": 5,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 230,
+    "turns": 18,
+    "cost": 0.45824489999999996,
+    "inputTokens": 617475,
+    "outputTokens": 7962
+  }
+}

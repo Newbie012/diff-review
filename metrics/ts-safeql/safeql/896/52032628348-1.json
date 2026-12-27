@@ -1,0 +1,39 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 896,
+  "title": "fix(plugin-kysely): type the arrays node-postgres returns as text",
+  "sha": "73f6bea9ccb56bf6cc2fe05f84e1960aed2449cc",
+  "mode": "review",
+  "status": "done",
+  "finishedAt": "2026-12-27T00:45:58.155Z",
+  "score": 2,
+  "findings": [
+    {
+      "number": 3,
+      "severity": "major",
+      "title": "Passing a `string[][]` fails with `type \"_bit[]\" does not exist`",
+      "path": "packages/plugins/kysely/src/plugin.ts",
+      "line": 91,
+      "body": "With `PostgresDialect`, every query that takes a `string[][]` is now reported, even for a plain `text[]` column, while it runs fine and passed lint before this PR. The `parameter: \"string[]\"` I suggested causes it: SafeQL also uses `parameter` to pick a cast, so the inner `string[]` matches `_bit`, the first entry. Leaving names that start with `_` out of `castOverrides` in `typefacts-ts.ts` fixes it, and the tests of the ESLint plugin and `plugin.spec.ts` still pass.",
+      "proof": "```ts\n// CREATE TABLE person (id INT NOT NULL, names TEXT[] NOT NULL)\nvalid: [\n  {\n    name: \"should accept a list of lists of strings\",\n    options: withConnection(),\n    code: toKyselySource(\n      \"declare const names: string[][]; sql<{ id: number }>`SELECT id FROM person WHERE names = ${names}`\",\n    ), // Invalid Query: type \"_bit[]\" does not exist\n  },\n],\n```",
+      "rule": "",
+      "commentId": 5063729903
+    }
+  ],
+  "resolved": [
+    1,
+    2
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 310,
+    "turns": 12,
+    "cost": 0.9835943,
+    "inputTokens": 2127135,
+    "outputTokens": 27095
+  }
+}

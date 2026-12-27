@@ -1,0 +1,67 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 34,
+  "title": "feat: let setup only create the app, and start the server from one file",
+  "sha": "eb6a1b45c4972462cab1f525981b7ffe4a411b91",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedAt": "2026-12-27T15:19:11Z",
+  "finishedAt": "2026-12-27T15:23:41.795Z",
+  "openedAt": "2026-12-27T15:18:39Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "moderate",
+      "title": "After a failed gh step, setup can't be finished",
+      "path": "setup/index.ts",
+      "line": 10,
+      "body": "When `gh` isn't signed in or can't write to the copy, setup stops after the app exists and `secrets.env` is written, so the workflow has no key. Running it again says \"Move it away first\", and following that creates a second app. Run `gh auth status` before the page opens, and let the error of a failed `gh` step say that the app exists and that step 4 of \"Create the app by hand\" finishes it.",
+      "proof": "```sh\n# gh isn't signed in\nnode setup/index.ts\n# Error: gh variable set APP_CLIENT_ID failed:\n# To get started with GitHub CLI, please run:  gh auth login\n\n# gh works now\nnode setup/index.ts\n# Error: secrets.env already has the secrets of an app. Move it away first.\n```",
+      "rule": "",
+      "commentId": 5067015193
+    },
+    {
+      "number": 2,
+      "severity": "nitpick",
+      "title": "The key can end up on the line above it",
+      "path": "docs/set-up.md",
+      "line": 60,
+      "body": "When `secrets.env` has no line break at the end, which some editors don't add, `>>` glues the key to `APP_CLIENT_SECRET`. The server then says that `APP_PRIVATE_KEY` is missing, although it is in the file. Start with a line break: `printf \"\\nAPP_PRIVATE_KEY=\"`.",
+      "proof": "```sh\nprintf 'APP_ID=1\\nWEBHOOK_SECRET=hook\\nAPP_CLIENT_ID=client\\nAPP_CLIENT_SECRET=secret' > secrets.env\nopenssl pkcs8 -topk8 -nocrypt -in key.pem | awk 'BEGIN { printf \"APP_PRIVATE_KEY=\" } { printf \"%s\\\\n\", $0 } END { print \"\" }' >> secrets.env\nnode --env-file=secrets.env worker/node.ts\n# Error: Set these first: APP_PRIVATE_KEY.\n```",
+      "rule": "",
+      "commentId": 5067015197
+    },
+    {
+      "number": 3,
+      "severity": "nitpick",
+      "title": "Tests miss a late save and a wrong secret name",
+      "path": "test/fakes/setup.ts",
+      "line": 18,
+      "body": "The description promises that the secrets are saved before anything else, but all four tests still pass when `writeSecrets` moves below both `gh` calls. They also pass when the key goes to another secret name or another repository, because the made-up `gh` ignores both. Let it record the name and repository, and add a test where `gh` fails and `secrets.env` is still there.",
+      "proof": "```ts\n// setup/index.ts, each change on its own\nrunGh({ args: [\"secret\", \"set\", \"WRONG\", \"-R\", appInfo.home], input: privateKey }); // Tests  4 passed (4)\nrunGh({ args: [\"secret\", \"set\", \"APP_PRIVATE_KEY\", \"-R\", \"someone/else\"], input: privateKey }); // Tests  4 passed (4)\n// writeSecrets({ ... }) moved below both runGh calls: Tests  4 passed (4)\n```",
+      "rule": "",
+      "commentId": 5067015204
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 190,
+    "turns": 17,
+    "cost": 0.5081135999999999,
+    "inputTokens": 540133,
+    "outputTokens": 12805,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}

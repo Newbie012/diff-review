@@ -1,0 +1,36 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 11,
+  "title": "refactor: let the dashboard use the types of the server's routes",
+  "sha": "01c93246b394b7eae4b1129c7e91c0b94d566a25",
+  "mode": "review",
+  "status": "done",
+  "finishedAt": "2026-12-27T10:44:00.467Z",
+  "score": 4,
+  "findings": [
+    {
+      "number": 2,
+      "severity": "nitpick",
+      "title": "New test imports the code that it tests",
+      "path": "dashboard/test/api.spec.ts",
+      "line": 2,
+      "body": "The glossary says that tests \"never import the code that they test\", and only excuses \"a few older tests\" in `dashboard/`. This new file imports `saveDefaults`, `saveMemory` and the others from `@/lib/api`, and replaces `fetch`. Test it from the outside, or change that sentence in the glossary if new tests of the dashboard may do this too.",
+      "proof": "",
+      "rule": "GLOSSARY.md",
+      "commentId": 5065832512
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 35,
+    "turns": 5,
+    "cost": 0.7263374999999999,
+    "inputTokens": 1475306,
+    "outputTokens": 15149
+  }
+}

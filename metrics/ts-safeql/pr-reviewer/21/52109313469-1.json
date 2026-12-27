@@ -1,0 +1,24 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 21,
+  "title": "feat: check in code who may change which memory",
+  "sha": "d4eaa98bc9bc0410b563b2974366806f661d07ef",
+  "mode": "learn",
+  "status": "done",
+  "finishedAt": "2026-12-27T12:36:59.438Z",
+  "score": null,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 3,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 36,
+    "turns": 4,
+    "cost": 0.778517,
+    "inputTokens": 1494790,
+    "outputTokens": 20153
+  }
+}

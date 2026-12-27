@@ -1,0 +1,47 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 45,
+  "title": "feat: show the score as a ring here too",
+  "sha": "40654b4fe7c8650303f5face399daa4046cd47dc",
+  "engine": "67ee41cf5af3ba4ad24b88d89bd7fe9b0d7957bc",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-27T20:35:42Z",
+  "finishedAt": "2026-12-27T20:40:09.077Z",
+  "openedAt": "2026-12-27T20:33:43Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 4,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "nitpick",
+      "title": "The second address is a separate change",
+      "path": "wrangler.jsonc",
+      "line": 26,
+      "body": "The guidelines ask for one change for each PR, and this address has nothing to do with the rings. PRs here are squashed under their title, so `feat: show the score as a ring here too` won't tell anyone that the app got a new address. Move this commit to its own PR, or to the next one that changes `site`.",
+      "proof": "",
+      "rule": "engine/AGENTS.md",
+      "commentId": 5068367381
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 153,
+    "turns": 16,
+    "cost": 0.3661779,
+    "inputTokens": 471097,
+    "outputTokens": 7054,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}

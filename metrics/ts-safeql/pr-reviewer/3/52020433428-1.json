@@ -1,0 +1,47 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 3,
+  "title": "feat: show the fastest review",
+  "sha": "42e4dd83acacb569b4c6a714f7462fda0d166c55",
+  "mode": "review",
+  "status": "done",
+  "finishedAt": "2026-12-26T22:50:58.826Z",
+  "score": 3,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "moderate",
+      "title": "Fastest shows \"Infinity\" when no review has a time",
+      "path": "metrics-report/report.ts",
+      "line": 81,
+      "body": "A month or repository with only failed or too-big reviews has no times, so `Math.min()` gets no values and returns `Infinity`. The Minutes column next to it shows `–` for the same row. Show `–` here too, and change the `acme/api` row in the test, which now expects `Infinity`.",
+      "proof": "```ts\nit(\"should show a dash when no review has a time\", () => {\n  const report = buildReport([{ ...review, status: \"failed\", usage: null }]);\n  expect(report).toContain(\"| – | – | $0.00 |\"); // \"| – | Infinity | $0.00 |\"\n});\n```",
+      "rule": "",
+      "commentId": 5063237921
+    },
+    {
+      "number": 2,
+      "severity": "nitpick",
+      "title": "The test can't tell the fastest review from the slowest",
+      "path": "metrics-report/test/report.spec.ts",
+      "line": 59,
+      "body": "Both `acme/shop` reviews take 120 seconds, so the fastest, slowest and average time are all `2.0`. With `Math.max` in place of `Math.min`, this row still passes. Give one review another time, such as 60 seconds, and expect `1.5 | 1.0`.",
+      "proof": "```ts\n// report.ts with Math.max instead of Math.min\nexpect(report).toContain(\n  \"| acme/shop | 2 | 2 | 1 | 0 | 3.0 | 4 | 75% | 3 | 1 | 2 | 75% | 60% | 2.0 | 2.0 | $3.00 | $1.50 | 2.43M |\",\n); // still passes\n```",
+      "rule": "",
+      "commentId": 5063237928
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 52,
+    "turns": 9,
+    "cost": 0.23412920000000004,
+    "inputTokens": 280560,
+    "outputTokens": 2981
+  }
+}

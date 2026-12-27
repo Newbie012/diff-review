@@ -1,0 +1,38 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 897,
+  "title": "fix(eslint-plugin): apply skipTypeAnnotations only to the tag it is set on",
+  "sha": "e0ab73c020541794443b1ac6ea939856ae7f99a7",
+  "mode": "review",
+  "status": "done",
+  "finishedAt": "2026-12-27T01:14:31.948Z",
+  "score": 3,
+  "findings": [
+    {
+      "number": 4,
+      "severity": "moderate",
+      "title": "A project's own `sql` function can't be skipped anymore",
+      "path": "packages/eslint-plugin/src/rules/check-sql.rule.ts",
+      "line": 691,
+      "body": "With `targets: [{ tag: \"sql\", skipTypeAnnotations: true }]`, a `sql` tag that the plugin doesn't recognize, such as your own typed wrapper, is also checked against the added plugin target, because the first match only wins for the plugin's tags. `main` skips it, and here the autofix even adds a `[]` that the wrapper may not return. Using the connection's own `targets`, without the added ones, when `targetMatch` is `undefined` fixes it and keeps the plugin's tests green.",
+      "proof": "```ts\nruleTester.run(\"skipTypeAnnotations of one tag\", rules[\"check-sql\"], {\n  valid: [\n    {\n      name: \"should skip the types of a sql function that isn't from postgres.js\",\n      options: withConnection({ targets: [{ tag: \"sql\", skipTypeAnnotations: true }] }),\n      code: \"function sql<T>(s: TemplateStringsArray, ...v: unknown[]): Promise<T> { return null!; } sql<{ id: string }>`SELECT id FROM users`\",\n      // incorrectTypeAnnotations, fix: \"<{ id: number }[]>\". Passes on main\n    },\n  ],\n  invalid: [],\n});\n```",
+      "rule": "",
+      "commentId": 5063827019
+    }
+  ],
+  "resolved": [
+    3
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 112,
+    "turns": 6,
+    "cost": 0.8700408999999999,
+    "inputTokens": 1746999,
+    "outputTokens": 22249
+  }
+}

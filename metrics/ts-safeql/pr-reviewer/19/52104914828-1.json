@@ -1,0 +1,28 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 19,
+  "title": "feat: let developers start and steer reviews on GitHub",
+  "sha": "14dc7f301ccb3be7d93709dd45f3df652cd878de",
+  "mode": "review",
+  "status": "done",
+  "finishedAt": "2026-12-27T12:01:21.003Z",
+  "score": 5,
+  "findings": [],
+  "resolved": [
+    1,
+    2,
+    3
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 139,
+    "turns": 6,
+    "cost": 0.7643295,
+    "inputTokens": 1187044,
+    "outputTokens": 16136
+  }
+}

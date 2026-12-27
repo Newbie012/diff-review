@@ -1,0 +1,69 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 52,
+  "title": "feat: the title as one picture, with a button at the top right",
+  "sha": "d5689172fa35e8c8d2a0687ee2832d09db74a786",
+  "engine": "4f61e498527c31c51a94d1b69f67f68ecb9a653e",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "diff-review[bot]",
+  "startedAt": "2026-12-27T22:14:07Z",
+  "finishedAt": "2026-12-27T22:18:22.999Z",
+  "openedAt": "2026-12-27T22:13:42Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "moderate",
+      "title": "Another home with rings loses the verdict after a sync",
+      "path": "engine/docs/set-up.md",
+      "line": 21,
+      "body": "A home with `rings` keeps its own copy of the pictures, and a sync doesn't update the copy that `pictures` points to. After it merges this version, its comments show only a ring with a number, without \"Needs a fix\", and a broken image instead of \"Review again\". Say here and under \"Bring a new version to an organization\" that the pictures have to be copied again, before the merge; the text of the sync PR can say it too.",
+      "proof": "```sh\n# The pictures that a home copied before this PR\ngit show 13b4c76:engine/src/dashboard/public/rings/3-light.svg | grep -c \"Needs a fix\"\n# 0\ngit show 13b4c76:engine/src/dashboard/public/rings/again-light.svg\n# fatal: path 'engine/src/dashboard/public/rings/again-light.svg' exists on disk, but not in '13b4c76'\n```",
+      "rule": "",
+      "commentId": 5068764939
+    },
+    {
+      "number": 2,
+      "severity": "nitpick",
+      "title": "Emails and screen readers miss \"This takes a few minutes\"",
+      "path": "engine/src/review/format-comment.ts",
+      "line": 35,
+      "body": "On a first review with rings, that sentence is now only drawn in the picture, and the picture's text is just \"Reviewing\". Someone who can't see the picture no longer learns how long it takes. Add the sentence to the `alt` when there was no review yet.",
+      "proof": "```ts\nit(\"should say in text that a running review takes a few minutes\", async ({ driver }) => {\n  driver.setLook(\"rings\");\n  const pull = driver.createPull({ labeledBy: driver.admin });\n  await driver.startRun({ trigger: \"review\", pull });\n  expect(driver.findMainComment({ pull })?.markdown).toContain(\"a few minutes\"); // only alt=\"Reviewing\"\n});\n```",
+      "rule": "",
+      "commentId": 5068764943
+    },
+    {
+      "number": 3,
+      "severity": "nitpick",
+      "title": "No test notices wrong words on the two buttons",
+      "path": "engine/test/fakes/rings.ts",
+      "line": 10,
+      "body": "The description says that a test compares the words in each picture, but the `again` and `continue` pictures are left out. `readRing` only reads words inside a `<g font-family` group, which the buttons don't have. With \"Try once more\" and \"Stop\" drawn on them, all tests of the comment still pass.",
+      "proof": "```sh\nsed -i 's/>Review again</>Try once more</' src/dashboard/public/rings/again-*.svg\nsed -i 's/>Continue</>Stop</' src/dashboard/public/rings/continue-*.svg\npnpm vitest run --project review test/review/{finish,start,whole-review}.spec.ts\n# Tests  44 passed (44)\n```",
+      "rule": "",
+      "commentId": 5068764951
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 173,
+    "turns": 16,
+    "cost": 0.49487180000000003,
+    "inputTokens": 620864,
+    "outputTokens": 9379,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}

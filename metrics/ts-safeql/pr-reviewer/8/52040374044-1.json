@@ -1,0 +1,24 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 8,
+  "title": "refactor: fetch a pull request in one shared step",
+  "sha": "2052c0c16975d6e626b09a090bcb861fbec860a0",
+  "mode": "review",
+  "status": "done",
+  "finishedAt": "2026-12-27T01:52:21.101Z",
+  "score": 5,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 47,
+    "turns": 10,
+    "cost": 0.2609131,
+    "inputTokens": 276104,
+    "outputTokens": 5390
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 40,
+  "title": "feat: bring a new version to a home repository",
+  "sha": "a674e1ecd6d6d9724770cac55e6327f1194b0636",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "diff-review[bot]",
+  "startedAt": "2026-12-27T16:19:29Z",
+  "finishedAt": "2026-12-27T16:25:46.765Z",
+  "openedAt": "2026-12-27T16:19:04Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "moderate",
+      "title": "Commits on `update-reviewer` are lost without an open PR",
+      "path": "engine/src/sync/index.ts",
+      "line": 85,
+      "body": "When no PR is open, this force-pushes over whatever is on `update-reviewer`. Say a colleague pushes a fix to the sync PR and closes it: the next sync deletes that commit without a word, while the description says it never overwrites someone's work. Stop when the branch exists without an open PR, and ask the admin to delete it first.",
+      "proof": "```ts\n// pushToHomeBranch and readBranch are small helpers around git\nit(\"should keep work on the branch\", async ({ driver }) => {\n  await driver.applyVersionToHome(await driver.createVersion(first));\n  await driver.pushToHomeBranch(\"update-reviewer\", { \"work.ts\": \"ours\" });\n  await driver.createVersion({ \"engine/server.ts\": \"two\" });\n\n  await driver.runSync({ answer: \"y\" });\n\n  expect(await driver.readBranch(\"update-reviewer\")).toContain(\"work.ts\"); // work.ts is gone\n});\n```",
+      "rule": "",
+      "commentId": 5067288521
+    },
+    {
+      "number": 2,
+      "severity": "moderate",
+      "title": "Changes in the home are missed while a PR is open",
+      "path": "engine/src/sync/index.ts",
+      "line": 26,
+      "body": "With an open PR, only its branch is cloned, so both checks never see the default branch. When someone changes `engine/old.ts` there after the PR was opened, the next sync updates the PR instead of stopping. It then merges without a conflict into a mix that is no version, and every later sync stops. Run both checks on the default branch too.",
+      "proof": "```ts\nit(\"should stop when someone changed the engine while the PR is open\", async ({ driver }) => {\n  await driver.applyVersionToHome(await driver.createVersion(first));\n  await driver.createVersion({ \"engine/server.ts\": \"two\" });\n  await driver.runSync({ answer: \"y\" });\n  await driver.updateHome({ \"engine/old.ts\": \"changed there\" });\n  await driver.createVersion({ \"engine/server.ts\": \"three\" });\n\n  const { output } = await driver.runSync({ answer: \"y\" });\n\n  expect(output).toContain(\"someone changed it\"); // \"Send this to acme/reviews as a PR? (y/N) https://github.com/pull/1\"\n});\n```",
+      "rule": "",
+      "commentId": 5067288530
+    },
+    {
+      "number": 3,
+      "severity": "moderate",
+      "title": "The PR keeps the old version in its title after a failure",
+      "path": "engine/src/sync/index.ts",
+      "line": 82,
+      "body": "The push comes before `gh pr edit`. When the edit fails, for example with a 502, the PR has the new files under the old version's title and text. Running it again only says \"already has version …\", so the title stays wrong. Update the title and text in that case too.",
+      "proof": "```ts\n// breakPullEdit makes the fake `gh pr edit` exit with 1\nit(\"should fix the title on the next run\", async ({ driver }) => {\n  await driver.applyVersionToHome(await driver.createVersion(first));\n  await driver.createVersion({ \"engine/server.ts\": \"two\" });\n  await driver.runSync({ answer: \"y\" });\n  const version = await driver.createVersion({ \"engine/server.ts\": \"three\" });\n  await driver.breakPullEdit(true);\n  await driver.runSync({ answer: \"y\" });\n  await driver.breakPullEdit(false);\n\n  const { pull } = await driver.runSync({ answer: \"y\" });\n\n  expect(pull?.title).toContain(version.slice(0, 7)); // still the title of version \"two\"\n});\n```",
+      "rule": "",
+      "commentId": 5067288535
+    },
+    {
+      "number": 4,
+      "severity": "moderate",
+      "title": "A blocked name with an umlaut in a file name gets through",
+      "path": "engine/src/sync/names.ts",
+      "line": 19,
+      "body": "Git writes special characters in file names as codes, so `engine/müller.ts` is compared as `\"engine/m\\303\\274ller.ts\"`. With `müller` in the list, the file is sent to the other organization. Add `-z` to `ls-tree` and split on `\\0`: the test below passes with that.",
+      "proof": "```ts\nit(\"should stop when a file name has a blocked name with an umlaut\", async ({ driver }) => {\n  await driver.applyVersionToHome(await driver.createVersion(first));\n  await driver.writeNames([\"müller\"]);\n  await driver.createVersion({ \"engine/müller.ts\": \"one\" });\n\n  const { output } = await driver.runSync({ answer: \"n\" });\n\n  expect(output).toContain(\"This version has names from\"); // \"Send this to acme/reviews as a PR? (y/N)\"\n});\n```",
+      "rule": "",
+      "commentId": 5067288538
+    },
+    {
+      "number": 5,
+      "severity": "nitpick",
+      "title": "No test notices a sync to the wrong repository",
+      "path": "engine/test/fakes/sync.ts",
+      "line": 14,
+      "body": "The fake `gh` never looks at the repository, the branch or the state that it is asked for. All 12 tests still pass when sync clones `wrong/repo`, lists closed PRs too, or leaves `-R home` out of `pr create`. Let the fake fail on arguments that it doesn't expect, because the real commands weren't tried either.",
+      "proof": "```sh\nsed -i 's/\"clone\", home,/\"clone\", \"wrong\\/repo\",/' src/sync/index.ts\nnpx vitest run --project review test/node/sync.spec.ts\n# Tests  12 passed (12)\n```",
+      "rule": "",
+      "commentId": 5067288545
+    },
+    {
+      "number": 6,
+      "severity": "nitpick",
+      "title": "Both `AGENTS.md` files still say workflows belong to the organization",
+      "path": "engine/GLOSSARY.md",
+      "line": 28,
+      "body": "The glossary now counts the workflows as part of the engine, the same everywhere. The main `AGENTS.md` still lists \"the workflows\" as this organization's own, and `engine/AGENTS.md` says everything outside `engine/` is. Someone who follows that changes `review.yml` in their home repository, and the next sync stops. Change both sentences.",
+      "proof": "",
+      "rule": "",
+      "commentId": 5067288550
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 284,
+    "turns": 16,
+    "cost": 0.6518861,
+    "inputTokens": 603099,
+    "outputTokens": 23128,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}

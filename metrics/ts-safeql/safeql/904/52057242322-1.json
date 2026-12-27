@@ -1,0 +1,124 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 904,
+  "title": "feat(plugin-typeorm): run TypeORM migrations",
+  "sha": "52969c983521c0ab51c415ce8a97cf9ff51c215c",
+  "mode": "review",
+  "status": "done",
+  "finishedAt": "2026-12-27T04:39:05.484Z",
+  "score": 3,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "moderate",
+      "title": "JavaScript migrations from TypeORM's CLI are skipped",
+      "path": "packages/plugins/typeorm/src/migrate.ts",
+      "line": 67,
+      "body": "In a CommonJS project, `typeorm migration:generate -o` writes `module.exports = class CreateMember1700000000000 {…}`. `Object.values` of a class is empty, so the migration is skipped without a word, or the whole folder fails with \"No TypeORM migration class is exported\". Check the export itself before its values, as TypeORM's own loader does.",
+      "proof": "```ts\nit(\"should run a migration that is the whole export\", async () => {\n  writeFile(\"a.cjs\", `module.exports = class CreateMember1700000000000 {\n    async up(queryRunner) { await queryRunner.query(\"CREATE TABLE member (id INT)\"); }\n  };`);\n  writeFile(\"b.ts\", toMigration(\"CreateTeam1700000000001\", \"CREATE TABLE team (id INT)\"));\n\n  await runMigrations();\n\n  expect(await listColumns(\"team\")).toEqual([\"id\"]);\n  expect(await listColumns(\"member\")).toEqual([\"id\"]); // []\n});\n```",
+      "rule": "",
+      "commentId": 5064501175
+    },
+    {
+      "number": 2,
+      "severity": "moderate",
+      "title": "An index file that exports an array is ignored",
+      "path": "packages/plugins/typeorm/src/migrate.ts",
+      "line": 73,
+      "body": "With `export const migrations = [CreateMember1700000000000]` or `export default [...]` in `index.ts`, no class is found in the index, so every file in the folder runs, also the ones left out on purpose. The description says only the exported ones run. Looking for classes inside arrays and objects too, as TypeORM's loader does, fixes it, also for `export * as first from \"./a\"`.",
+      "proof": "```ts\nit(\"should run only the migrations that the index file lists in an array\", async () => {\n  writeFile(\"create-member.ts\", CREATE_MEMBER);\n  writeFile(\"unused.ts\", toMigration(\"Unused1700000000001\", \"DROP TABLE member\"));\n  writeFile(\"index.ts\", `import { CreateMember1700000000000 } from \"./create-member\";\n    export const migrations = [CreateMember1700000000000];`);\n\n  await runMigrations();\n\n  expect(await listColumns(\"member\")).toEqual([\"id\"]); // []\n});\n```",
+      "rule": "",
+      "commentId": 5064501179
+    },
+    {
+      "number": 3,
+      "severity": "moderate",
+      "title": "Migrations in subfolders are silently skipped",
+      "path": "packages/plugins/typeorm/src/migrate.ts",
+      "line": 72,
+      "body": "A project with `migrations: [\"migrations/**/*.ts\"]` can keep files in folders such as `migrations/2023/`. Only the top level is read, so those tables are missing and correct queries are reported, without a hint why. SafeQL's `.sql` runner does read subfolders; `readdirSync` with `recursive: true` would match it.",
+      "proof": "```ts\nit(\"should run migrations in subfolders\", async () => {\n  fs.mkdirSync(path.join(folder, \"2023\"));\n  writeFile(\"2023/create-member.ts\", CREATE_MEMBER);\n  writeFile(\"create-team.ts\", toMigration(\"CreateTeam1700000000001\", \"CREATE TABLE team (id INT)\"));\n\n  await runMigrations();\n\n  expect(await listColumns(\"member\")).toEqual([\"id\"]); // []\n});\n```",
+      "rule": "",
+      "commentId": 5064501185
+    },
+    {
+      "number": 4,
+      "severity": "moderate",
+      "title": "A folder of .sql migrations stops working",
+      "path": "packages/plugins/typeorm/src/plugin.ts",
+      "line": 30,
+      "body": "A TypeORM project that keeps its migrations as `.sql` files works on `main`, as the description says. Now the plugin always replaces the `.sql` runner, so every query gets an error instead.",
+      "proof": "```sh\n# migrations/1.sql: CREATE TABLE foo (id INT, bar boolean NOT NULL);\n# src/foo.ts:2:     dataSource.query<{ bar: boolean }[]>(\"SELECT bar FROM foo\");\nnpx eslint src/foo.ts\n# 2:1  error  [safeql-plugin-typeorm] No TypeORM migration class is exported in \".../migrations\"\n# Without the migrate hook, line 2 has no error.\n```",
+      "rule": "",
+      "commentId": 5064501187
+    },
+    {
+      "number": 5,
+      "severity": "moderate",
+      "title": "Generated migrations with hstore, ltree or exclusions fail",
+      "path": "packages/plugins/typeorm/src/migrate.ts",
+      "line": 35,
+      "body": "TypeORM also adds `hstore`, `ltree`, `cube`, `postgis`, `vector` and `btree_gist` itself when an entity needs them, so generated migrations don't create those either. Here only `uuid-ossp` and `citext` are added, and one `hstore` column makes every query an error. More columns and an exclusion on this entity fix it in TypeORM 1.1; `vector` needs care, because older versions may not know the type.",
+      "proof": "```ts\nit(\"should run what TypeORM generates for an hstore column\", async () => {\n  writeFile(\"a.ts\", toMigration(\"CreateTeam1700000000000\", 'CREATE TABLE \"team\" (\"tags\" hstore)'));\n\n  await runMigrations(); // TypeORM migration failed (in \"CreateTeam1700000000000\"): type \"hstore\" does not exist\n});\n```",
+      "rule": "",
+      "commentId": 5064501191
+    },
+    {
+      "number": 6,
+      "severity": "moderate",
+      "title": "A migration that creates uuid-ossp itself fails",
+      "path": "packages/plugins/typeorm/src/migrate.ts",
+      "line": 34,
+      "body": "A project with `installExtensions: false`, or without generated uuid columns, creates the extension in a migration: `CREATE EXTENSION \"uuid-ossp\"`. TypeORM runs that fine in both setups, but here the extension is already there, so every query gets an error. The same happens with `CREATE EXTENSION citext`.",
+      "proof": "```ts\nit(\"should run a migration that creates an extension\", async () => {\n  writeFile(\"a.ts\", toMigration(\"AddUuid1700000000000\", 'CREATE EXTENSION \"uuid-ossp\"'));\n\n  await runMigrations(); // TypeORM migration failed (in \"AddUuid1700000000000\"): extension \"uuid-ossp\" already exists\n});\n```",
+      "rule": "",
+      "commentId": 5064501194
+    },
+    {
+      "number": 7,
+      "severity": "moderate",
+      "title": "Projects that run migrations without transactions fail",
+      "path": "packages/plugins/typeorm/src/migrate.ts",
+      "line": 50,
+      "body": "With `migrationsTransactionMode: \"none\"`, a migration can use `CREATE INDEX CONCURRENTLY` without `transaction = false`. Here the mode is always `each`, so that migration fails and every query gets an error. TypeORM 0.3.0, which the plugin allows, doesn't read `transaction = false` at all, so an option for the mode would help.",
+      "proof": "```ts\nit(\"should run a concurrent index of a project without transactions\", async () => {\n  writeFile(\"a.ts\", CREATE_MEMBER);\n  writeFile(\"b.ts\", toMigration(\"AddIndex1700000000001\", \"CREATE INDEX CONCURRENTLY member_id ON member (id)\"));\n\n  await runMigrations(); // CREATE INDEX CONCURRENTLY cannot run inside a transaction block\n});\n```",
+      "rule": "",
+      "commentId": 5064501197
+    },
+    {
+      "number": 8,
+      "severity": "moderate",
+      "title": "TypeORM migrations can't run on PGlite",
+      "path": "packages/plugins/typeorm/src/migrate.ts",
+      "line": 28,
+      "body": "With `plugins: [pglite(), typeorm()]`, every query gets an error, because the PGlite database has no URL and this reads `databaseUrl`. The plugin docs ask a `migrate` hook to use `sql`, and the Kysely plugin does so with a small pool around it. TypeORM's `driver` option may allow the same; I didn't try that.",
+      "proof": "```sh\n# eslint.config.mjs: migrationsDir: \"migrations\", plugins: [pglite(), typeorm()]\nnpx eslint src/foo.ts\n# 2:1  error  [safeql-plugin-typeorm] The database of safeql-plugin-pglite has no URL. Run the migrations with `sql`\n```",
+      "rule": "docs/guide/plugins.md",
+      "commentId": 5064501200
+    },
+    {
+      "number": 9,
+      "severity": "moderate",
+      "title": "A migration that imports from an entity file fails",
+      "path": "packages/plugins/typeorm/src/migrate.ts",
+      "line": 67,
+      "body": "A migration that imports an enum from an entity file also loads the entity. `tsx` doesn't emit decorator metadata, so a plain `@Column() name: string` throws, and every query gets an error. The message tells the user to turn on `emitDecoratorMetadata`, which is already on, so at least say that `tsx` is the cause.",
+      "proof": "```sh\n# tsconfig.json: \"experimentalDecorators\": true, \"emitDecoratorMetadata\": true\n# src/user.ts:   export enum Role { Admin = \"admin\" }\n#                @Entity() export class User { @PrimaryGeneratedColumn(\"uuid\") id!: string; @Column() name!: string; }\n# migrations/1700000000000-foo.ts: import { Role } from \"../src/user\";\nnpx eslint src\n# 2:1  error  [safeql-plugin-typeorm] Column type for User#name is not defined and cannot be guessed. Make sure you have turned on an \"emitDecoratorMetadata\": true option in tsconfig.json.\n```",
+      "rule": "",
+      "commentId": 5064501202
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 274,
+    "turns": 24,
+    "cost": 0.8727542,
+    "inputTokens": 1324591,
+    "outputTokens": 29120
+  }
+}

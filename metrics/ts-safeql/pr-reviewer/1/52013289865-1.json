@@ -1,0 +1,47 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 1,
+  "title": "feat: show the slowest review",
+  "sha": "d1d62f0d11067f19f2091cc574369c4efa664f41",
+  "mode": "review",
+  "status": "done",
+  "finishedAt": "2026-12-26T21:47:50.443Z",
+  "score": 4,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "moderate",
+      "title": "Slowest shows \"-Infinity\" when no review has a time",
+      "path": "metrics-report/report.ts",
+      "line": 81,
+      "body": "A repository or month whose runs are all too big, failed without usage, or not reviews has an empty `reviewUsages`, and `Math.max()` of nothing is `-Infinity`. The `acme/api` row in the existing test is such a case: Minutes shows `–`, but Slowest shows `-Infinity`. Return `–` when the list is empty, as `formatAverage` does.",
+      "proof": "",
+      "rule": "",
+      "commentId": 5062964754
+    },
+    {
+      "number": 2,
+      "severity": "moderate",
+      "title": "The existing report test fails with the new column",
+      "path": "metrics-report/report.ts",
+      "line": 17,
+      "body": "`metrics-report/test/report.spec.ts` compares whole rows, and this PR doesn't change it, so `pnpm check` should fail. For example, it expects `| 2.0 | $3.00 |` for `acme/shop`, but the row now has `| 2.0 | 2.0 | $3.00 |`. Update both rows, and give two reviews different times so the test can tell Slowest from Minutes.",
+      "proof": "",
+      "rule": "",
+      "commentId": 5062964755
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 22,
+    "turns": 19,
+    "cost": 0.21448300000000003,
+    "inputTokens": 123928,
+    "outputTokens": 2461
+  }
+}

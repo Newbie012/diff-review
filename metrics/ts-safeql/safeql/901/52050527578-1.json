@@ -1,0 +1,24 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 901,
+  "title": "feat(plugin-typeorm): expect the rows and their count from an update or delete",
+  "sha": "99aaefd6236f1c733428d26a54ec6dc720d964fc",
+  "mode": "learn",
+  "status": "done",
+  "finishedAt": "2026-12-27T03:29:13.463Z",
+  "score": null,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 6,
+    "declined": 0,
+    "missed": 1
+  },
+  "usage": {
+    "seconds": 44,
+    "turns": 5,
+    "cost": 1.9343644,
+    "inputTokens": 5078076,
+    "outputTokens": 57347
+  }
+}

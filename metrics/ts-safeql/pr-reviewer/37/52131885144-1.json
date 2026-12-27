@@ -1,0 +1,46 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 37,
+  "title": "refactor: move the shared code to engine/",
+  "sha": "6a4dbce277f59a10b060b1e3c7376eab34a91905",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "diff-review[bot]",
+  "startedAt": "2026-12-27T15:41:48Z",
+  "finishedAt": "2026-12-27T15:48:12.148Z",
+  "openedAt": "2026-12-27T15:41:25Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 4,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "nitpick",
+      "title": "The new sentence cuts a list off from its introduction",
+      "path": ".agents/docs/testing.md",
+      "line": 5,
+      "body": "The line above ends with \"and use three things:\", but the next thing a reader sees is where the tests are, not the three things. Move this sentence above that paragraph, right under the `# Tests` heading.",
+      "proof": "",
+      "rule": "",
+      "commentId": 5067123558
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 293,
+    "turns": 22,
+    "cost": 0.5582893000000001,
+    "inputTokens": 768180,
+    "outputTokens": 10001,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}

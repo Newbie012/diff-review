@@ -1,0 +1,40 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 901,
+  "title": "feat(plugin-typeorm): expect the rows and their count from an update or delete",
+  "sha": "dcb8ac273663e2ed205885767ead8b92d1e720e7",
+  "mode": "review",
+  "status": "done",
+  "finishedAt": "2026-12-27T03:03:32.163Z",
+  "score": 3,
+  "findings": [
+    {
+      "number": 4,
+      "severity": "moderate",
+      "title": "A target's tuple with a named type is reported in an alias",
+      "path": "packages/eslint-plugin/src/rules/check-sql.rule.ts",
+      "line": 904,
+      "body": "With `transform: \"[{type}[], Meta]\"`, `type Result = [{ id: number }[], Meta]; sql<Result>` passed before and is now reported, because only the exact text is accepted. `[rows: { id: number }[], meta: Meta]` and another column order fail too, although the changeset promises every way to write the same type. Keeping the type names of the `transform` unexpanded, as the names in `overrides` are, makes all three pass.",
+      "proof": "```ts\n{\n  name: \"transform: tuple with a named type, held in an alias\",\n  options: withConnection(connections.base, {\n    targets: [{ tag: \"sql\", transform: \"[{type}[], Meta]\" }],\n  }),\n  code: \"interface Meta { took: number }; type Result = [{ id: number }[], Meta]; sql<Result>`select id from member`\",\n  // Should have no errors but had 1:\n  // - [{ id: number }[], { took: number }]\n  // + [{ id: number }[], Meta]\n},\n```",
+      "rule": "",
+      "commentId": 5064191028
+    }
+  ],
+  "resolved": [
+    1,
+    2,
+    3
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 264,
+    "turns": 10,
+    "cost": 1.1748318,
+    "inputTokens": 2122748,
+    "outputTokens": 33148
+  }
+}

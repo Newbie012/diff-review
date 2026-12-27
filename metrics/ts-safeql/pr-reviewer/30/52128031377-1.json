@@ -1,0 +1,33 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 30,
+  "title": "docs: make the README about using the reviewer, and add notes for agents",
+  "sha": "8ce1cf7056bcbdd8f5502fa87b4caad1413a6c40",
+  "mode": "learn",
+  "status": "failed",
+  "trigger": "learn",
+  "startedAt": "2026-12-27T15:11:07Z",
+  "finishedAt": "2026-12-27T15:13:20.764Z",
+  "openedAt": "2026-12-27T14:53:05Z",
+  "author": "Newbie012",
+  "failedStep": "send",
+  "score": null,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 5,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 64,
+    "turns": 5,
+    "cost": 1.1001361,
+    "inputTokens": 2484326,
+    "outputTokens": 32238,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 41,
+  "title": "feat: save the version of the engine with each run",
+  "sha": "9b579b9a4f338d9d9b2991d4a526add331c89b14",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-27T19:49:17Z",
+  "finishedAt": "2026-12-27T19:51:14.461Z",
+  "openedAt": "2026-12-27T19:44:58Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 5,
+  "findings": [],
+  "resolved": [
+    1,
+    2
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 31,
+    "turns": 5,
+    "cost": 0.41162029999999994,
+    "inputTokens": 626559,
+    "outputTokens": 9588,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}

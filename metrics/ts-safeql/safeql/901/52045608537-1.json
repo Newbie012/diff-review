@@ -1,0 +1,58 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 901,
+  "title": "feat(plugin-typeorm): expect the rows and their count from an update or delete",
+  "sha": "7dce6d068ae37379546265e3a2fa797e7e20752d",
+  "mode": "review",
+  "status": "done",
+  "finishedAt": "2026-12-27T02:46:27.921Z",
+  "score": 2,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "major",
+      "title": "Without `strict`, a correct tuple with a nullable column is reported",
+      "path": "packages/eslint-plugin/src/adapters/annotation-ts.ts",
+      "line": 52,
+      "body": "Without `strictNullChecks`, TypeScript drops the `null` when it reads the tuple, so `[{ name: string | null }[], number]` is read as `[{ name: string }[], number]`. The autofix writes the same type again, so the error never goes away, and a target with `transform: \"[{type}[], number]\"` that passed before now fails too. Reading each part from the written type, as `TSArrayType` does, fixes both.",
+      "proof": "```ts\n// ts-loose is a copy of ts-fixture with \"strict\": false\nconst looseTester = createPluginRuleTester(path.resolve(__dirname, \"./ts-loose\"));\n\nlooseTester.run(\"check-sql\", rules[\"check-sql\"], {\n  valid: [\n    {\n      name: \"should accept a nullable column in a tuple without strict\",\n      options: withConnection(),\n      code: toSource(\n        'dataSource.query<[{ name: string | null }[], number]>(\"DELETE FROM member RETURNING name\");',\n      ),\n      // Should have no errors but had 1:\n      // - [{ name: string }[], number]\n      // + [{ name: string | null }[], number]\n    },\n  ],\n  invalid: [],\n});\n```",
+      "rule": "",
+      "commentId": 5064136631
+    },
+    {
+      "number": 2,
+      "severity": "major",
+      "title": "A forgotten `RETURNING` is no longer reported",
+      "path": "packages/eslint-plugin/src/rules/check-sql.rule.ts",
+      "line": 975,
+      "body": "`any` matches every row type, so `query<{ id: number }[]>(\"INSERT INTO member ...\")` without `RETURNING` passes, although the rows are always empty. Before this PR it was an error, and `[{ id: number }[], number]` on an update without `RETURNING` passes now too. With `unknown` here, both are reported, and `unknown[]`, `any[]` and `[unknown[], number]` still pass.",
+      "proof": "```ts\n{\n  name: \"should report rows expected from an insert that returns none\",\n  options: withConnection(),\n  code: toSource(\n    `dataSource.query<{ id: number }[]>(\"INSERT INTO member (location) VALUES ('(1,2)')\");`,\n  ),\n  errors: [{ messageId: \"incorrectTypeAnnotations\" }], // Should have 1 error but had 0\n},\n```",
+      "rule": "",
+      "commentId": 5064136632
+    },
+    {
+      "number": 3,
+      "severity": "moderate",
+      "title": "A target's tuple with a named type rejects its own fix",
+      "path": "packages/eslint-plugin/src/adapters/typefacts-ts.ts",
+      "line": 538,
+      "body": "With `transform: \"[{type}[], Meta]\"`, the annotation `[{ id: number }[], Meta]` passed before. Now `Meta` is replaced by its fields on one side only, so it is reported, and the autofix writes the same text again. `[{type}, ...{type}[]]` breaks the same way, so also accept the annotation when its text as written is the expected one.",
+      "proof": "```ts\n{\n  name: \"should accept a named type in the tuple of a target\",\n  options: withConnection({ targets: [{ tag: \"sql\", transform: \"[{type}[], Meta]\" }] }),\n  code: \"interface Meta { took: number }\\nsql<[{ id: number }[], Meta]>`SELECT id FROM member`;\",\n  // Should have no errors but had 1:\n  // - [{ id: number }[], { took: number }]\n  // + [{ id: number }[], Meta]\n},\n```",
+      "rule": "",
+      "commentId": 5064136635
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 302,
+    "turns": 23,
+    "cost": 0.7862369,
+    "inputTokens": 1167315,
+    "outputTokens": 21509
+  }
+}

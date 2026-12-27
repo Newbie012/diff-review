@@ -1,0 +1,27 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 17,
+  "title": "feat: show each person what their role lets them see and do",
+  "sha": "21e381d9d5bc22f8c806f56481716295fbabbe30",
+  "mode": "review",
+  "status": "done",
+  "finishedAt": "2026-12-27T11:43:01.946Z",
+  "score": 5,
+  "findings": [],
+  "resolved": [
+    1,
+    2
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 33,
+    "turns": 5,
+    "cost": 0.9947553000000002,
+    "inputTokens": 1914636,
+    "outputTokens": 22141
+  }
+}

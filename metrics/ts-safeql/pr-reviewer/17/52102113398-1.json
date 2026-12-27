@@ -1,0 +1,47 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 17,
+  "title": "feat: show each person what their role lets them see and do",
+  "sha": "4cad3435ad73edffb965b51a2e527624646c8921",
+  "mode": "review",
+  "status": "done",
+  "finishedAt": "2026-12-27T11:37:27.093Z",
+  "score": 3,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "moderate",
+      "title": "Raw file text shows when all rules are hidden",
+      "path": "dashboard/pages/memory.tsx",
+      "line": 72,
+      "body": "The server hides rules about repositories that a person can't open, but keeps the headings, so `memory.text` isn't empty. A viewer whose rules are all about another repository then gets `# What the PRs of this author often miss … you can edit it. ## Worth checking` as plain text, instead of \"Nothing yet.\". When someone can't edit, decide by `sections.length === 0` and leave out the raw text.",
+      "proof": "```ts\n// useDashboard returns `data`: a viewer of acme/shop, and the router is mocked\nit(\"should say that nothing is there when all rules are hidden\", () => {\n  // What the server sends after it removed \"- Misses tests (acme/api#7).\"\n  const text = \"# What the PRs of this author often miss\\n\\nYou can edit it.\\n\\n## Worth checking\\n\";\n  data.memories = { \"contributors/dana\": { text, sha: \"abc\" } };\n\n  const page = renderToStaticMarkup(createElement(MemoryPage));\n\n  expect(page).toContain(\"Nothing yet.\"); // \"…You can edit it.\\n\\n## Worth checking\\n</p></div>\"\n});\n```",
+      "rule": "",
+      "commentId": 5066041267
+    },
+    {
+      "number": 2,
+      "severity": "nitpick",
+      "title": "Without a repository, the promised default settings are hidden",
+      "path": "dashboard/components/shell.tsx",
+      "line": 107,
+      "body": "The README says that everyone who is let in also sees the default settings and what the reviewer remembers about their own PRs. An approved person without a repository gets the \"You can't open any repository\" line on `/settings` and `/memory` too, although the menu still links to both and the server sends the default settings. Show the line only on the other pages, or add the exception to the README.",
+      "proof": "```ts\n// useDashboard returns `data`, and the router is mocked with Outlet: () => \"THE PAGE\"\nit(\"should show the default settings to someone without a repository\", () => {\n  Object.assign(data, { roles: {}, repositories: [] });\n\n  const page = renderToStaticMarkup(createElement(Shell)); // at /settings\n\n  expect(page).toContain(\"THE PAGE\"); // \"You can't open any repository that diff-review reviews.\"\n});\n```",
+      "rule": "README.md",
+      "commentId": 5066041274
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 201,
+    "turns": 22,
+    "cost": 0.7627016000000001,
+    "inputTokens": 966355,
+    "outputTokens": 16241
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 902,
+  "title": "feat(plugin-typeorm): check the values of query()",
+  "sha": "025d0feef33ca6943f8ec389bc8fdcc36f6a366f",
+  "mode": "review",
+  "status": "done",
+  "finishedAt": "2026-12-27T03:55:37.298Z",
+  "score": 4,
+  "findings": [
+    {
+      "number": 4,
+      "severity": "nitpick",
+      "title": "The fix for names such as `café$1` has no test",
+      "path": "packages/eslint-plugin/src/adapters/sql-text.ts",
+      "line": 46,
+      "body": "Without `\\u0080-￿` here and in `ESCAPE_PREFIX`, the TypeORM and Kysely plugin tests I ran still pass, so nothing keeps `SELECT 1 AS café$1` from being counted as a query with one value again. Add that query as a case, or remove the range.",
+      "proof": "```sh\nsed -i 's/\\\\u0080-\\\\uffff//g' packages/eslint-plugin/src/adapters/sql-text.ts\n# build eslint-plugin, then in packages/plugins/typeorm:\nnpx vitest run test/plugin.spec.ts\n# Tests  26 passed (26)\n```",
+      "rule": "CONTRIBUTING.md",
+      "commentId": null
+    }
+  ],
+  "resolved": [
+    1,
+    2,
+    3
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 275,
+    "turns": 9,
+    "cost": 1.5773901000000001,
+    "inputTokens": 3351350,
+    "outputTokens": 46292
+  }
+}

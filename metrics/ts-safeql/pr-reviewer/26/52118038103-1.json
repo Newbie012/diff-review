@@ -1,0 +1,36 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 26,
+  "title": "refactor: read app.json and the settings at run time",
+  "sha": "66371d4327240260012a40b15984c5b044d62b45",
+  "mode": "review",
+  "status": "done",
+  "finishedAt": "2026-12-27T13:53:28.232Z",
+  "score": 4,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "nitpick",
+      "title": "The new hyphen test repeats one that exists",
+      "path": "pr/test/server/triggers.spec.ts",
+      "line": 310,
+      "body": "With the made-up name `review-owl`, the existing case \"tags it without its hyphen\" already sends `@reviewowl have a look`, and also checks the reaction and the run. This test sends the same comment and checks only the label, so it catches nothing more. Remove it: the new name alone closed the gap.",
+      "proof": "```sh\n# worker/trigger.ts: const name = reviewer;  (without the replaceAll)\nnpx vitest --run --project server test/server/triggers.spec.ts\n# FAIL  should start a review when a comment tags it without its hyphen   <- was there before\n# FAIL  should come from a tag without the hyphen in the name             <- new\n```",
+      "rule": "",
+      "commentId": null
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 184,
+    "turns": 15,
+    "cost": 0.4941259,
+    "inputTokens": 577360,
+    "outputTokens": 6368
+  }
+}

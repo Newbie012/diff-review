@@ -1,0 +1,46 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 44,
+  "title": "feat: let an organization turn off the memory of people",
+  "sha": "d8e8f32f329201bda7b4eded51683f4d940e45d6",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "diff-review[bot]",
+  "startedAt": "2026-12-27T19:52:55Z",
+  "finishedAt": "2026-12-27T19:56:27.086Z",
+  "openedAt": "2026-12-27T19:52:30Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 4,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "nitpick",
+      "title": "The Memory page still says it learns about people",
+      "path": "engine/src/review/start.ts",
+      "line": 142,
+      "body": "With `\"remembersPeople\": false`, dana opens Memory and reads \"What to look for in the pull requests of dana. Learned from merged ones. Nothing yet.\", as if notes about them will come. The Memory section of `engine/docs/guide.md` also still lists `contributors/<login>.md` as something it learns, without an exception. Name the switch in the guide, and let the page leave out an empty part about a person when it's off.",
+      "proof": "```ts\nit(\"should not say that it learns about people when that is off\", async ({ driver }) => {\n  driver.disablePeopleMemory();\n  const person = driver.createPerson({ login: \"dana\" });\n  driver.createApproval(person);\n\n  await driver.openPage({ person, path: \"/memory\" });\n\n  expect(driver.readPage()).not.toContain(\"Learned from merged ones\"); // \"What to look for in the pull requests of dana. Learned from merged ones. Nothing yet.\"\n});\n```",
+      "rule": "",
+      "commentId": 5068190711
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 99,
+    "turns": 19,
+    "cost": 0.42459510000000006,
+    "inputTokens": 508391,
+    "outputTokens": 8039,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}

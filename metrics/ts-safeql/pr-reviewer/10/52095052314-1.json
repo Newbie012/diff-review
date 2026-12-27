@@ -1,0 +1,80 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 10,
+  "title": "test: use one TestDriver and a glossary",
+  "sha": "93927d27469498f4c58ba4eb7b8fb34c46a06a2c",
+  "mode": "review",
+  "status": "done",
+  "finishedAt": "2026-12-27T10:47:10.353Z",
+  "score": 3,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "moderate",
+      "title": "A review that nobody can see passes the tests",
+      "path": "test/fakes/github.ts",
+      "line": 343,
+      "body": "The fake reads only `body` and `comments` of a new review, and ignores `event`, `commit_id` and `side`. Without `event: \"COMMENT\"`, GitHub keeps the review as a pending draft, so no finding shows up on the PR, and all tests still pass. The old test failed for each of the three: keep them in the fake, and refuse or hide a review without `event`.",
+      "proof": "```sh\n# in review/pull-request.ts: { ...text, commit_id: sha, event: \"COMMENT\" } -> { ...text, commit_id: sha }\nnpx vitest --run --project review\n# main:    Tests  1 failed | 73 passed (74)\n#          should number the findings, and list them by how much they matter\n# this PR: Tests  47 passed (47)\n```",
+      "rule": "",
+      "commentId": 5065844677
+    },
+    {
+      "number": 2,
+      "severity": "moderate",
+      "title": "Settings read from the wrong repository pass the tests",
+      "path": "test/fakes/github.ts",
+      "line": 195,
+      "body": "`GET contents` returns the home repository's files for any repository, while `PUT` right below checks `app.home`. When the server reads `settings.json` from another repository, no test fails, and 13 did before. Return a 404 here too when `toName(c) !== app.home`; the list of runs below has the same gap.",
+      "proof": "```sh\n# in worker/home-repository.ts: getContent({ owner, repo, path }) -> getContent({ owner, repo: \"x\", path })\nnpx vitest --run --project server # \"worker\" on main\n# main:    Tests  13 failed | 63 passed (76)\n# this PR: Tests  78 passed (78)\n```",
+      "rule": "",
+      "commentId": 5065844682
+    },
+    {
+      "number": 3,
+      "severity": "nitpick",
+      "title": "Removing a missing label removes another one",
+      "path": "test/fakes/github.ts",
+      "line": 269,
+      "body": "`indexOf` gives -1 for a label that isn't there, so `splice(-1, 1)` takes off the last label and answers 200, where GitHub answers 404. The fork test therefore passes when the script removes the label `other` instead of its own, and the old test failed. Return a 404 when the label isn't found.",
+      "proof": "```ts\nit(\"should keep its label when another one is removed\", async ({ driver }) => {\n  const pull = driver.pulls.create({ labeledBy: driver.people.admin });\n  const github = createFakeGitHub(state); // the state of this driver\n  await github.request(\"/repos/acme/shop/issues/7/labels/other\", { method: \"DELETE\" });\n  expect(driver.pulls.listLabels({ pull })).toEqual([app.name]); // []\n});\n```",
+      "rule": "",
+      "commentId": 5065844686
+    },
+    {
+      "number": 4,
+      "severity": "nitpick",
+      "title": "A merged PR still counts as open",
+      "path": "test/fakes/github.ts",
+      "line": 246,
+      "body": "The list of PRs ignores `state=open` and `isMerged`, so a PR stays in the dashboard's open PRs after `driver.pulls.merge`. A server that asks for `state: \"all\"` passes all tests, and 8 failed before. Filter by the `state` in the query, and let `close` save that the PR is closed.",
+      "proof": "```ts\nit(\"should not list a merged PR as open\", async ({ driver }) => {\n  const { admin } = driver.people;\n  await driver.dashboard.signIn({ person: admin });\n  const pull = driver.pulls.create({ labeledBy: admin });\n  await driver.pulls.merge({ pull, by: admin });\n  const { openPulls } = await driver.dashboard.read();\n  expect(openPulls).toEqual([]); // [{ repository: \"acme/shop\", number: 7, ... }]\n});\n```",
+      "rule": "",
+      "commentId": 5065844694
+    },
+    {
+      "number": 5,
+      "severity": "nitpick",
+      "title": "`approvals.create` doesn't do what the glossary says",
+      "path": "GLOSSARY.md",
+      "line": 102,
+      "body": "The glossary says that `create` puts something in place and nothing reacts to it. `driver.approvals.create` sends a request to the server, needs a signed-in admin and makes a commit, so a test that uses it as setup gets a 401 when nobody is signed in. A name for what the admin does, such as `approve`, fits the next line of the glossary.",
+      "proof": "",
+      "rule": "",
+      "commentId": 5065844703
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 959,
+    "turns": 26,
+    "cost": 0.8733784000000001,
+    "inputTokens": 1022045,
+    "outputTokens": 13585
+  }
+}

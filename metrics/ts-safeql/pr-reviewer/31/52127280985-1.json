@@ -1,0 +1,39 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 31,
+  "title": "feat: add a page about the people who use the reviewer",
+  "sha": "8fb4fa2f6719212c39c45481612a46eaaa8a33d2",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedAt": "2026-12-27T15:05:06Z",
+  "finishedAt": "2026-12-27T15:08:10.050Z",
+  "openedAt": "2026-12-27T14:55:39Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 5,
+  "findings": [],
+  "resolved": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 96,
+    "turns": 5,
+    "cost": 0.8971265999999999,
+    "inputTokens": 1401726,
+    "outputTokens": 18350,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 20,
+  "title": "feat: review the PRs of people who opted in, or every PR",
+  "sha": "c799f7256c0caf4850048d4751fbe574c9bc6032",
+  "mode": "review",
+  "status": "done",
+  "finishedAt": "2026-12-27T12:11:49.238Z",
+  "score": 4,
+  "findings": [
+    {
+      "number": 3,
+      "severity": "nitpick",
+      "title": "The test passes without the check for an unchanged choice",
+      "path": "test/server/opt-in.spec.ts",
+      "line": 39,
+      "body": "Take the new `isOn === isOptedIn(person, settings)` check out of `saveOptIn`, and every server test still passes. Dana is the last one on the list here, so saving again gives the same text anyway. Let someone else opt in after dana before the second save: without the check, that save moves dana to the end and makes a commit.",
+      "proof": "```ts\nit(\"should not save the same choice again\", async ({ driver }) => {\n  await driver.signIn({ person: driver.admin });\n  driver.createOptIn(driver.createPerson({ login: \"dana\" }));\n\n  await driver.saveOptIn(true); // the admin is already on the list, before dana\n\n  expect(driver.listCommits()).toEqual([]);\n  // passes now; without the check: [{ path: \"settings.json\", … }]\n});\n```",
+      "rule": "",
+      "commentId": 5066185805
+    }
+  ],
+  "resolved": [
+    1,
+    2
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 64,
+    "turns": 4,
+    "cost": 0.7013415999999999,
+    "inputTokens": 977903,
+    "outputTokens": 13996
+  }
+}

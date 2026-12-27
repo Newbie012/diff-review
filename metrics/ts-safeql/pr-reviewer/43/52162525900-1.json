@@ -1,0 +1,46 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 43,
+  "title": "feat: answer health checks",
+  "sha": "5c53947df91657f1366c01812b359278c895dc63",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "diff-review[bot]",
+  "startedAt": "2026-12-27T19:51:42Z",
+  "finishedAt": "2026-12-27T19:53:55.882Z",
+  "openedAt": "2026-12-27T19:51:16Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "moderate",
+      "title": "A strict Kubernetes cluster refuses to start the image",
+      "path": "engine/docs/set-up.md",
+      "line": 34,
+      "body": "With `runAsNonRoot: true` and no `runAsUser`, Kubernetes only accepts an image whose user is a number, and the `Dockerfile` has `USER node`. The server then never starts: `container has runAsNonRoot and image has non-numeric user (node), cannot verify user is non-root`. Write `USER 1000` in `engine/Dockerfile`, which is the same user, or say here that the cluster needs `runAsUser: 1000`.",
+      "proof": "",
+      "rule": "",
+      "commentId": 5068180077
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 52,
+    "turns": 13,
+    "cost": 0.27371619999999997,
+    "inputTokens": 293136,
+    "outputTokens": 4859,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}

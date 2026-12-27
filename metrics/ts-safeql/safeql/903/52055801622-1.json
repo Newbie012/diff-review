@@ -1,0 +1,40 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 903,
+  "title": "feat(plugin-typeorm): check the sql tag",
+  "sha": "20e73f7ed96bae69a0527e8ca8be58a8d739c719",
+  "mode": "review",
+  "status": "done",
+  "finishedAt": "2026-12-27T04:22:09.263Z",
+  "score": 3,
+  "findings": [
+    {
+      "number": 4,
+      "severity": "moderate",
+      "title": "No test covers a plugin's `transform` that names a type",
+      "path": "packages/eslint-plugin/src/rules/check-sql.rule.ts",
+      "line": 438,
+      "body": "With only `target.transform` here, the 120 tests I ran for targets, plugins, calls and tuples still pass, and no plugin in the repository sets `transform` to a text. That is the form the changeset shows. Add a test plugin that returns `transform: \"[{type}[], Meta]\"` from `onTarget`, and accept ``sql<Result>`SELECT id FROM member` `` with `type Result = [{ id: number }[], Meta]`.",
+      "proof": "",
+      "rule": "CONTRIBUTING.md",
+      "commentId": 5064445614
+    }
+  ],
+  "resolved": [
+    1,
+    2,
+    3
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 92,
+    "turns": 7,
+    "cost": 1.1036157,
+    "inputTokens": 2060123,
+    "outputTokens": 32642
+  }
+}

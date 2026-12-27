@@ -1,0 +1,36 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 898,
+  "title": "fix(eslint-plugin): read an absolute migrationsDir",
+  "sha": "d4a0c55c448214157028e0fdbe73281e25c119d8",
+  "mode": "review",
+  "status": "done",
+  "finishedAt": "2026-12-27T01:28:12.527Z",
+  "score": 4,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "nitpick",
+      "title": "Watch mode and plugin databases have no absolute-path test",
+      "path": "packages/eslint-plugin/src/utils/connections.ts",
+      "line": 60,
+      "body": "With lines 60, 229 and 439 back on `path.join`, every test in this file's spec still passes, because the new test sets `watchMode: false` and uses no plugin. Watch mode is on by default, so a later mistake there would silently stop noticing edited migrations in a shared folder. Add an absolute-path case that edits a migration in watch mode, and one with a plugin database.",
+      "proof": "```sh\n# lines 60, 229 and 439 changed back to path.join, line 181 kept on path.resolve\nnpx vitest run src/utils/connections.spec.ts\n# Tests  19 passed (19)\n```",
+      "rule": "CONTRIBUTING.md",
+      "commentId": 5063873938
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 128,
+    "turns": 21,
+    "cost": 0.5312770000000001,
+    "inputTokens": 920229,
+    "outputTokens": 11013
+  }
+}

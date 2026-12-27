@@ -1,0 +1,39 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 899,
+  "title": "fix(eslint-plugin): build the shadow database once for all ESLint threads",
+  "sha": "c032f3b0c4ec22ef45c5161ada46db8f0841e892",
+  "mode": "review",
+  "status": "done",
+  "finishedAt": "2026-12-27T01:56:06.819Z",
+  "score": 3,
+  "findings": [
+    {
+      "number": 3,
+      "severity": "moderate",
+      "title": "No test fails without the timeout fix",
+      "path": "packages/eslint-plugin/src/utils/connections.ts",
+      "line": 262,
+      "body": "Remove this line and every test of the connections and the worker still passes, so a later change can bring the timeout error back unnoticed. The guidelines ask for a test that needs the new code. Two connections that open together with `?statement_timeout=1000` and two migrations of `SELECT pg_sleep(0.7)` fail without this line and pass with it.",
+      "proof": "```bash\nsed -i '/SET statement_timeout = 0/d' src/utils/connections.ts\nnpx vitest --run src/utils/connections.spec.ts src/workers/check-sql.worker.spec.ts\n# Tests  28 passed (28)\n```",
+      "rule": "CONTRIBUTING.md",
+      "commentId": 5063969170
+    }
+  ],
+  "resolved": [
+    1,
+    2
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 116,
+    "turns": 7,
+    "cost": 0.8429340999999998,
+    "inputTokens": 1640205,
+    "outputTokens": 22329
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 34,
+  "title": "feat: let setup only create the app, and start the server from one file",
+  "sha": "71e676847bb4fce6de26598f886bf893f1c48271",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-27T15:34:04Z",
+  "finishedAt": "2026-12-27T15:37:02.061Z",
+  "openedAt": "2026-12-27T15:18:39Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 5,
+  "findings": [],
+  "resolved": [
+    4,
+    5
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 66,
+    "turns": 5,
+    "cost": 0.8733816999999999,
+    "inputTokens": 1396611,
+    "outputTokens": 23783,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}

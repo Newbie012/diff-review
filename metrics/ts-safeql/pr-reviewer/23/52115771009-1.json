@@ -1,0 +1,24 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 23,
+  "title": "test: use the dashboard like a person does",
+  "sha": "4331dc06d334133e6e29c0335d0e0151c65a18c1",
+  "mode": "learn",
+  "status": "done",
+  "finishedAt": "2026-12-27T13:31:52.413Z",
+  "score": null,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 2,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 40,
+    "turns": 4,
+    "cost": 0.8172225,
+    "inputTokens": 1792718,
+    "outputTokens": 20070
+  }
+}

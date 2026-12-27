@@ -1,0 +1,89 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 31,
+  "title": "feat: add a page that shows how the reviewer is used",
+  "sha": "5e583aee3f95a5f9f2617470405bd37416ab55c2",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedAt": "2026-12-27T14:56:01Z",
+  "finishedAt": "2026-12-27T15:01:04.325Z",
+  "openedAt": "2026-12-27T14:55:39Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "moderate",
+      "title": "Cost leaves out repositories without saying so",
+      "path": "metrics-report/usage.ts",
+      "line": 79,
+      "body": "Someone who maintains one repository and only writes to another sees PRs and reviews from both, but the cost of the first one only. Here 2 PRs of $1.50 each show as `2 PRs, $1.50`, because one run with a known cost is enough to show the sum. Show `–` unless the person can see the cost in every repository that the row counts.",
+      "proof": "```ts\nit(\"should not show a part of the cost as all of it\", async ({ driver }) => {\n  const person = driver.createPerson({ login: \"sam\" });\n  driver.createApproval(person);\n  driver.setAccess({ person, repository: \"acme/shop\", access: \"admin\" });\n  driver.setAccess({ person, repository: \"acme/api\", access: \"write\" });\n  const shared = { finishedAt: toTime(1), author: \"sam\" }; // each run costs $1.50\n  driver.createMetrics({ ...shared, repository: \"acme/shop\", number: 1, run: \"1-1\" });\n  driver.createMetrics({ ...shared, repository: \"acme/api\", number: 2, run: \"2-1\" });\n\n  await driver.openPage({ person, path: \"/usage\" });\n\n  const [, row] = driver.readPageTable(\"People\");\n  expect(row).toEqual([\"sam\", \"2\", \"2\", \"0\", \"–\", \"0\"]); // [\"sam\", \"2\", \"2\", \"0\", \"$1.50\", \"0\"]\n});\n```",
+      "rule": "",
+      "commentId": 5066914831
+    },
+    {
+      "number": 2,
+      "severity": "moderate",
+      "title": "A rejected PR seems to wait for days",
+      "path": "metrics-report/usage.ts",
+      "line": 39,
+      "body": "A PR that is too big gets its first score, 1 out of 5, right away, but this filter skips that run. When the author makes it smaller three days later, the page says `3.0 days` \"from opening a pull request to its first score\", although the score came after a minute. Count runs with the mode `rejected` here too.",
+      "proof": "```ts\nit(\"should count a rejection as the first score\", async ({ driver }) => {\n  const openedAt = toTime(73);\n  const rejected = { mode: \"rejected\", status: \"rejected\", score: 1, usage: null };\n  driver.createMetrics({ ...rejected, run: \"1-1\", openedAt, finishedAt: toTime(72.98) });\n  driver.createMetrics({ run: \"2-1\", openedAt, finishedAt: toTime(1) });\n\n  await driver.openPage({ person: driver.admin, path: \"/usage\" });\n\n  expect(driver.readPage()).toContain(\"Time to the first review 1.2 min\"); // \"3.0 days\"\n});\n```",
+      "rule": "",
+      "commentId": 5066914835
+    },
+    {
+      "number": 3,
+      "severity": "nitpick",
+      "title": "One PR reads as \"Half of 1 pull request\"",
+      "path": "dashboard/pages/usage.tsx",
+      "line": 41,
+      "body": "With a single measured PR, the page says \"Half of 1 pull request took longer\", but none did. A quiet week or a small repository is enough for that. Leave the second sentence out when there is only one.",
+      "proof": "```ts\nit(\"should not halve a single PR\", async ({ driver }) => {\n  driver.createMetrics({ openedAt: toTime(3), finishedAt: toTime(1) });\n  await driver.openPage({ person: driver.admin, path: \"/usage\" });\n  expect(driver.readPage()).not.toContain(\"Half of 1 pull request\"); // \"Half of 1 pull request took longer.\"\n});\n```",
+      "rule": "",
+      "commentId": 5066914837
+    },
+    {
+      "number": 4,
+      "severity": "nitpick",
+      "title": "No test notices when the page's filters stop working",
+      "path": "dashboard/pages/usage.tsx",
+      "line": 24,
+      "body": "The page ignores the chosen repository, or counts runs from outside the period, and all five new tests still pass. Both filters work today. One test with a run in `acme/api` and an old run in `acme/shop` would guard them.",
+      "proof": "```sh\n# line 23: `(selected ?? repository) === repository` replaced by `true`\nnpx vitest --run --project dashboard test/dashboard/usage.spec.ts # Tests  5 passed (5)\n\n# line 24: `const runs = inRepository;`\nnpx vitest --run --project dashboard test/dashboard/usage.spec.ts # Tests  5 passed (5)\n```",
+      "rule": "",
+      "commentId": 5066914844
+    },
+    {
+      "number": 5,
+      "severity": "nitpick",
+      "title": "\"Usage\" now means two things",
+      "path": "dashboard/components/rail.tsx",
+      "line": 29,
+      "body": "The glossary says that usage is \"the time, turns, tokens, cost and Claude models of a run\". This page, `PersonUsage` and \"see everyone's usage\" use it for people, triggers, waits and failures, next to `run.usage` with the old meaning. Give the page another word, or add the new meaning to the glossary.",
+      "proof": "",
+      "rule": "GLOSSARY.md",
+      "commentId": 5066914849
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 214,
+    "turns": 24,
+    "cost": 0.7246404999999999,
+    "inputTokens": 934347,
+    "outputTokens": 14189,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}

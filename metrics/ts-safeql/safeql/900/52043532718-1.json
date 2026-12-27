@@ -1,0 +1,69 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 900,
+  "title": "feat(plugin-typeorm): check the SQL and the row type of query()",
+  "sha": "ed414bbdb9a7cd43b3e17160d2abe13611153911",
+  "mode": "review",
+  "status": "done",
+  "finishedAt": "2026-12-27T02:25:10.293Z",
+  "score": 3,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "moderate",
+      "title": "The fix for `Member.query()` doesn't compile",
+      "path": "packages/plugins/typeorm/src/plugin.ts",
+      "line": 27,
+      "body": "An entity that extends `BaseEntity` also has a `query()` from TypeORM, but its type argument is the entity and not the rows. `Member.query(\"SELECT id FROM member\")` is fixed to `Member.query<{ id: number }[]>(…)`, which TypeScript refuses, and `Member.query<Member>(…)` is reported too. Check only the SQL of this method, as already happens for `queryRunner.query()`.",
+      "proof": "```ts\nruleTester.run(\"check-sql\", rules[\"check-sql\"], {\n  valid: [\n    {\n      name: \"should not ask for a row type on an entity's query()\",\n      options: withConnection(),\n      code: dedent`\n        import { BaseEntity } from \"typeorm\";\n        class Member extends BaseEntity { id!: number }\n        Member.query(\"SELECT id FROM member\");\n      `, // Query is missing type annotation. Fix with: { id: number }[]\n    },\n  ],\n  invalid: [],\n});\n\n// tsc after the fix:\n// error TS2344: Type '{ id: number; }[]' does not satisfy the constraint 'BaseEntity'.\n```",
+      "rule": "",
+      "commentId": 5064066661
+    },
+    {
+      "number": 2,
+      "severity": "moderate",
+      "title": "Several statements in one `query()` are reported as invalid",
+      "path": "packages/plugins/typeorm/src/plugin.ts",
+      "line": 32,
+      "body": "Without values, node-postgres runs a text with several statements, which hand-written migrations often use. `queryRunner.query(\"CREATE TABLE a (id int); CREATE TABLE b (id int);\")` works in TypeORM, but SafeQL reports the whole call as an invalid query. Skip such a text when the call passes no values, or check each statement on its own.",
+      "proof": "```ts\nruleTester.run(\"check-sql\", rules[\"check-sql\"], {\n  valid: [\n    {\n      name: \"should accept several statements in one query()\",\n      options: withConnection(),\n      code: toSource(\n        'queryRunner.query(\"CREATE TABLE a (id int); CREATE TABLE b (id int);\");',\n      ), // Invalid Query: cannot insert multiple commands into a prepared statement\n    },\n  ],\n  invalid: [],\n});\n```",
+      "rule": "",
+      "commentId": 5064066662
+    },
+    {
+      "number": 3,
+      "severity": "nitpick",
+      "title": "The example in the release note doesn't type-check",
+      "path": ".changeset/plugin-text-queries.md",
+      "line": 9,
+      "body": "`node.arguments[0]` can be a spread such as `...args`, which `TextQuery.node` doesn't accept. A plugin author who copies the example into `definePlugin` gets a type error. Show the check for `SpreadElement` that the TypeORM plugin has, or let `node` accept any argument and skip a spread in SafeQL.",
+      "proof": "```sh\n# the example's resolveQuery, inside definePlugin({ setup: () => ({ … }) })\nnpx tsc --noEmit -p .\n# error TS2322: Type 'CallExpressionArgument' is not assignable to type 'Expression'.\n#   Type 'SpreadElement' is not assignable to type 'Expression'.\n```",
+      "rule": "",
+      "commentId": 5064066665
+    },
+    {
+      "number": 4,
+      "severity": "nitpick",
+      "title": "No test covers text queries in `PluginTestDriver`",
+      "path": "packages/plugin-utils/src/plugin-test-driver.ts",
+      "line": 130,
+      "body": "`toSQL` now reads the text of a plugin that returns `kind: \"text\"`, but no test uses it. When this line always gives `undefined` for such a plugin, all `plugin-utils` tests still pass. Add one case, such as `toSQL` on a `query(\"SELECT 1\")` call.",
+      "proof": "```sh\n# with: const text = result.kind === \"text\" ? undefined : result.text;\npnpm --filter @ts-safeql/plugin-utils test --run\n# Tests  44 passed (44)\n```",
+      "rule": "CONTRIBUTING.md",
+      "commentId": 5064066670
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 202,
+    "turns": 17,
+    "cost": 0.5770198999999999,
+    "inputTokens": 611481,
+    "outputTokens": 16394
+  }
+}

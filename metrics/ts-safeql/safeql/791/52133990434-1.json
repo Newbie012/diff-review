@@ -1,0 +1,33 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 791,
+  "title": "fix(engine): type row-wise IS [NOT] DISTINCT FROM as non-null",
+  "sha": "d7712bd9302d41024c76970ac0463288a14789d5",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-27T15:59:14Z",
+  "finishedAt": "2026-12-27T16:03:27.242Z",
+  "openedAt": "2026-12-24T08:36:09Z",
+  "author": "agustin18",
+  "failedStep": null,
+  "score": 3,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 64,
+    "turns": 51,
+    "cost": 1.3279196,
+    "inputTokens": 331134,
+    "outputTokens": 8053,
+    "models": [
+      "claude-opus-5-6"
+    ]
+  }
+}

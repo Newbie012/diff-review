@@ -1,0 +1,35 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 906,
+  "title": "fix(engine): type the columns of unnest(tsvector) one by one",
+  "sha": "136caa000f0512b1e97657655e85c0cc599d8eb7",
+  "engine": "4f61e498527c31c51a94d1b69f67f68ecb9a653e",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-27T22:21:25Z",
+  "finishedAt": "2026-12-27T22:26:10.197Z",
+  "openedAt": "2026-12-27T22:15:45Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 5,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 157,
+    "turns": 14,
+    "cost": 0.438223,
+    "inputTokens": 489238,
+    "outputTokens": 8642,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}

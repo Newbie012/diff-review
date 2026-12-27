@@ -1,0 +1,51 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 52,
+  "title": "feat: the title as one picture, with a button at the top right",
+  "sha": "0cd1bdfd9885318defd61cd8c659869b6c1cd443",
+  "engine": "4f61e498527c31c51a94d1b69f67f68ecb9a653e",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-27T22:21:03Z",
+  "finishedAt": "2026-12-27T22:25:30.990Z",
+  "openedAt": "2026-12-27T22:13:42Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 4,
+  "findings": [
+    {
+      "number": 4,
+      "severity": "nitpick",
+      "title": "Copying to the same address doubles the verdict in older comments",
+      "path": "engine/docs/set-up.md",
+      "line": 82,
+      "body": "Comments from before the update load their ring from the same address and have the verdict as text next to it. After this step they show \"Needs a fix\" twice, in the picture and beside it, until the next review of that PR; on merged PRs it stays. My earlier suggestion to copy them again left this out: say to put the pictures at a new address and change `pictures` in the same merge, as this PR does.",
+      "proof": "```html\n<!-- A comment from before this PR, after 3-light.svg was replaced at the same address -->\n<h3><img align=\"left\" height=\"60\" alt=\"\" src=\"PICTURES/3-light.svg\">Needs a fix · 3/5</h3>\n<!-- Chromium shows: (3) Needs a fix, Score 3 of 5   Needs a fix · 3/5 -->\n```",
+      "rule": "",
+      "commentId": 5068794127
+    }
+  ],
+  "resolved": [
+    1,
+    2,
+    3
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 170,
+    "turns": 7,
+    "cost": 0.6579281000000001,
+    "inputTokens": 1096142,
+    "outputTokens": 13011,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 904,
+  "title": "feat(plugin-typeorm): run TypeORM migrations",
+  "sha": "dc25c8951c73d235db8f1486c03a9b15a4d06437",
+  "mode": "review",
+  "status": "done",
+  "finishedAt": "2026-12-27T04:49:02.593Z",
+  "score": 3,
+  "findings": [
+    {
+      "number": 10,
+      "severity": "moderate",
+      "title": "A new enum value used in the same migration fails",
+      "path": "packages/plugins/typeorm/src/migrate.ts",
+      "line": 78,
+      "body": "With `migrationsTransactionMode: \"none\"`, a migration can add an enum value and use it right away, and TypeORM runs that fine. Here it fails with \"unsafe use of new value\", which doesn't trigger the retry without a transaction, so every query gets an error. Retrying on that message too fixes it.",
+      "proof": "```ts\nit(\"should run a migration that uses the enum value it adds\", async () => {\n  writeFile(\"a.ts\", toMigration(\"CreateMember1700000000000\", \"CREATE TYPE role AS ENUM ('x'); CREATE TABLE member (role role)\"));\n  writeFile(\"b.ts\", `export class AddRole1700000000001 {\n    async up(queryRunner) {\n      await queryRunner.query(\"ALTER TYPE role ADD VALUE 'y'\");\n      await queryRunner.query(\"UPDATE member SET role = 'y'\");\n    }\n  }`);\n\n  await runMigrations(); // TypeORM migration failed (in \"AddRole1700000000001\"): unsafe use of new value \"y\" of enum type role\n});\n```",
+      "rule": "",
+      "commentId": 5064536979
+    },
+    {
+      "number": 11,
+      "severity": "moderate",
+      "title": "Retrying for an extension repeats statements that already ran",
+      "path": "packages/plugins/typeorm/src/migrate.ts",
+      "line": 82,
+      "body": "Without a transaction, the statements before the failed one stay in the database, so the retry fails with \"relation already exists\". This hits a migration with `transaction = false`, and also every migration after a `CREATE INDEX CONCURRENTLY` that switched the whole run to `none`. For example, `CREATE TABLE team` followed by a table with an `hstore` column gives every query an error, although TypeORM runs both.",
+      "proof": "```ts\nit(\"should add an extension for a migration without a transaction\", async () => {\n  writeFile(\"a.ts\", `export class CreateTeam1700000000000 {\n    transaction = false;\n    async up(queryRunner) {\n      await queryRunner.query(\"CREATE TABLE team (id INT)\");\n      await queryRunner.query(\"CREATE TABLE member (tags hstore)\");\n    }\n  }`);\n\n  await runMigrations(); // TypeORM migration failed (in \"CreateTeam1700000000000\"): relation \"team\" already exists\n});\n```",
+      "rule": "",
+      "commentId": 5064536982
+    }
+  ],
+  "resolved": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 156,
+    "turns": 12,
+    "cost": 1.3328725,
+    "inputTokens": 2779508,
+    "outputTokens": 43374
+  }
+}

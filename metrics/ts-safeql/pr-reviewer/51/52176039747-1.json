@@ -1,0 +1,47 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 51,
+  "title": "feat: a finer ring that lights up while a review runs",
+  "sha": "daa47c5d4c8775a7ff48e884815c8eaa3c98308a",
+  "engine": "f27fd735bf16338024605ef3b0fbefb9f6c21c4b",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-27T21:44:48Z",
+  "finishedAt": "2026-12-27T21:48:03.222Z",
+  "openedAt": "2026-12-27T21:43:43Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "moderate",
+      "title": "The ring keeps moving after a failed first review",
+      "path": "engine/src/dashboard/public/rings/reading-light.svg",
+      "line": 1,
+      "body": "When the first review breaks, the comment says \"No score yet\" and \"The last review didn't finish.\", but it uses this same picture, so the ring keeps lighting up as if a review still runs. The sign-in page of the dashboard uses it too, and moves for as long as it is open. Keep the still grey ring as its own picture, such as `empty-light.svg` and `empty-dark.svg`, and use it in `formatComment` and on the sign-in page.",
+      "proof": "```ts\nit(\"should stand still when no review runs\", async ({ driver }) => {\n  driver.setLook(\"rings\");\n  const pull = driver.createPull({ labeledBy: driver.admin });\n  await driver.runWorkflow({ trigger: \"review\", pull, isBroken: true });\n\n  const markdown = driver.findMainComment({ pull })?.markdown; // \"No score yet … The last review didn't finish.\"\n  const [, file] = markdown?.match(/([\\w-]+\\.svg)\"><\\/picture>/) ?? [];\n  const picture = readFileSync(`src/dashboard/public/rings/${file}`, \"utf8\");\n\n  expect(picture).not.toContain(\"infinite\"); // reading-light.svg has \"animation:p 2s linear infinite\"\n});\n```",
+      "rule": "",
+      "commentId": 5068643241
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 106,
+    "turns": 20,
+    "cost": 0.4423831,
+    "inputTokens": 693215,
+    "outputTokens": 7047,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}

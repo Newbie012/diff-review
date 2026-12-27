@@ -1,0 +1,35 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 49,
+  "title": "fix: line the ring up with the text next to it",
+  "sha": "a5e3a7ca3911363a61a89e9a52b6d538bd404e0e",
+  "engine": "f27fd735bf16338024605ef3b0fbefb9f6c21c4b",
+  "mode": "learn",
+  "status": "done",
+  "trigger": "learn",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-27T21:44:13Z",
+  "finishedAt": "2026-12-27T21:45:38.084Z",
+  "openedAt": "2026-12-27T21:37:34Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": null,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 9,
+    "turns": 3,
+    "cost": 0.29245399999999994,
+    "inputTokens": 404820,
+    "outputTokens": 5539,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}

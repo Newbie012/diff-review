@@ -1,0 +1,35 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 54,
+  "title": "style: a thinner logo",
+  "sha": "e8445aa688fcf72c1fb051d315491e697f908828",
+  "engine": "ef6444334400c867cfad28c63fbc0fd24f123e21",
+  "mode": "learn",
+  "status": "done",
+  "trigger": "learn",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-27T22:40:27Z",
+  "finishedAt": "2026-12-27T22:41:55.269Z",
+  "openedAt": "2026-12-27T22:34:21Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": null,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 10,
+    "turns": 4,
+    "cost": 0.30405740000000003,
+    "inputTokens": 426501,
+    "outputTokens": 5302,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}

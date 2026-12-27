@@ -1,0 +1,36 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 9,
+  "title": "feat: add roles and a list of approved people",
+  "sha": "f209cce3730e21b5f4eba8931d32dcd21312fba5",
+  "mode": "review",
+  "status": "done",
+  "finishedAt": "2026-12-27T09:47:01.287Z",
+  "score": 3,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "moderate",
+      "title": "Removing a renamed person succeeds but keeps their approval",
+      "path": "worker/home-repository.ts",
+      "line": 114,
+      "body": "Approvals are matched by account id, but removal compares the saved name. When `old-name` is now `visitor`, `DELETE /api/approved/visitor` answers 200, saves nothing, and the account stays approved. The reverse also happens: when two approved accounts were saved under the same name, removing one removes both. Remove by `id`, and refuse when nobody matches.",
+      "proof": "```ts\nit(\"should remove a person who has a new name\", async () => {\n  const file = JSON.parse(github.files[\"settings.json\"] ?? \"\");\n  const renamed = { ...file, approved: [{ login: \"old-name\", id: visitor.id }] };\n  github.files[\"settings.json\"] = JSON.stringify(renamed);\n\n  const response = await github.removeApproval(\"visitor\");\n\n  expect(response.status).toBe(200); // passes\n  expect(readApproved()).toEqual([]); // [{ login: \"old-name\", id: 13 }]\n});\n```",
+      "rule": "",
+      "commentId": 5065601926
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 99,
+    "turns": 11,
+    "cost": 0.43585039999999997,
+    "inputTokens": 423408,
+    "outputTokens": 6852
+  }
+}

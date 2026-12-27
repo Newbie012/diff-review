@@ -1,0 +1,36 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 29,
+  "title": "feat: record who and what started a run, and when",
+  "sha": "de364e807ad88dfdc2b718de447d9e80a6c5eada",
+  "mode": "review",
+  "status": "done",
+  "finishedAt": "2026-12-27T14:46:56.984Z",
+  "score": 4,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "nitpick",
+      "title": "The glossary leaves the models out of usage",
+      "path": "GLOSSARY.md",
+      "line": 82,
+      "body": "Usage now also has the Claude models of a run, but this line still says it is only \"the time, turns, tokens and cost\". Someone who looks up where the models are saved won't find them. Make it \"The time, turns, tokens, cost and Claude models of a run.\"",
+      "proof": "",
+      "rule": "GLOSSARY.md",
+      "commentId": 5066851437
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 216,
+    "turns": 21,
+    "cost": 0.5345418,
+    "inputTokens": 769290,
+    "outputTokens": 8703
+  }
+}

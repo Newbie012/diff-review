@@ -1,0 +1,35 @@
+{
+  "repository": "ts-safeql/pr-reviewer",
+  "number": 51,
+  "title": "feat: a finer ring that lights up while a review runs",
+  "sha": "8183cbd9af0a2a23744a530304e64a52c4fc7d87",
+  "engine": "4f61e498527c31c51a94d1b69f67f68ecb9a653e",
+  "mode": "learn",
+  "status": "done",
+  "trigger": "learn",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-27T21:55:06Z",
+  "finishedAt": "2026-12-27T21:57:38.119Z",
+  "openedAt": "2026-12-27T21:43:43Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": null,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 1,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 84,
+    "turns": 5,
+    "cost": 0.7996395000000001,
+    "inputTokens": 1462838,
+    "outputTokens": 21921,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
