@@ -197,7 +197,14 @@ function addHomeRoutes(github: Hono, state: GitHubState) {
   });
 
   github.get(`${REPOSITORY}/contents/:path{.+}`, async (c) => {
-    const file = await files.find(c.req.param("path"));
+    const path = c.req.param("path");
+
+    if (toName(c) !== app.home) {
+      const text = state.repositories.find(({ name }) => name === toName(c))?.files[path];
+      return text === undefined ? toNotFound(c) : c.json({ content: encode(text) });
+    }
+
+    const file = await files.find(path);
     return file ? c.json(file) : toNotFound(c);
   });
 

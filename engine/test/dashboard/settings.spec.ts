@@ -21,6 +21,27 @@ describe("settings", () => {
     ]);
   });
 
+  it("should save which files count, and a limit for tests", async ({ driver }) => {
+    // ARRANGE
+    await driver.openPage({ person: driver.admin, path: "/settings?repository=acme/shop" });
+
+    // ACT
+    await driver.writeOnPage({ label: "Most lines of tests", text: "1500" });
+    await driver.writeOnPage({ label: "Test files", text: "spec/\n\n *.check.ts " });
+    await driver.writeOnPage({ label: "Files that don't count", text: "assets/" });
+    await driver.pressOnPage("Save");
+    const { settings } = await driver.readDashboard();
+
+    // ASSERT
+    expect(settings.repositories).toEqual({
+      "acme/shop": {
+        maxTestLines: 1500,
+        testFiles: ["spec/", "*.check.ts"],
+        uncountedFiles: ["assets/"],
+      },
+    });
+  });
+
   it("should save what one repository changes, and take it back", async ({ driver }) => {
     // ARRANGE
     driver.createRepository({ name: "acme/shop.js" });
@@ -74,6 +95,13 @@ describe("settings", () => {
     expect(driver.listPageFields()).toEqual([
       { label: "Review every PR", value: false, isLocked: true },
       { label: "Largest PR", value: "500", isLocked: true },
+      { label: "Most lines of tests", value: "", isLocked: true },
+      { label: "Test files", value: expect.stringContaining("test/\ntests/"), isLocked: true },
+      {
+        label: "Files that don't count",
+        value: expect.stringContaining("docs/\ngenerated/"),
+        isLocked: true,
+      },
       { label: "Reviews before a pause", value: "10", isLocked: true },
       { label: "Tone", value: "Dry.", isLocked: true },
       { label: "Review my PRs automatically", value: false, isLocked: false },

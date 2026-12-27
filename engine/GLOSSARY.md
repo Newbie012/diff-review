@@ -37,16 +37,18 @@ One word for each thing. The code, the tests, the dashboard and the docs use the
 
 ## On a PR
 
-| Word               | Meaning                                                            | Don't say       |
-| ------------------ | ------------------------------------------------------------------ | --------------- |
-| **PR**             | A pull request. `pull` in the code.                                | MR, ticket      |
-| **PR from a fork** | A PR whose code is in someone else's copy of the repository.       | external PR     |
-| **Label**          | The label with the reviewer's name. A PR that has it gets reviews. |                 |
-| **Tag**            | `@name` in a comment.                                              | mention, ping   |
-| **Reply**          | A comment in the thread of a finding.                              |                 |
-| **Button**         | `Continue` or `Review again` in the main comment.                  |                 |
-| **Main comment**   | The one comment that the reviewer keeps up to date.                | summary comment |
-| **Status**         | The reviewer's line in the checks of a commit.                     | check           |
+| Word                | Meaning                                                                       | Don't say       |
+| ------------------- | ----------------------------------------------------------------------------- | --------------- |
+| **PR**              | A pull request. `pull` in the code.                                           | MR, ticket      |
+| **PR from a fork**  | A PR whose code is in someone else's copy of the repository.                  | external PR     |
+| **Label**           | The label with the reviewer's name. A PR that has it gets reviews.            |                 |
+| **Tag**             | `@name` in a comment.                                                         | mention, ping   |
+| **Reply**           | A comment in the thread of a finding.                                         |                 |
+| **Button**          | `Continue` or `Review again` in the main comment.                             |                 |
+| **Test files**      | Files that count as tests, with their own limit. `testFiles` in the settings. |                 |
+| **Uncounted files** | Files that never count for the size of a PR, such as generated ones.          | ignored files   |
+| **Main comment**    | The one comment that the reviewer keeps up to date.                           | summary comment |
+| **Status**          | The reviewer's line in the checks of a commit.                                | check           |
 
 ## Runs and reviews
 
