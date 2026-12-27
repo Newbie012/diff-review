@@ -1,0 +1,35 @@
+{
+  "repository": "ts-safeql/diff-review",
+  "number": 1,
+  "title": "feat: choose which files count for the size of a PR, and limit tests on their own",
+  "sha": "6b941645ca71a12748ad4a86343d9a0c342e30f7",
+  "engine": "89ad5265ad2a607c8e7e680bc83668a82e280902",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-27T23:55:45Z",
+  "finishedAt": "2026-12-27T23:58:01.784Z",
+  "openedAt": "2026-12-27T23:40:46Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 5,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 49,
+    "turns": 6,
+    "cost": 0.9089598,
+    "inputTokens": 1635967,
+    "outputTokens": 20852,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
