@@ -1,4 +1,6 @@
-export type Role = "viewer" | "developer" | "manager" | "admin";
+export type RepositoryRole = "viewer" | "developer" | "manager";
+
+export type Role = RepositoryRole | "admin";
 
 export type GitHubAccess = { permission: string; role_name: string };
 
@@ -23,6 +25,10 @@ export type Action = keyof typeof NEEDED_ROLE;
 
 export function can(role: Role | null, action: Action): boolean {
   return role !== null && ROLES.indexOf(role) >= ROLES.indexOf(NEEDED_ROLE[action]);
+}
+
+export function isRole(value: unknown): value is Role {
+  return ROLES.some((role) => role === value);
 }
 
 export function toRole({ permission, role_name }: GitHubAccess): Role | null {

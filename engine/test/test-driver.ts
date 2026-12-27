@@ -32,6 +32,7 @@ import {
   type AnswerTestModel,
   type DraftTestModel,
   type ClaudeCallTestModel,
+  type ApprovalTestModel,
   type SettingsTestModel,
   type SettingsFileTestModel,
   type MemoryTestModel,
@@ -126,6 +127,10 @@ type PageRequest = {
 
 type AddedFile = { repository: string; path: string; text: string };
 
+type ChosenOption = { label: string; option: string };
+
+type RoleForm = { person: PersonTestModel; repository: string | null; role: string | null };
+
 type RepositorySettings = { repository: string; changes: Partial<SettingsTestModel> };
 
 type SettingsForm = { repository?: string; changes: object; origin?: string };
@@ -166,6 +171,7 @@ export class TestDriver {
   private readonly state = new GitHubState();
   private readonly log = vi.spyOn(console, "log");
   private isServerBroken = false;
+  private isServerBlocked = false;
   private readonly cookies = new Map<string, string>();
   private workflow: WorkflowRunner | undefined;
   private browser: Browser | undefined;
@@ -195,7 +201,7 @@ export class TestDriver {
 
     vi.spyOn(globalThis, "fetch").mockImplementation((input, init) => {
       return this.browser !== undefined && typeof input === "string" && input.startsWith("/")
-        ? this.browser.waitFor(this.sendFromPage(input, init))
+        ? this.sendUnlessBlocked(this.browser, () => this.sendFromPage(input, init))
         : askGitHub(input, init);
     });
   }
@@ -468,9 +474,10 @@ export class TestDriver {
     });
   }
 
-  createApproval({ login, id }: PersonTestModel) {
+  createApproval({ login, id, role, repositoryRoles }: ApprovalTestModel) {
     const settings = this.readSettings();
-    this.writeSettings({ ...settings, approved: [...settings.approved, { login, id }] });
+    const approval = { login, id, role, repositoryRoles };
+    this.writeSettings({ ...settings, approved: [...settings.approved, approval] });
   }
 
   createOptIn({ login, id }: PersonTestModel) {
@@ -505,7 +512,16 @@ export class TestDriver {
     return this.sendRequest({ method: "DELETE", path, origin: app.site });
   }
 
-  async listApprovals(): Promise<Pick<PersonTestModel, "login" | "id">[]> {
+  saveRole({ person, repository, role }: RoleForm): Promise<Response> {
+    return this.sendRequest({
+      method: "PUT",
+      path: `/api/approvals/${person.id}`,
+      body: { repository, role },
+      origin: app.site,
+    });
+  }
+
+  async listApprovals(): Promise<ApprovalTestModel[]> {
     const { settings } = await this.readDashboard();
     return settings.approved ?? [];
   }
@@ -558,6 +574,10 @@ export class TestDriver {
     return this.log.mock.calls.map(([line]) => JSON.parse(line));
   }
 
+  blockServer() {
+    this.isServerBlocked = true;
+  }
+
   stopServer() {
     this.isServerBroken = true;
   }
@@ -581,6 +601,10 @@ export class TestDriver {
     await this.getBrowser().write(label, text);
   }
 
+  async selectOnPage({ label, option }: ChosenOption) {
+    await this.getBrowser().select(label, option);
+  }
+
   async openPageHint(text: string) {
     await this.getBrowser().openHint(text);
   }
@@ -601,6 +625,10 @@ export class TestDriver {
 
   listPageTabs(): string[] {
     return this.getBrowser().listTabs();
+  }
+
+  listPageLocks(): string[] {
+    return this.getBrowser().listLocks();
   }
 
   listPageFields(): FieldTestModel[] {
@@ -826,6 +854,10 @@ export class TestDriver {
     }
 
     return this.browser;
+  }
+
+  private sendUnlessBlocked(browser: Browser, send: () => Promise<Response>): Promise<Response> {
+    return this.isServerBlocked ? new Promise(() => {}) : browser.waitFor(send());
   }
 
   private async sendFromPage(path: string, init?: RequestInit): Promise<Response> {

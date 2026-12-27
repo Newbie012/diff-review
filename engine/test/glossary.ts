@@ -4,6 +4,11 @@ export interface PersonTestModel {
   kind: "User" | "Organization" | "Bot";
 }
 
+export interface ApprovalTestModel extends Pick<PersonTestModel, "login" | "id"> {
+  role?: string;
+  repositoryRoles?: Record<string, string>;
+}
+
 export function generatePersonTestModel(overrides?: Partial<PersonTestModel>): PersonTestModel {
   return { login: "stranger", id: 1, kind: "User", ...overrides };
 }
@@ -243,7 +248,7 @@ export function generateSettingsTestModel(
 export interface SettingsFileTestModel {
   defaults: SettingsTestModel;
   repositories: Record<string, Partial<SettingsTestModel>>;
-  approved: { login: string; id: number }[];
+  approved: ApprovalTestModel[];
   optedIn: { login: string; id: number }[];
 }
 

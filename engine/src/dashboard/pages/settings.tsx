@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
-import { APP_INFO, toPreparationPath } from "../../settings/paths.ts";
-import { ApprovedPeople } from "@/components/approved-people";
+import { toPreparationPath } from "../../settings/paths.ts";
 import { OptIn } from "@/components/opt-in";
 import { PageHead } from "@/components/page-head";
+import { PeopleRoles } from "@/components/people-roles";
 import { SettingsForm } from "@/components/settings-form";
 import { saveDefaults, saveRepositorySettings } from "@/lib/api";
 import { useDashboard } from "@/lib/dashboard";
@@ -48,16 +48,11 @@ function SharedSettings() {
         onSave={saveDefaults}
       />
       <OptIn />
-      <Section
-        title="Admins"
-        text={
-          <>
-            {admins.join(", ")}. Admins can do everything here, so the list changes only in{" "}
-            <HomeLink path={`blob/main/${APP_INFO}`}>{APP_INFO}</HomeLink>.
-          </>
-        }
-      />
-      {can("approve people") && <ApprovedPeople people={settings.approved ?? []} />}
+      {can("approve people") ? (
+        <PeopleRoles repository={null} />
+      ) : (
+        <Section title="Admins" text={`${admins.join(", ")}. They can do everything here.`} />
+      )}
     </>
   );
 }
@@ -73,7 +68,7 @@ function RepositorySettings({ repository }: RepositorySettingsProps) {
   if (!can("change the repository's settings", repository)) {
     return (
       <p className="text-muted-foreground">
-        Only people who manage this repository on GitHub can see and change its settings.
+        Only repo managers and admins can see and change its settings.
       </p>
     );
   }
@@ -104,6 +99,7 @@ function RepositorySettings({ repository }: RepositorySettingsProps) {
           )
         }
       />
+      {can("approve people") && <PeopleRoles repository={repository} />}
     </>
   );
 }

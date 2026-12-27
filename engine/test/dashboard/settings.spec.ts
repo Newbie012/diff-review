@@ -107,7 +107,8 @@ describe("settings", () => {
       { label: "Review my PRs automatically", value: false, isLocked: false },
     ]);
 
-    expect(driver.readPage()).not.toContain("Approved people");
+    expect(driver.readPage()).toContain("They can do everything here.");
+    expect(driver.readPage()).not.toContain("From GitHub");
   });
 
   it("should let people opt in for their own PRs", async ({ driver }) => {
@@ -133,16 +134,96 @@ describe("settings", () => {
     // ACT
     await driver.writeOnPage({ label: "GitHub username", text: "@some-one" });
     await driver.pressOnPage("Approve");
-    const items = driver.listPageItems();
+    const people = driver.readPageTable("People");
     const approved = await driver.listApprovals();
     await driver.pressOnPage("Remove some-one");
     const left = await driver.listApprovals();
 
     // ASSERT
-    expect(items).toEqual(["some-one Remove"]);
+    expect(people.at(-1)).toEqual(["some-one", "From GitHub", "Remove"]);
     expect(approved).toEqual([{ login: "some-one", id: person.id }]);
-    expect(driver.listPageItems()).toEqual([]);
+    expect(driver.readPageTable("People")).toHaveLength(2);
     expect(left).toEqual([]);
+  });
+
+  it("should choose a role for every repository, and another for one", async ({ driver }) => {
+    // ARRANGE
+    const person = driver.createPerson({ login: "dana" });
+    driver.createApproval(person);
+
+    // ACT
+    await driver.openPage({ person: driver.admin, path: "/settings" });
+    await driver.selectOnPage({ label: "Role of dana", option: "Developer" });
+    const everywhere = driver.readPageTable("People");
+    await driver.openPage({ person: driver.admin, path: "/settings?repository=acme/shop" });
+    const before = driver.readPageTable("People");
+    await driver.selectOnPage({ label: "Role of dana", option: "Repo manager" });
+    const approved = await driver.listApprovals();
+
+    // ASSERT
+    expect(everywhere).toEqual([
+      ["Person", "Role", ""],
+      ["olivia", "Admin, from app.json", ""],
+      ["dana", "Developer", "Remove"],
+    ]);
+
+    expect(before.at(-1)).toEqual(["dana", "Developer, as everywhere"]);
+    expect(driver.readPageTable("People").at(-1)).toEqual(["dana", "Repo manager"]);
+
+    expect(approved).toEqual([
+      {
+        login: "dana",
+        id: person.id,
+        role: "developer",
+        repositoryRoles: { "acme/shop": "manager" },
+      },
+    ]);
+  });
+
+  it("should wait with other choices until a role is saved", async ({ driver }) => {
+    // ARRANGE
+    driver.createApproval(driver.createPerson({ login: "dana" }));
+    driver.createApproval(driver.createPerson({ login: "sam" }));
+    await driver.openPage({ person: driver.admin, path: "/settings" });
+    driver.blockServer();
+
+    // ACT
+    await driver.selectOnPage({ label: "Role of dana", option: "Viewer" });
+    const locks = driver.listPageLocks();
+
+    // ASSERT
+    expect(locks).toEqual(["Role of dana", "Role of sam", "Remove dana", "Remove sam", "Approve"]);
+  });
+
+  it("should let an admin change an admin who was chosen here", async ({ driver }) => {
+    // ARRANGE
+    const person = driver.createPerson({ login: "dana" });
+    driver.createApproval({ ...person, role: "admin" });
+
+    // ACT
+    await driver.openPage({ person: driver.admin, path: "/settings?repository=acme/shop" });
+    const inShop = driver.readPageTable("People");
+    await driver.openPage({ person: driver.admin, path: "/settings" });
+    const everywhere = driver.readPageTable("People");
+    await driver.selectOnPage({ label: "Role of dana", option: "From GitHub" });
+
+    // ASSERT
+    expect(inShop.at(-1)).toEqual(["dana", "Admin, in every repository"]);
+    expect(everywhere.at(-1)).toEqual(["dana", "Admin", "Remove"]);
+    expect(driver.readPageTable("People").at(-1)).toEqual(["dana", "From GitHub", "Remove"]);
+  });
+
+  it("should tell a viewer who can change a repository's settings", async ({ driver }) => {
+    // ARRANGE
+    const person = driver.createPerson({ login: "dana" });
+    driver.setAccess({ person, repository: "acme/shop", access: "maintain" });
+    driver.createApproval({ ...person, repositoryRoles: { "acme/shop": "viewer" } });
+
+    // ACT
+    await driver.openPage({ person, path: "/settings?repository=acme/shop" });
+
+    // ASSERT
+    expect(driver.readPage()).toContain("Only repo managers and admins can see and change");
   });
 
   it("should show the server's reason for a refusal", async ({ driver }) => {

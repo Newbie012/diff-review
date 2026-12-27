@@ -1,0 +1,37 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 909,
+  "title": "feat(engine): type a key that is read out of known JSON",
+  "sha": "880683ca16ee886e5bdc04d7b8398a641fbd1cc3",
+  "engine": "a1d61633efc4d27abd26369ce549b0e90a39ccf9",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-27T23:46:01Z",
+  "finishedAt": "2026-12-27T23:49:06.145Z",
+  "openedAt": "2026-12-27T23:16:45Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 5,
+  "findings": [],
+  "resolved": [
+    1
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 113,
+    "turns": 14,
+    "cost": 0.352543,
+    "inputTokens": 575708,
+    "outputTokens": 3571,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}

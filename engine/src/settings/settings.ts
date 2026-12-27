@@ -1,3 +1,5 @@
+import type { RepositoryRole, Role } from "./roles.ts";
+
 export type Settings = {
   reviewEveryPull: boolean;
   maxCodeLines: number;
@@ -10,10 +12,15 @@ export type Settings = {
 
 export type Person = { login: string; id: number };
 
+export type Approval = Person & {
+  role?: Role;
+  repositoryRoles?: Record<string, RepositoryRole>;
+};
+
 export type SettingsFile = {
   defaults: Partial<Settings>;
   repositories: Record<string, Partial<Settings>>;
-  approved?: Person[] | undefined;
+  approved?: Approval[] | undefined;
   optedIn?: Person[] | undefined;
 };
 

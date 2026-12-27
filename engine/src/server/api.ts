@@ -2,15 +2,18 @@ import { type Context, Hono } from "hono";
 import { HTTPException } from "hono/http-exception";
 import { validator } from "hono/validator";
 import { type Octokit, RequestError } from "octokit";
-import type { Action } from "../settings/roles.ts";
+import { type Action, isRole } from "../settings/roles.ts";
 import { type Person, readChanges } from "../settings/settings.ts";
 import type { Memory } from "./dashboard-data.ts";
+import type { RoleChange } from "./home-repository.ts";
 import { type AppEnv, findInsider } from "./sign-in.ts";
 
 const REPOSITORY = "/repositories/:owner/:name";
 
 const checkChanges = checkBody(readChanges, "One of these values makes no sense.");
 const checkMemory = checkBody(readMemory, "The text is missing.");
+
+const checkRole = checkBody(readRoleChange, "There is no such role.");
 
 const checkOptIn = checkBody(readOptIn, "It's either on or off.");
 const NOT_A_LOGIN = "This isn't a GitHub username.";
@@ -55,16 +58,20 @@ export const api = new Hono<AppEnv>()
     await home.addApproval(await findUser(github, c.req.valid("json").login), person);
     return c.json({}, 201);
   })
-  .delete("/approvals/:id", async (c) => {
-    const { person, home } = openShared(c, "approve people");
-    const { approved = [] } = await home.readSettings();
-    const removed = approved.find(({ id }) => id === Number(c.req.param("id")));
+  .put("/approvals/:id", checkRole, async (c) => {
+    const change = c.req.valid("json");
+    const { person, home, approved } = await openApproval(c);
 
-    if (removed === undefined) {
-      throw new HTTPException(404, { message: "This person isn't approved." });
+    if (change.repository !== null) {
+      await c.get("insider").openRepository(change.repository, "approve people");
     }
 
-    await home.removeApproval(removed, person);
+    await home.saveRole({ approved, change, person });
+    return c.json({});
+  })
+  .delete("/approvals/:id", async (c) => {
+    const { person, home, approved } = await openApproval(c);
+    await home.removeApproval(approved, person);
     return c.json({});
   })
   .put("/memory", checkMemory, async (c) => {
@@ -88,6 +95,18 @@ export const api = new Hono<AppEnv>()
 function openShared(c: Context<AppEnv>, action: Action) {
   const insider = c.get("insider");
   return { person: insider.person, ...insider.openShared(action) };
+}
+
+async function openApproval(c: Context<AppEnv>) {
+  const { person, home } = openShared(c, "approve people");
+  const { approved: everyone = [] } = await home.readSettings();
+  const approved = everyone.find(({ id }) => id === Number(c.req.param("id")));
+
+  if (approved === undefined) {
+    throw new HTTPException(404, { message: "This person isn't approved." });
+  }
+
+  return { person, home, approved };
 }
 
 async function openRepository(c: Context<AppEnv>, action: Action) {
@@ -114,6 +133,20 @@ function checkBody<T>(read: (value: unknown) => T | null, message: string) {
 function readLogin(value: unknown): { login: string } | null {
   const { login } = Object(value);
   return typeof login === "string" && /^[\w-]+$/.test(login) ? { login } : null;
+}
+
+function readRoleChange(value: unknown): RoleChange | null {
+  const { repository, role } = Object(value);
+
+  if (role !== null && !isRole(role)) {
+    return null;
+  }
+
+  if (repository === null) {
+    return { repository, role };
+  }
+
+  return typeof repository === "string" && role !== "admin" ? { repository, role } : null;
 }
 
 function readOptIn(value: unknown): { isOptedIn: boolean } | null {

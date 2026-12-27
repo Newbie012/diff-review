@@ -1,0 +1,47 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 909,
+  "title": "feat(engine): type a key that is read out of known JSON",
+  "sha": "a5c5f83f373fabb30e96143a77396532337cdef1",
+  "engine": "ebc99787e25d3b111817106d7699b63d412f892e",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "diff-review[bot]",
+  "startedAt": "2026-12-27T23:17:12Z",
+  "finishedAt": "2026-12-27T23:42:09.362Z",
+  "openedAt": "2026-12-27T23:16:45Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 4,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "nitpick",
+      "title": "Two guards against a wrong non-null type are untested",
+      "path": "packages/engine/src/core/json.ts",
+      "line": 1150,
+      "body": "The types are right today, but the conformance suite on PostgreSQL 17 (without the `pg_jsonschema` groups) still passes when `found.length < objects.length` is removed here, or `resolveFilled(read)` in `present` below. Without the first, a key that only one `CASE` branch has becomes `string`. Without the second, so does a key of a nested object that is null after a `LEFT JOIN`. The two cases in the proof cover both.",
+      "proof": "```sql\n--# then a key that only one branch has can be null\nSELECT v.doc ->> 'name' AS name\nFROM (\n  SELECT CASE WHEN m.id = 1 THEN jsonb_build_object('name', m.name) ELSE jsonb_build_object('id', m.id) END AS doc\n  FROM member m\n) v\n--> { name: string | null }\n-- without `found.length < objects.length`: { name: string }, and PostgreSQL returns NULL\n\n--# then a key of a nested object that is null can be null\nSELECT jsonb_build_object('owner', to_jsonb(m)) -> 'owner' ->> 'name' AS name\nFROM item i\nLEFT JOIN member m ON m.id = i.member_id\n--> { name: string | null }\n-- without `resolveFilled(read)` in `present`: { name: string }, and PostgreSQL returns NULL\n```",
+      "rule": "CONTRIBUTING.md",
+      "commentId": 5069114504
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 1393,
+    "turns": 44,
+    "cost": 1.5227355,
+    "inputTokens": 3318017,
+    "outputTokens": 48327,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}

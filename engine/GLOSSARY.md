@@ -7,11 +7,11 @@ One word for each thing. The code, the tests, the dashboard and the docs use the
 | Word            | Meaning                                                                                                                   | Don't say              |
 | --------------- | ------------------------------------------------------------------------------------------------------------------------- | ---------------------- |
 | **Person**      | Someone with a GitHub account.                                                                                            | user                   |
-| **Admin**       | A person in `admins` in `app.json`. Can do everything.                                                                    | maintainer, owner      |
+| **Admin**       | A person in `admins` in `app.json`, or with that role. Can do everything.                                                 | maintainer, owner      |
 | **Approval**    | What lets a person in who isn't an admin. An admin gives it, to the account and not to its name.                          | invitation, membership |
 | **Role**        | What a person can do in one repository: **viewer**, **developer**, **repo manager** (`manager` in the code) or **admin**. | permission, level      |
 | **Opt in**      | What a person does to get reviews of their own PRs by themselves.                                                         | auto start, subscribe  |
-| **Access**      | What GitHub lets a person do in a repository, such as `write`. The role follows from it.                                  |                        |
+| **Access**      | What GitHub lets a person do in a repository, such as `write`. The role follows from it, unless an admin chose one.       |                        |
 | **Insider**     | A person who can come in: an admin, or someone with an approval.                                                          | visitor, member        |
 | **Stranger**    | A person without an approval.                                                                                             | visitor, anyone else   |
 | **Author**      | The person who opened a PR.                                                                                               |                        |
