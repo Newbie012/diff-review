@@ -30,6 +30,11 @@ export class GitHubRepository {
     return isMissing ? null : JSON.parse(readOutput(result, route));
   }
 
+  findFile(path: string): string | null {
+    const file = this.find<{ content: string }>(`contents/${path}`);
+    return file && Buffer.from(file.content, "base64").toString();
+  }
+
   readPages<T>(route: string): T[] {
     return JSON.parse(
       this.run(["--paginate", "--slurp", `${this.toPath(route)}?per_page=100`]),

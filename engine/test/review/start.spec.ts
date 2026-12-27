@@ -147,8 +147,115 @@ describe("start of a review", () => {
     // ASSERT
     expect(comment?.title).toBe("Needs a rethink · 1/5");
     expect(comment?.text).toContain("This PR is too big to review. It changes 501 lines of code");
-    expect(status).toMatchObject({ state: "failure", description: "1/5: too big (501 lines)" });
+
+    expect(status).toMatchObject({
+      state: "failure",
+      description: "1/5: too big (501 lines of code)",
+    });
   });
+
+  it.for([
+    {
+      name: "tests over their own limit",
+      changes: { maxTestLines: 800 },
+      note: "It changes 900 lines of tests, and the limit is 800.",
+    },
+    {
+      name: "tests that the repository counts as code",
+      changes: { testFiles: [] },
+      note: "It changes 1401 lines of code, and the limit is 500.",
+    },
+  ])("should reject $name", async ({ changes, note }, { driver }) => {
+    // ARRANGE
+    const pull = driver.createPull({ labeledBy: driver.admin, files: tooBig });
+    const maxCodeLines = "testFiles" in changes ? 500 : 1000;
+    driver.setSettings({ repository: pull.repository, changes: { maxCodeLines, ...changes } });
+
+    // ACT
+    await driver.runWorkflow({ trigger: "review", pull });
+    const comment = driver.findMainComment({ pull });
+
+    // ASSERT
+    expect(comment?.title).toBe("Needs a rethink · 1/5");
+    expect(comment?.text).toContain(note);
+  });
+
+  it.for([
+    "src/",
+    "src",
+    "/src",
+    "src/shop",
+    "/src/shop/",
+    "src/*",
+    "src/**",
+    "src/**/*.ts",
+    "shoe.ts",
+    "sho?.ts",
+  ])(
+    "should not count the files in %s when the settings leave it out",
+    async (pattern, { driver }) => {
+      // ARRANGE
+      const file = { filename: "src/shop/shoe.ts", additions: 501, deletions: 0, status: "added" };
+      const pull = driver.createPull({ labeledBy: driver.admin, files: [file] });
+      const changes = { uncountedFiles: [pattern] };
+      driver.setSettings({ repository: pull.repository, changes });
+
+      // ACT
+      const { outputs } = await driver.startRun({ trigger: "review", pull });
+
+      // ASSERT
+      expect(outputs.mode).toBe("review");
+    },
+  );
+
+  it("should not count the files that the repository marks as generated", async ({ driver }) => {
+    // ARRANGE
+    const pull = driver.createPull({ labeledBy: driver.admin, files: tooBig });
+
+    driver.addFile({
+      repository: pull.repository,
+      path: ".gitattributes",
+      text: "* text=auto\nsrc/** linguist-generated=true\n",
+    });
+
+    // ACT
+    const { outputs } = await driver.startRun({ trigger: "review", pull });
+
+    // ASSERT
+    expect(outputs.mode).toBe("review");
+  });
+
+  it.for(["shop", "/shoe.ts", "src/sho", "test/"])(
+    "should count a file that %s doesn't name",
+    async (pattern, { driver }) => {
+      // ARRANGE
+      const files = [{ filename: "src/shoe.ts", additions: 501, deletions: 0, status: "added" }];
+      const pull = driver.createPull({ labeledBy: driver.admin, files });
+      const changes = { uncountedFiles: [pattern] };
+      driver.setSettings({ repository: pull.repository, changes });
+
+      // ACT
+      const { outputs } = await driver.startRun({ trigger: "review", pull });
+
+      // ASSERT
+      expect(outputs.mode).toBe("rejected");
+    },
+  );
+
+  it.for(["test/shoe.ts", "src/__tests__/shoe.ts", "docs/shoe.ts", "src/generated/shoe.ts"])(
+    "should not count %s as code at first",
+    async (filename, { driver }) => {
+      // ARRANGE
+      const files = [{ filename, additions: 900, deletions: 0, status: "added" }];
+      const pull = driver.createPull({ labeledBy: driver.admin, files });
+
+      // ACT
+      const { outputs } = await driver.startRun({ trigger: "review", pull });
+
+      // ASSERT
+      expect(outputs.mode).toBe("review");
+    },
+  );
 
   it("should not count the files that a PR deletes", async ({ driver }) => {
     // ARRANGE

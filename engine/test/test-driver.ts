@@ -124,6 +124,8 @@ type PageRequest = {
   origin?: string;
 };
 
+type AddedFile = { repository: string; path: string; text: string };
+
 type RepositorySettings = { repository: string; changes: Partial<SettingsTestModel> };
 
 type SettingsForm = { repository?: string; changes: object; origin?: string };
@@ -218,6 +220,10 @@ export class TestDriver {
     const repository = generateRepositoryTestModel(overrides);
     this.state.repositories.push(repository);
     return repository;
+  }
+
+  addFile({ repository, path, text }: AddedFile) {
+    this.getRepository(repository).files[path] = text;
   }
 
   setAccess({ person, repository, access }: AccessChange) {

@@ -1,6 +1,6 @@
 import { ArrowCounterClockwiseIcon, CheckIcon } from "@phosphor-icons/react";
 import { type FormEvent, type ReactNode, useId, useState } from "react";
-import { LIMITS, type Settings } from "../../settings/settings.ts";
+import { INITIAL_SETTINGS, LIMITS, type Settings } from "../../settings/settings.ts";
 import { Hint } from "@/components/hint";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -9,7 +9,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { useApp, useSave } from "@/lib/dashboard";
 
 type SettingsFormProps = {
-  defaults: Settings;
+  defaults: Partial<Settings>;
   saved: Partial<Settings>;
   isRepository: boolean;
   isLocked: boolean;
@@ -27,7 +27,7 @@ export function SettingsForm({
   const [draft, setDraft] = useState<Partial<Settings> | null>(null);
   const changes = draft ?? saved;
   const { mutate, isPending, isSuccess, error, reset } = useSave(onSave);
-  const values = { ...defaults, ...changes };
+  const values = { ...INITIAL_SETTINGS, ...defaults, ...changes };
   const isChanged = JSON.stringify(sort(changes)) !== JSON.stringify(sort(saved));
 
   const change = (change: Partial<Settings>) => {
@@ -72,7 +72,7 @@ export function SettingsForm({
         </Row>
         <Row
           title="Largest PR"
-          text="Changed lines of code, without tests, docs and deleted files. Anything larger is rejected."
+          text="Changed lines of code. Anything larger is rejected. Tests have their own limit, and deleted files don't count."
           {...toRowProps("maxCodeLines")}
         >
           {(id) => {
@@ -83,6 +83,58 @@ export function SettingsForm({
                 max={LIMITS.maxCodeLines}
                 isLocked={isLocked}
                 onChange={(maxCodeLines) => change({ maxCodeLines })}
+              />
+            );
+          }}
+        </Row>
+        <Row
+          title="Most lines of tests"
+          text="Leave it empty for no limit."
+          {...toRowProps("maxTestLines")}
+        >
+          {(id) => {
+            return (
+              <NumberInput
+                id={id}
+                value={values.maxTestLines ?? Number.NaN}
+                max={LIMITS.maxTestLines}
+                isLocked={isLocked}
+                isOptional
+                onChange={(lines) => change({ maxTestLines: Number.isNaN(lines) ? null : lines })}
+              />
+            );
+          }}
+        </Row>
+        <Row
+          title="Test files"
+          text="One on each line, such as test/ for a folder or *.spec.* for a name."
+          isWide
+          {...toRowProps("testFiles")}
+        >
+          {(id) => {
+            return (
+              <PatternsInput
+                id={id}
+                patterns={values.testFiles}
+                isLocked={isLocked}
+                onChange={(testFiles) => change({ testFiles })}
+              />
+            );
+          }}
+        </Row>
+        <Row
+          title="Files that don't count"
+          text="Such as generated files and docs. Files that .gitattributes marks as linguist-generated never count."
+          isWide
+          {...toRowProps("uncountedFiles")}
+        >
+          {(id) => {
+            return (
+              <PatternsInput
+                id={id}
+                patterns={values.uncountedFiles}
+                isLocked={isLocked}
+                onChange={(uncountedFiles) => change({ uncountedFiles })}
               />
             );
           }}
@@ -213,10 +265,11 @@ type NumberInputProps = {
   value: number;
   max: number;
   isLocked: boolean;
+  isOptional?: boolean;
   onChange: (value: number) => void;
 };
 
-function NumberInput({ id, value, max, isLocked, onChange }: NumberInputProps) {
+function NumberInput({ id, value, max, isLocked, isOptional = false, onChange }: NumberInputProps) {
   return (
     <Input
       id={id}
@@ -224,10 +277,30 @@ function NumberInput({ id, value, max, isLocked, onChange }: NumberInputProps) {
       min={1}
       max={max}
       disabled={isLocked}
-      required
+      required={!isOptional}
       value={Number.isNaN(value) ? "" : value}
       className="w-20 [appearance:textfield] text-right [&::-webkit-inner-spin-button]:appearance-none"
       onChange={({ target }) => onChange(target.valueAsNumber)}
+    />
+  );
+}
+
+type PatternsInputProps = {
+  id: string;
+  patterns: string[];
+  isLocked: boolean;
+  onChange: (patterns: string[]) => void;
+};
+
+function PatternsInput({ id, patterns, isLocked, onChange }: PatternsInputProps) {
+  return (
+    <Textarea
+      id={id}
+      value={patterns.join("\n")}
+      disabled={isLocked}
+      spellCheck={false}
+      className="max-h-40 min-h-16 font-mono text-xs"
+      onChange={({ target }) => onChange(target.value.split("\n"))}
     />
   );
 }
