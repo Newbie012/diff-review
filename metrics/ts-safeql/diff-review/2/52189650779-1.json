@@ -1,0 +1,58 @@
+{
+  "repository": "ts-safeql/diff-review",
+  "number": 2,
+  "title": "feat: choose people's roles for every repository or for one",
+  "sha": "e8e134b4569a915c09bdd60af92c6067d591705a",
+  "engine": "a1d61633efc4d27abd26369ce549b0e90a39ccf9",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "diff-review[bot]",
+  "startedAt": "2026-12-27T23:41:49Z",
+  "finishedAt": "2026-12-27T23:46:25.624Z",
+  "openedAt": "2026-12-27T23:41:25Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 4,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "nitpick",
+      "title": "No test notices when everyone gets the chosen role",
+      "path": "engine/src/server/home-repository.ts",
+      "line": 158,
+      "body": "The code is right, but every test that saves a role has one approved person with a role in at most one repository. So the tests still pass when \"Make dana an admin\" changes everyone, when a role for one repository drops those for others, or when a role for every repository drops all of them. One test with a second person and a role in `acme/api`, which saves a role for `acme/shop` and then one for every repository, catches all three.",
+      "proof": "```ts\napproved: settings.approved?.map((approval) => {\n  return changeRole(approval, change); // without the check of the id\n}),\n// vitest run --project server --project dashboard roles settings approvals\n// Tests  82 passed (82)\n```",
+      "rule": "",
+      "commentId": 5069130638
+    },
+    {
+      "number": 2,
+      "severity": "nitpick",
+      "title": "Docs say write access is always enough",
+      "path": "engine/docs/how-it-works.md",
+      "line": 18,
+      "body": "\"A developer is an approved person who can write to the repository, or who got that role from an admin\" leaves out someone with write access whom an admin made a viewer: their label, tag and click start nothing. The README has the same gap in \"write access to the repository or a role that allows it\". The guide has it right: \"That follows from write access, unless an admin chose another role.\"",
+      "proof": "```ts\ndriver.setAccess({ person, repository: \"acme/shop\", access: \"write\" });\ndriver.createApproval({ ...person, role: \"viewer\" });\nawait driver.commentOnPull({ pull, by: person, text: tag });\nexpect(driver.listRuns()).toHaveLength(1); // 0\n```",
+      "rule": "engine/AGENTS.md",
+      "commentId": 5069130640
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 194,
+    "turns": 19,
+    "cost": 0.6925110000000001,
+    "inputTokens": 751280,
+    "outputTokens": 14252,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
