@@ -1,7 +1,7 @@
 import { HTTPException } from "hono/http-exception";
 import type { App, Octokit } from "octokit";
 import type { AppInfo } from "../settings/app-info.ts";
-import { isAdmin, isAllowedIn, isOptedIn } from "../settings/people.ts";
+import { isAdmin, isAllowedIn, isOptedIn, listAdmins } from "../settings/people.ts";
 import { type Action, can, type Role } from "../settings/roles.ts";
 import type { Person, SettingsFile } from "../settings/settings.ts";
 import type { DashboardData, OpenPull } from "./dashboard-data.ts";
@@ -21,10 +21,10 @@ type InsiderParts = {
 
 export class Insider {
   readonly person: Person;
-  private readonly appInfo: AppInfo;
+  readonly appInfo: AppInfo;
+  readonly settings: SettingsFile;
   private readonly github: Octokit;
   private readonly home: HomeRepository;
-  private readonly settings: SettingsFile;
 
   private constructor({ appInfo, person, github, home, settings }: InsiderParts) {
     this.person = person;
@@ -45,7 +45,7 @@ export class Insider {
   }
 
   private get isAdmin(): boolean {
-    return isAdmin(this.person, this.appInfo);
+    return isAdmin(this.person, this);
   }
 
   openShared(action: Action) {
@@ -84,7 +84,7 @@ export class Insider {
     return {
       login: this.person.login,
       home: this.appInfo.home,
-      admins: this.appInfo.admins,
+      admins: listAdmins(this),
       isAdmin: this.isAdmin,
       isOptedIn: isOptedIn(this.person, this.settings),
       roles: Object.fromEntries(roles),

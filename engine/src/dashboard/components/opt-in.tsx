@@ -18,8 +18,8 @@ export function OptIn() {
             Review my PRs automatically
           </label>
           <p className="max-w-lg text-muted-foreground">
-            As soon as you open one, unless it's a draft. It works in repositories that you can
-            write to.
+            As soon as you open one, unless it's a draft. It works in repositories where you're a
+            developer or more.
           </p>
         </div>
         <Switch

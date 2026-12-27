@@ -13,9 +13,9 @@ It checks two things: the repository's own guidelines, and whether the code is r
 ## Which PRs start by themselves
 
 - With `reviewEveryPull`, every PR that isn't a draft or from a fork, also those of bots.
-- Without it, only the PRs of people who opted in. Everyone opts in only for themselves, and it counts in every repository that they can write to.
+- Without it, only the PRs of people who opted in. Everyone opts in only for themselves, and it counts in every repository where they are a developer or more.
 
-On any other PR, an admin or a developer adds the label, tags the app or presses `Review`, which adds the label. A developer is an approved person who can write to the repository.
+On any other PR, an admin or a developer adds the label, tags the app or presses `Review`, which adds the label. A developer is an approved person who can write to the repository, or who got that role from an admin.
 
 ## PRs from forks
 
@@ -27,7 +27,7 @@ The review runs on three machines. The first one reads the PR and writes tests, 
 
 ## How access is checked
 
-You sign in to the dashboard with GitHub, and only admins and the people they approved get in. `approved` in `settings.json` has these people.
+You sign in to the dashboard with GitHub, and only admins and the people they approved get in. `approved` in `settings.json` has these people, and the roles that an admin chose for them.
 
 The server checks approval and access on every request, so taking one away works at the next click. The same goes for tags and replies on GitHub, for the buttons in the main comment, and for a label that someone added by hand. A PR that the reviewer labeled itself, because it started by itself or after a tag or a click on `Review`, keeps its reviews until someone takes the label off or it pauses.
 

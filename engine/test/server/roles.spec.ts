@@ -1,11 +1,18 @@
-import { describe, expect } from "vitest";
+import { beforeEach, describe, expect } from "vitest";
 import type { AccessTestModel } from "../glossary.ts";
-import { it, type TestDriver } from "../test-driver.ts";
+import { it, signInAsAdmin, type TestDriver, toCommitAuthor } from "../test-driver.ts";
 
 const shop = "acme/shop";
 const api = "acme/api";
 const roles: AccessTestModel[] = ["read", "triage", "write", "maintain", "admin"];
 const managers: AccessTestModel[] = ["maintain", "admin"];
+
+type RoleExample = {
+  name: string;
+  role?: string;
+  repositoryRoles?: Record<string, string>;
+  expected: string;
+};
 
 type Visit = { driver: TestDriver; access: AccessTestModel };
 
@@ -152,6 +159,167 @@ describe("what an approved person can see", () => {
   });
 });
 
+describe("a role that an admin chose", () => {
+  beforeEach(signInAsAdmin);
+
+  it("should be saved for every repository and for one, as commits", async ({ driver }) => {
+    // ARRANGE
+    const person = driver.createPerson({ login: "dana" });
+    await driver.approvePerson(person);
+
+    // ACT
+    await driver.saveRole({ person, repository: null, role: "developer" });
+    await driver.saveRole({ person, repository: shop, role: "manager" });
+    const approved = await driver.listApprovals();
+    const commits = driver.listCommits().slice(1);
+
+    // ASSERT
+    expect(approved).toEqual([
+      { login: "dana", id: person.id, role: "developer", repositoryRoles: { [shop]: "manager" } },
+    ]);
+
+    expect(commits).toMatchObject([
+      { message: "Make dana a developer", author: toCommitAuthor(driver.admin) },
+      { message: "Make dana a manager in acme/shop", author: toCommitAuthor(driver.admin) },
+    ]);
+  });
+
+  it("should leave nothing behind when it's taken back", async ({ driver }) => {
+    // ARRANGE
+    const { login, id, kind } = driver.createPerson({ login: "dana" });
+    const person = { login, id, kind };
+    driver.createApproval({ login, id, role: "viewer", repositoryRoles: { [shop]: "manager" } });
+
+    // ACT
+    await driver.saveRole({ person, repository: null, role: null });
+    await driver.saveRole({ person, repository: shop, role: null });
+    const approved = await driver.listApprovals();
+
+    // ASSERT
+    expect(approved).toEqual([{ login, id }]);
+  });
+
+  it("should stay when the person is approved again", async ({ driver }) => {
+    // ARRANGE
+    const person = driver.createPerson({ login: "dana" });
+    driver.createApproval({ ...person, role: "viewer" });
+
+    // ACT
+    await driver.approvePerson(person);
+    const approved = await driver.listApprovals();
+
+    // ASSERT
+    expect(approved).toEqual([{ login: "dana", id: person.id, role: "viewer" }]);
+  });
+
+  it.for([
+    { name: "a role that doesn't exist", repository: null, role: "owner", status: 400 },
+    { name: "an admin of one repository", repository: shop, role: "admin", status: 400 },
+    {
+      name: "a repository without the app",
+      repository: "acme/x",
+      role: "viewer",
+      status: 404,
+    },
+  ])("should not be $name", async ({ repository, role, status }, { driver }) => {
+    // ARRANGE
+    const person = driver.createPerson({ login: "dana" });
+    driver.createApproval(person);
+
+    // ACT
+    const response = await driver.saveRole({ person, repository, role });
+
+    // ASSERT
+    expect(response.status).toBe(status);
+    expect(driver.listCommits()).toEqual([]);
+  });
+
+  it("should need an approval", async ({ driver }) => {
+    // ARRANGE
+    const person = driver.createPerson({ login: "dana" });
+
+    // ACT
+    const response = await driver.saveRole({ person, repository: null, role: "viewer" });
+
+    // ASSERT
+    expect(response.status).toBe(404);
+    expect(driver.listCommits()).toEqual([]);
+  });
+});
+
+describe("what a chosen role changes", () => {
+  it.for([
+    { name: "raise what GitHub gives", role: "manager", expected: "manager" },
+    { name: "lower what GitHub gives", role: "viewer", expected: "viewer" },
+    {
+      name: "give way to the one for the repository",
+      role: "manager",
+      repositoryRoles: { [shop]: "viewer" },
+      expected: "viewer",
+    },
+    {
+      name: "not count in another repository",
+      repositoryRoles: { [api]: "manager" },
+      expected: "developer",
+    },
+  ] as RoleExample[])("should $name", async ({ expected, role, repositoryRoles }, { driver }) => {
+    // ARRANGE
+    const person = driver.createPerson({ login: "dana" });
+    driver.setAccess({ person, repository: shop, access: "write" });
+
+    driver.createApproval({
+      ...person,
+      ...(role !== undefined && { role }),
+      ...(repositoryRoles !== undefined && { repositoryRoles }),
+    });
+
+    await driver.signIn({ person });
+
+    // ACT
+    const { roles } = await driver.readDashboard();
+    const response = await driver.saveSettings({ repository: shop, changes: { maxReviews: 5 } });
+
+    // ASSERT
+    expect(roles).toEqual({ [shop]: expected });
+    expect(response.status).toBe(expected === "manager" ? 200 : 403);
+  });
+
+  it("should never open a repository that is closed on GitHub", async ({ driver }) => {
+    // ARRANGE
+    createBothRepositories(driver);
+    const person = driver.createPerson({ login: "dana" });
+    const repositoryRoles = { [api]: "manager" };
+    driver.createApproval({ ...person, role: "manager", repositoryRoles });
+    await driver.signIn({ person });
+
+    // ACT
+    const data = await driver.readDashboard();
+    const response = await driver.saveSettings({ repository: api, changes: { maxReviews: 5 } });
+
+    // ASSERT
+    expect(data).toMatchObject({ repositories: [], runs: [], openPulls: [] });
+    expect(response.status).toBe(404);
+  });
+
+  it("should make someone an admin everywhere, until it's taken back", async ({ driver }) => {
+    // ARRANGE
+    const person = driver.createPerson({ login: "dana" });
+    driver.createApproval({ ...person, role: "admin" });
+    await driver.signIn({ person });
+
+    // ACT
+    const { isAdmin, admins, repositories } = await driver.readDashboard();
+    const change = await driver.saveRole({ person, repository: null, role: "viewer" });
+    const refused = await driver.saveRole({ person, repository: null, role: "admin" });
+
+    // ASSERT
+    expect(isAdmin).toBe(true);
+    expect(admins).toEqual([driver.admin.login, "dana"]);
+    expect(repositories).toEqual([shop, api]);
+    expect([change.status, refused.status]).toEqual([200, 403]);
+  });
+});
+
 describe("what an admin can see", () => {
   it("should be everything, also of a repository that the app has left", async ({ driver }) => {
     // ARRANGE
@@ -214,12 +382,14 @@ describe("what an approved person can change", () => {
       await driver.saveMemory({ about: "contributors/dana", text: "- Be kind." }),
       await driver.approvePerson(person),
       await driver.removeApproval(person),
+      await driver.saveRole({ person, repository: null, role: "admin" }),
+      await driver.saveRole({ person, repository: shop, role: "manager" }),
     ];
 
     const statuses = responses.map(({ status }) => status);
 
     // ASSERT
-    expect(statuses).toEqual([403, 403, 403, 403, 403]);
+    expect(statuses).toEqual([403, 403, 403, 403, 403, 403, 403]);
     expect(driver.listCommits()).toEqual([]);
   });
 

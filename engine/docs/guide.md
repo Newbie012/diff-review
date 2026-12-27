@@ -2,7 +2,7 @@
 
 ## Start a review
 
-You need an approval from an admin, and write access to the repository.
+You need an approval from an admin, and to be a [developer](#who-can-do-what) in the repository. That follows from write access, unless an admin chose another role.
 
 - **For all your PRs:** opt in, under Settings in the dashboard. Drafts wait until they're ready.
 - **For one PR:** add the app's label, tag the app in a comment, such as `@name have a look`, or press `Review` in the dashboard.
@@ -33,16 +33,18 @@ Three things stop a review:
 
 ## Who can do what
 
-An admin lets people in, under Settings in the dashboard. After that, it depends on your access to each repository on GitHub:
+An admin lets people in, under Settings in the dashboard. After that, your role in each repository follows from your access on GitHub:
 
-| Your access       | What you can do                                                                                    |
-| ----------------- | -------------------------------------------------------------------------------------------------- |
-| None              | The repository isn't there                                                                         |
-| Read or triage    | See its reviews, findings and open PRs                                                             |
-| Write             | Also start and continue reviews, and talk to the reviewer                                          |
-| Maintain or admin | Also see costs, and see and change its settings and memory. The reviewer learns from your comments |
+| Your access       | Your role    | What you can do                                                                                    |
+| ----------------- | ------------ | -------------------------------------------------------------------------------------------------- |
+| None              | None         | The repository isn't there                                                                         |
+| Read or triage    | Viewer       | See its reviews, findings and open PRs                                                             |
+| Write             | Developer    | Also start and continue reviews, and talk to the reviewer                                          |
+| Maintain or admin | Repo manager | Also see costs, and see and change its settings and memory. The reviewer learns from your comments |
 
-Everyone sees the default settings, and what the reviewer remembers about their own PRs. The `admins` in [app.json](../../app.json) see and change everything.
+An admin can choose another role for you, for every repository or for one. The one for a repository counts first. A role never opens a repository that you can't open on GitHub, unless you're an admin. The choices are saved in [settings.json](../../settings.json), as `role` and `repositoryRoles` of each person in `approved`.
+
+Everyone sees the default settings, and what the reviewer remembers about their own PRs. Admins see and change everything. The `admins` in [app.json](../../app.json) stay admins, whatever someone chooses in the dashboard.
 
 ## Settings
 
@@ -59,12 +61,12 @@ Change them in the dashboard, for all repositories or for one. The next review u
 
 After a merge, it saves what it missed and what you declined, so that the next review is better. It's in `memory/`, and the people in the last column can read and edit their part in the dashboard. Everyone can read what it remembers about their own PRs. An organization can [turn that last part off](set-up.md#appjson).
 
-| File                      | What it's for         | Who it learns from, and who can edit it       |
-| ------------------------- | --------------------- | --------------------------------------------- |
-| `organization.md`         | Every repository      | Admins                                        |
-| `<owner>/<repository>.md` | One repository        | Admins, and people with maintain access to it |
-| `contributors/<login>.md` | The PRs of one person | Admins                                        |
+| File                      | What it's for         | Who it learns from, and who can edit it |
+| ------------------------- | --------------------- | --------------------------------------- |
+| `organization.md`         | Every repository      | Admins                                  |
+| `<owner>/<repository>.md` | One repository        | Admins, and its repo managers           |
+| `contributors/<login>.md` | The PRs of one person | Admins                                  |
 
 ## Numbers
 
-The dashboard shows open PRs, findings with their proof, and runs. With maintain access, you also see what they cost. Admins also see who uses it. `METRICS.md` has the numbers by month and by repository, and is updated once a day.
+The dashboard shows open PRs, findings with their proof, and runs. Repo managers also see what they cost. Admins also see who uses it. `METRICS.md` has the numbers by month and by repository, and is updated once a day.

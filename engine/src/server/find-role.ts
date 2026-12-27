@@ -1,5 +1,5 @@
 import { type Octokit, RequestError } from "octokit";
-import { type HomeFiles, isAdmin, isAllowedIn } from "../settings/people.ts";
+import { findChosenRole, type HomeFiles, isAdmin, isAllowedIn } from "../settings/people.ts";
 import { type Role, toRole } from "../settings/roles.ts";
 import type { Person } from "../settings/settings.ts";
 
@@ -10,13 +10,18 @@ type RoleQuestion = HomeFiles & {
 };
 
 export async function findRole(question: RoleQuestion): Promise<Role | null> {
-  const { person, appInfo } = question;
+  const { person, settings, repository } = question;
 
-  if (isAdmin(person, appInfo)) {
+  if (isAdmin(person, question)) {
     return "admin";
   }
 
-  return isAllowedIn(person, question) ? findGitHubRole(question) : null;
+  if (!isAllowedIn(person, question)) {
+    return null;
+  }
+
+  const gitHubRole = await findGitHubRole(question);
+  return findChosenRole({ person, settings, repository, gitHubRole });
 }
 
 async function findGitHubRole({ github, person, repository }: RoleQuestion): Promise<Role | null> {

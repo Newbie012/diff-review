@@ -3,7 +3,7 @@ import { userEvent } from "@testing-library/user-event";
 import { openDashboard } from "../../src/dashboard/app.tsx";
 import type { FieldTestModel } from "../glossary.ts";
 
-const PRESSABLE = ["button", "tab", "switch", "link"];
+const PRESSABLE = ["button", "tab", "switch", "link", "combobox"];
 const QUIET_ROUNDS = 3;
 
 export class Browser {
@@ -61,6 +61,12 @@ export class Browser {
     await this.waitUntilQuiet();
   }
 
+  async select(label: string, option: string) {
+    await this.press(label);
+    await this.keyboard.click(screen.getByRole("option", { name: option }));
+    await this.waitUntilQuiet();
+  }
+
   async openHint(text: string) {
     const [found] = screen.getAllByText(text);
 
@@ -98,6 +104,13 @@ export class Browser {
 
   listTabs(): string[] {
     return screen.queryAllByRole("tab").map(toText);
+  }
+
+  listLocks(): string[] {
+    return ["combobox", "button"]
+      .flatMap((role) => screen.queryAllByRole(role))
+      .filter((element) => element.matches(":disabled, [aria-disabled=true]"))
+      .map((element) => element.ariaLabel ?? toText(element));
   }
 
   listFields(): FieldTestModel[] {
