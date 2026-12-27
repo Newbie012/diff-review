@@ -1,0 +1,69 @@
+{
+  "repository": "ts-safeql/diff-review",
+  "number": 1,
+  "title": "feat: choose which files count for the size of a PR, and limit tests on their own",
+  "sha": "3604b9bb98e9bf719d1cce9301d3eea788285757",
+  "engine": "a1d61633efc4d27abd26369ce549b0e90a39ccf9",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "diff-review[bot]",
+  "startedAt": "2026-12-27T23:41:10Z",
+  "finishedAt": "2026-12-27T23:46:35.988Z",
+  "openedAt": "2026-12-27T23:40:46Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "moderate",
+      "title": "Patterns with brackets match no files",
+      "path": "engine/src/review/file-patterns.ts",
+      "line": 43,
+      "body": "`*.[jt]s` or `*.py[co]` is saved without an error but matches nothing, because the brackets are escaped, so a PR with 501 generated lines is still rejected. The same line in `.gitattributes` is missed too, although git and GitHub accept it. The guide says that only `!` doesn't work: turn `[…]` into a character class here, because a sentence in the guide wouldn't fix `.gitattributes`.",
+      "proof": "```ts\nit(\"should not count generated files that brackets name\", async ({ driver }) => {\n  const file = { filename: \"src/shoe.ts\", additions: 501, deletions: 0, status: \"added\" };\n  const pull = driver.createPull({ labeledBy: driver.admin, files: [file] });\n  const text = \"*.[jt]s linguist-generated\\n\";\n  driver.addFile({ repository: pull.repository, path: \".gitattributes\", text });\n\n  const { outputs } = await driver.startRun({ trigger: \"review\", pull });\n\n  expect(outputs.mode).toBe(\"review\"); // \"rejected\", also with uncountedFiles: [\"*.[jt]s\"]\n});\n```",
+      "rule": "",
+      "commentId": 5069131247
+    },
+    {
+      "number": 2,
+      "severity": "moderate",
+      "title": "Code in files like `door-lock.service.ts` no longer counts",
+      "path": "engine/src/settings/settings.ts",
+      "line": 57,
+      "body": "The old rule only left out names with one ending after `-lock`, such as `pnpm-lock.yaml`. `*-lock.*` also leaves out `door-lock.service.ts` and `row-lock.component.tsx`, so a PR with 501 lines there was rejected before and is now reviewed, in every repository that changes nothing. `*-lock.yaml` is enough for pnpm, because `*.json` already covers `package-lock.json`.",
+      "proof": "```ts\nit(\"should count code with lock in its name\", async ({ driver }) => {\n  const filename = \"src/door-lock.service.ts\";\n  const files = [{ filename, additions: 501, deletions: 0, status: \"added\" }];\n  const pull = driver.createPull({ labeledBy: driver.admin, files });\n\n  const { outputs } = await driver.startRun({ trigger: \"review\", pull });\n\n  expect(outputs.mode).toBe(\"rejected\"); // \"review\", and \"rejected\" on main\n});\n```",
+      "rule": "",
+      "commentId": 5069131249
+    },
+    {
+      "number": 3,
+      "severity": "nitpick",
+      "title": "No test notices when the test limit can't be removed",
+      "path": "engine/src/settings/settings.ts",
+      "line": 84,
+      "body": "Without `maxTestLines === null` here, the server refuses to save an emptied limit, and all tests still pass. The same goes for two other new rules: `-linguist-generated` or `=false` on a later line of `.gitattributes`, and leaving deleted and uncounted files out of the lines of tests. One case for each would guard them.",
+      "proof": "```sh\n# with only isCount(maxTestLines, LIMITS.maxTestLines) on this line\npnpm -C engine vitest --run --project units --project review --project dashboard settings start.spec\n# Tests  75 passed (75)\n```",
+      "rule": "",
+      "commentId": 5069131256
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 236,
+    "turns": 16,
+    "cost": 0.6388193,
+    "inputTokens": 656868,
+    "outputTokens": 14403,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
