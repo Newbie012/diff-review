@@ -4,17 +4,15 @@ import type { AppInfo } from "../settings/app-info.ts";
 import { isAdmin, isAllowedIn, isOptedIn, listAdmins } from "../settings/people.ts";
 import { type Action, can, type Role } from "../settings/roles.ts";
 import type { Person, SettingsFile } from "../settings/settings.ts";
+import { openAccounts } from "./accounts.ts";
 import type { DashboardData, OpenPull } from "./dashboard-data.ts";
 import { filterData } from "./filter-data.ts";
 import { findRole } from "./find-role.ts";
-import { HomeRepository, openHome } from "./home-repository.ts";
+import { HomeRepository } from "./home-repository.ts";
 
 type Visit = { app: App; appInfo: AppInfo; person: Person };
 
-type InsiderParts = {
-  appInfo: AppInfo;
-  person: Person;
-  github: Octokit;
+type InsiderParts = Visit & {
   home: HomeRepository;
   settings: SettingsFile;
 };
@@ -23,24 +21,23 @@ export class Insider {
   readonly person: Person;
   readonly appInfo: AppInfo;
   readonly settings: SettingsFile;
-  private readonly github: Octokit;
+  private readonly app: App;
   private readonly home: HomeRepository;
 
-  private constructor({ appInfo, person, github, home, settings }: InsiderParts) {
+  private constructor({ app, appInfo, person, home, settings }: InsiderParts) {
     this.person = person;
     this.appInfo = appInfo;
-    this.github = github;
+    this.app = app;
     this.home = home;
     this.settings = settings;
   }
 
   static async find({ app, appInfo, person }: Visit): Promise<Insider | null> {
-    const github = await openHome(app, appInfo);
-    const home = new HomeRepository(github, appInfo);
+    const home = await HomeRepository.open(app, appInfo);
     const settings = await home.readSettings();
 
     return isAllowedIn(person, { appInfo, settings })
-      ? new Insider({ appInfo, person, github, home, settings })
+      ? new Insider({ app, appInfo, person, home, settings })
       : null;
   }
 
@@ -50,7 +47,7 @@ export class Insider {
 
   openShared(action: Action) {
     requireRole(this.isAdmin ? "admin" : null, action);
-    return { github: this.github, home: this.home };
+    return { github: this.home.github, home: this.home };
   }
 
   async saveOptIn(isOn: boolean) {
@@ -58,27 +55,28 @@ export class Insider {
   }
 
   async openRepository(repository: string, action: Action) {
-    const installed = await this.listInstalled();
-    const role = installed.includes(repository) ? await this.findRole(repository) : null;
+    const github = (await this.mapInstalled()).get(repository);
+    const role = github === undefined ? null : await this.findRole(github, repository);
 
-    if (role === null) {
+    if (github === undefined || role === null) {
       throw new HTTPException(404, {
         message: "The app isn't installed in this repository, or you can't open it.",
       });
     }
 
     requireRole(role, action);
-    return { github: this.github, home: this.home };
+    return { github, home: this.home };
   }
 
   async readDashboard(): Promise<DashboardData> {
-    const roles = await this.findRoles();
-    const repositories = [...roles.keys()];
+    const installed = await this.mapInstalled();
+    const roles = await this.findRoles(installed);
+    const repositories = [...installed].filter(([repository]) => roles.has(repository));
 
     const [data, activeRuns, openPulls] = await Promise.all([
       this.home.readAll(),
       this.home.findActiveRuns(),
-      findOpenPulls(this.github, repositories),
+      findOpenPulls(repositories),
     ]);
 
     return {
@@ -88,18 +86,16 @@ export class Insider {
       isAdmin: this.isAdmin,
       isOptedIn: isOptedIn(this.person, this.settings),
       roles: Object.fromEntries(roles),
-      repositories,
+      repositories: [...roles.keys()],
       openPulls,
       ...filterData({ data, activeRuns, login: this.person.login, isAdmin: this.isAdmin, roles }),
     };
   }
 
-  private async findRoles(): Promise<Map<string, Role>> {
-    const installed = await this.listInstalled();
-
+  private async findRoles(installed: Map<string, Octokit>): Promise<Map<string, Role>> {
     const roles = await Promise.all(
-      installed.map(async (repository) => {
-        const role = await this.findRole(repository);
+      [...installed].map(async ([repository, github]) => {
+        const role = await this.findRole(github, repository);
         return role === null ? [] : [[repository, role] as const];
       }),
     );
@@ -107,19 +103,27 @@ export class Insider {
     return new Map(roles.flat());
   }
 
-  private findRole(repository: string): Promise<Role | null> {
-    const { github, person, appInfo, settings } = this;
+  private findRole(github: Octokit, repository: string): Promise<Role | null> {
+    const { person, appInfo, settings } = this;
     return findRole({ github, person, appInfo, settings, repository });
   }
 
-  private async listInstalled(): Promise<string[]> {
-    const { apps } = this.github.rest;
+  private async mapInstalled(): Promise<Map<string, Octokit>> {
+    const { app, appInfo, home } = this;
+    const accounts = await openAccounts({ app, appInfo, home: home.github });
 
-    const installed = await this.github.paginate(apps.listReposAccessibleToInstallation, {
-      per_page: 100,
-    });
+    const installed = await Promise.all(
+      accounts.map(async (github) => {
+        const repositories = await github.paginate(
+          github.rest.apps.listReposAccessibleToInstallation,
+          { per_page: 100 },
+        );
 
-    return installed.map(({ full_name }) => full_name);
+        return repositories.map(({ full_name }) => [full_name, github] as const);
+      }),
+    );
+
+    return new Map(installed.flat());
   }
 }
 
@@ -129,9 +133,9 @@ function requireRole(role: Role | null, action: Action) {
   }
 }
 
-async function findOpenPulls(github: Octokit, repositories: string[]): Promise<OpenPull[]> {
+async function findOpenPulls(repositories: [string, Octokit][]): Promise<OpenPull[]> {
   const pulls = await Promise.all(
-    repositories.map(async (repository) => {
+    repositories.map(async ([repository, github]) => {
       const [owner = "", repo = ""] = repository.split("/");
 
       const open = await github.paginate(github.rest.pulls.list, {

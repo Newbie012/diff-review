@@ -16,7 +16,7 @@ import { text } from "node:stream/consumers";
 import { fileURLToPath } from "node:url";
 import { parseEnv } from "node:util";
 import type { AppManifestTestModel, SetupTestModel } from "../glossary.ts";
-import { appInfo } from "./github.ts";
+import { app } from "./github.ts";
 
 const ROOT = fileURLToPath(new URL("../..", import.meta.url));
 const CODE = "code-from-github";
@@ -36,7 +36,7 @@ export class Setup {
   private child: ChildProcess | undefined;
   private output = "";
 
-  constructor(secrets: Record<string, string>) {
+  constructor(secrets: Record<string, string>, appInfo: string) {
     this.secrets = secrets;
 
     for (const part of ["src/setup", "src/settings", "src/review/app-info.ts", "package.json"]) {
@@ -44,8 +44,8 @@ export class Setup {
     }
 
     symlinkSync(path.join(ROOT, "node_modules"), path.join(this.dir, "node_modules"));
-    writeFileSync(path.join(this.dir, "app.json"), JSON.stringify(appInfo));
-    writeFileSync(path.join(this.dir, "name"), appInfo.name);
+    writeFileSync(path.join(this.dir, "app.json"), appInfo);
+    writeFileSync(path.join(this.dir, "name"), app.name);
     writeFileSync(path.join(this.dir, "gh"), GH, { mode: 0o755 });
     writeFileSync(path.join(this.dir, "github.mjs"), createGitHubScript(secrets));
   }

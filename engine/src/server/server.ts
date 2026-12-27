@@ -3,10 +3,10 @@ import { HTTPException } from "hono/http-exception";
 import { secureHeaders } from "hono/secure-headers";
 import { App, Octokit, RequestError } from "octokit";
 import type { AppInfo } from "../settings/app-info.ts";
+import { addReviewLabel } from "./add-review-label.ts";
 import { api } from "./api.ts";
 import { writeRequestLog } from "./log.ts";
 import { type AppEnv, finishSignIn, requireInsider, signOut, startSignIn } from "./sign-in.ts";
-import { addReviewLabel, startReview } from "./start-review.ts";
 import { receiveWebhook } from "./webhook.ts";
 
 const SAFE_METHODS = ["GET", "HEAD"];
@@ -67,7 +67,8 @@ export function createServer(appInfo: AppInfo) {
 
   server.get("/again/:owner/:name/:number{[0-9]+}", requireInsider, async (c) => {
     const { owner, name: repo, number } = c.req.param();
-    const { github } = await c.get("insider").openRepository(`${owner}/${repo}`, "start reviews");
+    const insider = c.get("insider");
+    const { github, home } = await insider.openRepository(`${owner}/${repo}`, "start reviews");
 
     const { data: labels } = await github.rest.issues.listLabelsOnIssue({
       owner,
@@ -76,17 +77,14 @@ export function createServer(appInfo: AppInfo) {
     });
 
     if (labels.some(({ name }) => name === appInfo.name)) {
-      await startReview(
-        { github, appInfo },
-        {
-          owner,
-          repository: repo,
-          number,
-          trigger: "again",
-          "commented-at": "",
-          "started-by": c.get("insider").person.login,
-        },
-      );
+      await home.startReview({
+        owner,
+        repository: repo,
+        number,
+        trigger: "again",
+        "commented-at": "",
+        "started-by": insider.person.login,
+      });
     } else {
       await addReviewLabel({ github, appInfo }, { owner, repository: repo, number });
     }

@@ -4,13 +4,20 @@ import { isOptedIn } from "../settings/people.ts";
 import { type Action, can } from "../settings/roles.ts";
 import { findSettings, type Person } from "../settings/settings.ts";
 import { findRole } from "./find-role.ts";
-import { HomeRepository } from "./home-repository.ts";
+import type { HomeRepository } from "./home-repository.ts";
 import type { Trigger } from "./trigger.ts";
 
-type Question = { github: Octokit; appInfo: AppInfo; repository: string; trigger: Trigger };
+type Question = {
+  github: Octokit;
+  home: HomeRepository;
+  appInfo: AppInfo;
+  repository: string;
+  trigger: Trigger;
+};
 
 export async function isAllowed({
   github,
+  home,
   appInfo,
   repository,
   trigger,
@@ -21,7 +28,7 @@ export async function isAllowed({
     return true;
   }
 
-  const settings = await new HomeRepository(github, appInfo).readSettings();
+  const settings = await home.readSettings();
 
   const hasRoleFor = async (person: Person, action: Action) => {
     return can(await findRole({ github, person, appInfo, settings, repository }), action);

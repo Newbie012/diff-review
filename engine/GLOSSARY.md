@@ -20,20 +20,21 @@ One word for each thing. The code, the tests, the dashboard and the docs use the
 
 ## The reviewer
 
-| Word                | Meaning                                                                                                | Don't say       |
-| ------------------- | ------------------------------------------------------------------------------------------------------ | --------------- |
-| **Reviewer**        | This app, whatever its name is.                                                                        | bot, assistant  |
-| **Other reviewer**  | Any other app that comments on PRs.                                                                    |                 |
-| **Home repository** | Where the reviewer runs and keeps its settings, memory and metrics. `home` in `app.json`.              |                 |
-| **Engine**          | What is the same for every organization: `engine/` and the workflows.                                  | core            |
-| **Version**         | The engine at one commit.                                                                              | release         |
-| **Sync**            | Bring a version of the engine to a home repository.                                                    | upgrade, deploy |
-| **Server**          | What GitHub and the dashboard talk to. It's in `engine/src/server/`.                                   | backend, API    |
-| **Image**           | The server and the dashboard packed to run with Docker.                                                | container       |
-| **Dashboard**       | The pages at the address in `site`.                                                                    | admin panel, UI |
-| **Look**            | What a home's comments and dashboard show for a score: its own pictures, or plain **rings** and words. | theme, style    |
-| **Logo**            | The ring in the colours of all scores, without a number. The dashboard shows it with **rings**.        | icon, avatar    |
-| **Log**             | One line of the server for each sign-in, change, start and refusal.                                    | audit trail     |
+| Word                | Meaning                                                                                                                                | Don't say       |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
+| **Reviewer**        | This app, whatever its name is.                                                                                                        | bot, assistant  |
+| **Other reviewer**  | Any other app that comments on PRs.                                                                                                    |                 |
+| **Home repository** | Where the reviewer runs and keeps its settings, memory and metrics. `home` in `app.json`.                                              |                 |
+| **Accounts**        | The organizations and people on GitHub whose repositories it works in: the owner of the home repository, and `accounts` in `app.json`. | customers       |
+| **Engine**          | What is the same for every organization: `engine/` and the workflows.                                                                  | core            |
+| **Version**         | The engine at one commit.                                                                                                              | release         |
+| **Sync**            | Bring a version of the engine to a home repository.                                                                                    | upgrade, deploy |
+| **Server**          | What GitHub and the dashboard talk to. It's in `engine/src/server/`.                                                                   | backend, API    |
+| **Image**           | The server and the dashboard packed to run with Docker.                                                                                | container       |
+| **Dashboard**       | The pages at the address in `site`.                                                                                                    | admin panel, UI |
+| **Look**            | What a home's comments and dashboard show for a score: its own pictures, or plain **rings** and words.                                 | theme, style    |
+| **Logo**            | The ring in the colours of all scores, without a number. The dashboard shows it with **rings**.                                        | icon, avatar    |
+| **Log**             | One line of the server for each sign-in, change, start and refusal.                                                                    | audit trail     |
 
 ## On a PR
 

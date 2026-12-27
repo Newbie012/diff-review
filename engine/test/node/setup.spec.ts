@@ -25,6 +25,21 @@ describe("setup", () => {
     });
   });
 
+  it.for([
+    { name: "private", accounts: undefined, isPublic: false },
+    { name: "public when it reviews other accounts", accounts: ["octocat"], isPublic: true },
+  ])("should make the app $name", async ({ accounts, isPublic }, { driver }) => {
+    // ARRANGE
+    driver.addAccounts(accounts);
+    await driver.startSetup({ isSignedIn: true });
+
+    // ACT
+    const manifest = await driver.createAppOnGitHub({ name: app.name });
+
+    // ASSERT
+    expect(manifest).toMatchObject({ public: isPublic });
+  });
+
   it("should write the five secrets of the server to a file", async ({ driver }) => {
     // ARRANGE
     await driver.startSetup({ isSignedIn: true });

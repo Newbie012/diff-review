@@ -31,19 +31,42 @@ type SettingsChange = {
   change: (settings: SettingsFile) => SettingsFile;
 };
 
+type ReviewStart = {
+  owner: string;
+  repository: string;
+  number: string;
+  trigger: string;
+  "commented-at": string;
+  "started-by": string;
+};
+
 type RepositoryName = { owner: string; repo: string };
 
 type RepositoryFile = { path: string; oid: string; text: string };
 
 export class HomeRepository {
-  private readonly github: Octokit;
+  readonly github: Octokit;
   private readonly address: string;
   private readonly name: RepositoryName;
 
-  constructor(github: Octokit, { home }: AppInfo) {
+  private constructor(github: Octokit, home: string) {
     this.github = github;
     this.address = `https://github.com/${home}`;
     this.name = splitName(home);
+  }
+
+  static async open(app: App, { home }: AppInfo): Promise<HomeRepository> {
+    const { data } = await app.octokit.rest.apps.getRepoInstallation(splitName(home));
+    return new HomeRepository(await app.getInstallationOctokit(data.id), home);
+  }
+
+  async startReview(inputs: ReviewStart) {
+    await this.github.rest.actions.createWorkflowDispatch({
+      ...this.name,
+      workflow_id: "review.yml",
+      ref: "main",
+      inputs,
+    });
   }
 
   async readAll(): Promise<HomeData> {
@@ -262,11 +285,6 @@ function changeRole(approval: Approval, { repository, role }: RoleChange): Appro
 
 function toNoun(role: Role): string {
   return role === "admin" ? "an admin" : `a ${role}`;
-}
-
-export async function openHome(app: App, { home }: AppInfo): Promise<Octokit> {
-  const { data } = await app.octokit.rest.apps.getRepoInstallation(splitName(home));
-  return app.getInstallationOctokit(data.id);
 }
 
 function selectFiles(depth: number): string {

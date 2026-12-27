@@ -16,6 +16,7 @@ Reviews always run on GitHub Actions, in the copy. The server only needs a place
 - `name`: the app's name, in lowercase and without spaces. It is also the tag, the label that starts a review, and the name of the status on a commit. Anyone may be able to see it, so choose one that gives nothing away.
 - `site`: the public address of the server, for the dashboard and the buttons.
 - `admins`: who can do everything, in every repository.
+- `accounts`: other organizations or people on GitHub whose repositories it reviews too, such as `["octocat"]`. The owner of `home` is always one. It ignores every other account. The app has to be public on GitHub for this, under Advanced in its settings, so that it can be installed there.
 - `look`: write `rings` for a plain ring with the score and its words, and words for the rest. Leave it out to use pictures of your own.
 - `pictures`: the address of a folder with the pictures for comments on GitHub. With `rings`, you can leave it out.
   - Without an address, comments load the rings from this repository, in the version that wrote the comment. That works when everyone who reads the PRs can also open this repository. Emails show the words without the pictures.

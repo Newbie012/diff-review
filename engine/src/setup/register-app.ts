@@ -63,7 +63,7 @@ function buildForm(owner: string, state: string): string {
     hook_attributes: { url: appInfo.site },
     redirect_url: `${HOME_PAGE}/created`,
     callback_urls: [`${appInfo.site}/signed-in`],
-    public: false,
+    public: appInfo.accounts !== undefined,
     default_permissions: {
       actions: "write",
       contents: "write",
