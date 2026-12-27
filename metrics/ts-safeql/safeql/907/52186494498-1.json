@@ -1,0 +1,35 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 907,
+  "title": "feat(engine): type JSON merged with || or trimmed with - and #-",
+  "sha": "ce9a84bd6d26cf288f82f0b260dd08df2b2e73be",
+  "engine": "ebc99787e25d3b111817106d7699b63d412f892e",
+  "mode": "learn",
+  "status": "done",
+  "trigger": "learn",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-27T23:13:48Z",
+  "finishedAt": "2026-12-27T23:16:42.637Z",
+  "openedAt": "2026-12-27T22:46:30Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": null,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 5,
+    "declined": 0,
+    "missed": 1
+  },
+  "usage": {
+    "seconds": 99,
+    "turns": 7,
+    "cost": 1.882533,
+    "inputTokens": 4503794,
+    "outputTokens": 55648,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
