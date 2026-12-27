@@ -184,6 +184,30 @@ describe("a role that an admin chose", () => {
     ]);
   });
 
+  it("should leave other people and other repositories as they are", async ({ driver }) => {
+    // ARRANGE
+    const person = driver.createPerson({ login: "dana" });
+    const { login, id } = driver.createPerson({ login: "sam" });
+    driver.createApproval({ ...person, repositoryRoles: { [api]: "viewer" } });
+    driver.createApproval({ login, id, role: "viewer" });
+
+    // ACT
+    await driver.saveRole({ person, repository: shop, role: "manager" });
+    await driver.saveRole({ person, repository: null, role: "admin" });
+    const approved = await driver.listApprovals();
+
+    // ASSERT
+    expect(approved).toEqual([
+      {
+        login: "dana",
+        id: person.id,
+        role: "admin",
+        repositoryRoles: { [api]: "viewer", [shop]: "manager" },
+      },
+      { login, id, role: "viewer" },
+    ]);
+  });
+
   it("should leave nothing behind when it's taken back", async ({ driver }) => {
     // ARRANGE
     const { login, id, kind } = driver.createPerson({ login: "dana" });

@@ -15,7 +15,7 @@ It checks two things: the repository's own guidelines, and whether the code is r
 - With `reviewEveryPull`, every PR that isn't a draft or from a fork, also those of bots.
 - Without it, only the PRs of people who opted in. Everyone opts in only for themselves, and it counts in every repository where they are a developer or more.
 
-On any other PR, an admin or a developer adds the label, tags the app or presses `Review`, which adds the label. A developer is an approved person who can write to the repository, or who got that role from an admin.
+On any other PR, an admin or a developer adds the label, tags the app or presses `Review`, which adds the label. A developer is an approved person with that [role](guide.md#who-can-do-what) or a higher one, which follows from write access unless an admin chose another.
 
 ## PRs from forks
 

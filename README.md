@@ -4,7 +4,7 @@ Claude reviews your PRs. It looks for real bugs, tries to prove each one, and gi
 
 ## Get a review
 
-You need a yes from an admin, and write access to the repository or a [role](engine/docs/guide.md#who-can-do-what) that allows it. Then:
+You need a yes from an admin, and write access to the repository. An admin can also choose [your role](engine/docs/guide.md#who-can-do-what). Then:
 
 - **For all your PRs:** opt in, under Settings in the dashboard.
 - **For one PR:** tag the app in a comment.
