@@ -1,0 +1,58 @@
+{
+  "repository": "ts-safeql/diff-review",
+  "number": 3,
+  "title": "feat: review the repositories of other accounts too",
+  "sha": "79bbf7a740373ddb077aa01c759a228c5fb830c0",
+  "engine": "89ad5265ad2a607c8e7e680bc83668a82e280902",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "diff-review[bot]",
+  "startedAt": "2026-12-27T23:56:35Z",
+  "finishedAt": "2026-12-27T23:59:59.247Z",
+  "openedAt": "2026-12-27T23:56:13Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "moderate",
+      "title": "Repositories of two accounts look the same in the dashboard",
+      "path": "engine/src/server/insider.ts",
+      "line": 89,
+      "body": "The dashboard now gets repositories of several owners, but `shortenName` in `dashboard/lib/format.ts` still drops the owner. With `acme/tools` and `octocat/tools`, both are `tools` in the repository choice, the overview table, the memory choice and the search, and both PRs are `tools#7`, so a person can't tell which one they open. Show the full name when the repositories have more than one owner.",
+      "proof": "```ts\nit(\"should tell repositories of two accounts apart\", async ({ driver }) => {\n  driver.addAccounts([\"octocat\"]);\n\n  for (const repository of [\"acme/tools\", \"octocat/tools\"]) {\n    driver.createRepository({ name: repository });\n    driver.createPull({ repository, number: 7, title: \"Fix login\" });\n    driver.createMetrics({ repository, number: 7 });\n  }\n\n  await driver.openPage({ person: driver.admin, path: \"/pulls\" });\n\n  expect(new Set(driver.listPageItems()).size).toBe(2); // 1: both are \"tools#7 Fix login tools#7 Needs a fix stranger 3/5 1d ago\"\n});\n```",
+      "rule": "",
+      "commentId": 5069182521
+    },
+    {
+      "number": 2,
+      "severity": "nitpick",
+      "title": "No test notices when suspended accounts are no longer skipped",
+      "path": "engine/src/server/accounts.ts",
+      "line": 24,
+      "body": "The fake GitHub always answers `suspended_at: null`, so all server tests still pass without `suspended_at === null`. GitHub refuses access to a suspended installation, so losing this check would break the dashboard for everyone as soon as one listed account suspends the app. Let the fake suspend an account and refuse its access, and test that the dashboard still shows the others.",
+      "proof": "```sh\nsed -i 's/suspended_at === null && //' src/server/accounts.ts\npnpm vitest --run --project server\n# Tests  172 passed (172)\n```",
+      "rule": "",
+      "commentId": 5069182525
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 135,
+    "turns": 22,
+    "cost": 0.7149239000000001,
+    "inputTokens": 852325,
+    "outputTokens": 10121,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
