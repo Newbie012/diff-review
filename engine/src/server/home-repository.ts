@@ -2,7 +2,8 @@ import type { App, Octokit } from "octokit";
 import type { AppInfo } from "../settings/app-info.ts";
 import { MEMORY, METRICS, PREPARE, SETTINGS, toMemoryPath } from "../settings/paths.ts";
 import { isOptedIn } from "../settings/people.ts";
-import type { Person, Settings, SettingsFile } from "../settings/settings.ts";
+import type { RepositoryRole, Role } from "../settings/roles.ts";
+import type { Approval, Person, Settings, SettingsFile } from "../settings/settings.ts";
 import type { ActiveRun, HomeData, Memory, PastRun } from "./dashboard-data.ts";
 
 type TreeObject = {
@@ -16,6 +17,11 @@ type TreesResponse = {
 };
 
 type RepositoryChange = { repository: string; changes: Partial<Settings>; person: Person };
+
+export type RoleChange =
+  { repository: null; role: Role | null } | { repository: string; role: RepositoryRole | null };
+
+type ApprovalChange = { approved: Approval; change: RoleChange; person: Person };
 
 type MemoryChange = { name: string; memory: Memory; person: Person };
 
@@ -129,9 +135,29 @@ export class HomeRepository {
       message: `Approve ${approved.login}`,
       person,
       change: (settings) => {
-        const others = (settings.approved ?? []).filter(({ id }) => id !== approved.id);
-        return { ...settings, approved: [...others, approved] };
+        const everyone = settings.approved ?? [];
+        const others = everyone.filter(({ id }) => id !== approved.id);
+        const current = everyone.find(({ id }) => id === approved.id);
+        return { ...settings, approved: [...others, { ...current, ...approved }] };
       },
+    });
+  }
+
+  async saveRole({ approved, change, person }: ApprovalChange) {
+    const place = change.repository === null ? "" : ` in ${change.repository}`;
+
+    await this.changeSettings({
+      message:
+        change.role === null
+          ? `Take back the role of ${approved.login}${place}`
+          : `Make ${approved.login} ${toNoun(change.role)}${place}`,
+      person,
+      change: (settings) => ({
+        ...settings,
+        approved: settings.approved?.map((approval) => {
+          return approval.id === approved.id ? changeRole(approval, change) : approval;
+        }),
+      }),
     });
   }
 
@@ -216,6 +242,26 @@ export class HomeRepository {
       },
     });
   }
+}
+
+function changeRole(approval: Approval, { repository, role }: RoleChange): Approval {
+  const { role: currentRole, repositoryRoles = {}, ...person } = approval;
+
+  const { [repository ?? ""]: _, ...otherRoles } = repositoryRoles;
+  const newRole = repository === null ? role : currentRole;
+
+  const newRoles =
+    repository === null || role === null ? otherRoles : { ...otherRoles, [repository]: role };
+
+  return {
+    ...person,
+    ...(newRole != null && { role: newRole }),
+    ...(Object.keys(newRoles).length > 0 && { repositoryRoles: newRoles }),
+  };
+}
+
+function toNoun(role: Role): string {
+  return role === "admin" ? "an admin" : `a ${role}`;
 }
 
 export async function openHome(app: App, { home }: AppInfo): Promise<Octokit> {

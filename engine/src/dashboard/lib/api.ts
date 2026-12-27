@@ -2,6 +2,7 @@ import { hc } from "hono/client";
 import type { Person, Settings } from "../../settings/settings.ts";
 import type { Api } from "../../server/api.ts";
 import type { DashboardData, Memory } from "../../server/dashboard-data.ts";
+import type { RoleChange } from "../../server/home-repository.ts";
 import { CONTRIBUTORS, ORGANIZATION } from "@/lib/memory";
 
 const NO_ANSWER = "The dashboard didn't get an answer. Try again in a moment.";
@@ -34,6 +35,12 @@ export function saveRepositorySettings(repository: string, json: Partial<Setting
 
 export function approvePerson(login: string) {
   return api.approvals.$post({ json: { login } });
+}
+
+type SavedRole = { id: number; change: RoleChange };
+
+export function saveRole({ id, change }: SavedRole) {
+  return api.approvals[":id"].$put({ param: { id: String(id) }, json: change });
 }
 
 export function removeApproval({ id }: Person) {

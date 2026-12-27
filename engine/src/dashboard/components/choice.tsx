@@ -6,14 +6,20 @@ type ChoiceProps<T> = {
   value: T;
   options: { value: T; label: string }[];
   icon?: Icon;
+  isLocked?: boolean;
   onChange: (value: T) => void;
 };
 
 export function Choice<T extends string | number | null>(props: ChoiceProps<T>) {
-  const { label, value, options, icon: ChoiceIcon, onChange } = props;
+  const { label, value, options, icon: ChoiceIcon, isLocked = false, onChange } = props;
 
   return (
-    <Select.Root items={options} value={value} onValueChange={(next) => onChange(next as T)}>
+    <Select.Root
+      items={options}
+      value={value}
+      disabled={isLocked}
+      onValueChange={(next) => onChange(next as T)}
+    >
       <Select.Trigger
         aria-label={label}
         className="flex h-8.5 min-w-0 items-center gap-2 rounded-lg px-2.5 text-muted-foreground transition-colors duration-150 hover:bg-muted hover:text-foreground data-popup-open:bg-muted data-popup-open:text-foreground"

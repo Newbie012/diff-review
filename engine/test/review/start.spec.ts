@@ -103,6 +103,27 @@ describe("start of a review", () => {
     expect(outputs.mode).toBe(mode);
   });
 
+  it.for([
+    { access: "write", role: "viewer", mode: "skip" },
+    { access: "read", role: "developer", mode: "review" },
+    { access: "none", role: "manager", mode: "skip" },
+  ] as const)(
+    "should $mode when an admin made someone with $access access a $role",
+    async ({ access, role, mode }, { driver }) => {
+      // ARRANGE
+      const person = driver.createPerson({ login: "dana" });
+      driver.setAccess({ person, repository: "acme/shop", access });
+      driver.createApproval({ ...person, repositoryRoles: { "acme/shop": role } });
+      const pull = driver.createPull({ labeledBy: person });
+
+      // ACT
+      const { outputs } = await driver.startRun({ trigger: "review", pull });
+
+      // ASSERT
+      expect(outputs.mode).toBe(mode);
+    },
+  );
+
   it("should skip a PR when whoever labeled it has no account anymore", async ({ driver }) => {
     // ARRANGE
     const person = driver.createPerson({ login: "dana" });
