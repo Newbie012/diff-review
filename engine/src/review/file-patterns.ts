@@ -6,6 +6,8 @@ const WILDCARDS: Record<string, string> = {
   "?": "[^/]",
 };
 
+const SPECIAL_PARTS = /(\\.|\*\*\/|\/\*\*$|\*\*|\*|\?|\[[!^]?\]?[^\]]*\])/;
+
 export function isInPatterns(filename: string, patterns: string[]): boolean {
   return patterns.some((pattern) => {
     return toParents(filename).some((path) => matchPattern(path, pattern));
@@ -31,18 +33,29 @@ function toParents(filename: string): string[] {
 }
 
 function matchPattern(filename: string, pattern: string): boolean {
-  return toRegExp(pattern).test(filename);
+  try {
+    return toRegExp(pattern).test(filename);
+  } catch {
+    return false;
+  }
 }
 
 function toRegExp(pattern: string): RegExp {
   const isAnywhere = !pattern.slice(0, -1).includes("/");
   const path = pattern.replace(/^\//, "");
-
-  const parts = path
-    .split(/(\*\*\/|\/\*\*$|\*\*|\*|\?)/)
-    .map((part) => WILDCARDS[part] ?? part.replace(/[.+^${}()|[\]\\]/g, "\\$&"));
+  const parts = path.split(SPECIAL_PARTS).map(toExpression);
 
   return new RegExp(
     `^${isAnywhere ? "(?:.*/)?" : ""}${parts.join("")}${path.endsWith("/") ? ".*" : ""}$`,
   );
+}
+
+function toExpression(part: string): string {
+  const [, not, letters] = /^\[([!^]?)(.+)\]$/.exec(part) ?? [];
+
+  if (letters !== undefined) {
+    return `(?!/)[${not === "" ? "" : "^"}${letters.replace(/[[\]\\^]/g, "\\$&")}]`;
+  }
+
+  return WILDCARDS[part] ?? part.replace(/^\\(?=.)/, "").replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }

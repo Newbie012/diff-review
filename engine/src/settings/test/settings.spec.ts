@@ -44,6 +44,14 @@ describe("changed settings", () => {
     expect(changes).toEqual({ reviewEveryPull: true, tone: "Plain. No jokes." });
   });
 
+  it("should be able to remove the limit for tests", () => {
+    // ACT
+    const changes = readChanges({ maxTestLines: null });
+
+    // ASSERT
+    expect(changes).toEqual({ maxTestLines: null });
+  });
+
   it.each([
     { name: "a word for a number", value: { maxCodeLines: "many" } },
     { name: "zero", value: { maxReviews: 0 } },

@@ -54,7 +54,7 @@ export const INITIAL_SETTINGS: Settings = {
     "*.snap",
     "*.lock",
     "*.sum",
-    "*-lock.*",
+    "*-lock.yaml",
   ],
   maxReviews: 10,
   tone: "Plain and brief.",

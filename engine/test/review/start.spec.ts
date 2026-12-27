@@ -191,6 +191,8 @@ describe("start of a review", () => {
     "src/**/*.ts",
     "shoe.ts",
     "sho?.ts",
+    "*.[jt]s",
+    "[!a-r]hoe.ts",
   ])(
     "should not count the files in %s when the settings leave it out",
     async (pattern, { driver }) => {
@@ -208,6 +210,53 @@ describe("start of a review", () => {
     },
   );
 
+  it("should count code with lock in its name", async ({ driver }) => {
+    // ARRANGE
+    const filename = "src/door-lock.service.ts";
+    const file = { filename, additions: 501, deletions: 0, status: "added" };
+    const pull = driver.createPull({ labeledBy: driver.admin, files: [file] });
+
+    // ACT
+    const { outputs } = await driver.startRun({ trigger: "review", pull });
+
+    // ASSERT
+    expect(outputs.mode).toBe("rejected");
+  });
+
+  it("should not count deleted and uncounted files as tests", async ({ driver }) => {
+    // ARRANGE
+    const files = [
+      { filename: "test/shoe.ts", additions: 100, deletions: 0, status: "added" },
+      { filename: "test/boot.ts", additions: 0, deletions: 900, status: "removed" },
+      { filename: "test/__snapshots__/shoe.ts", additions: 900, deletions: 0, status: "added" },
+    ];
+
+    const pull = driver.createPull({ labeledBy: driver.admin, files });
+    driver.setSettings({ repository: pull.repository, changes: { maxTestLines: 100 } });
+
+    // ACT
+    const { outputs } = await driver.startRun({ trigger: "review", pull });
+
+    // ASSERT
+    expect(outputs.mode).toBe("review");
+  });
+
+  it.for(["-linguist-generated", "linguist-generated=false"])(
+    "should count a generated file again after a later line with %s",
+    async (mark, { driver }) => {
+      // ARRANGE
+      const pull = driver.createPull({ labeledBy: driver.admin, files: tooBig });
+      const text = `*.[jt]s linguist-generated\nsrc/** ${mark}\n`;
+      driver.addFile({ repository: pull.repository, path: ".gitattributes", text });
+
+      // ACT
+      const { outputs } = await driver.startRun({ trigger: "review", pull });
+
+      // ASSERT
+      expect(outputs.mode).toBe("rejected");
+    },
+  );
+
   it("should not count the files that the repository marks as generated", async ({ driver }) => {
     // ARRANGE
     const pull = driver.createPull({ labeledBy: driver.admin, files: tooBig });
@@ -215,7 +264,7 @@ describe("start of a review", () => {
     driver.addFile({
       repository: pull.repository,
       path: ".gitattributes",
-      text: "* text=auto\nsrc/** linguist-generated=true\n",
+      text: "* text=auto\nsrc/*.[jt]s linguist-generated=true\n",
     });
 
     // ACT
@@ -225,22 +274,28 @@ describe("start of a review", () => {
     expect(outputs.mode).toBe("review");
   });
 
-  it.for(["shop", "/shoe.ts", "src/sho", "test/"])(
-    "should count a file that %s doesn't name",
-    async (pattern, { driver }) => {
-      // ARRANGE
-      const files = [{ filename: "src/shoe.ts", additions: 501, deletions: 0, status: "added" }];
-      const pull = driver.createPull({ labeledBy: driver.admin, files });
-      const changes = { uncountedFiles: [pattern] };
-      driver.setSettings({ repository: pull.repository, changes });
+  it.for([
+    "shop",
+    "/shoe.ts",
+    "src/sho",
+    "test/",
+    "[!s]hoe.ts",
+    "src[!a]shoe.ts",
+    "[z-a]hoe.ts",
+    "\\*.ts",
+  ])("should count a file that %s doesn't name", async (pattern, { driver }) => {
+    // ARRANGE
+    const files = [{ filename: "src/shoe.ts", additions: 501, deletions: 0, status: "added" }];
+    const pull = driver.createPull({ labeledBy: driver.admin, files });
+    const changes = { uncountedFiles: [pattern] };
+    driver.setSettings({ repository: pull.repository, changes });
 
-      // ACT
-      const { outputs } = await driver.startRun({ trigger: "review", pull });
+    // ACT
+    const { outputs } = await driver.startRun({ trigger: "review", pull });
 
-      // ASSERT
-      expect(outputs.mode).toBe("rejected");
-    },
-  );
+    // ASSERT
+    expect(outputs.mode).toBe("rejected");
+  });
 
   it.for(["test/shoe.ts", "src/__tests__/shoe.ts", "docs/shoe.ts", "src/generated/shoe.ts"])(
     "should not count %s as code at first",
