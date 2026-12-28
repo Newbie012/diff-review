@@ -1,0 +1,135 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 914,
+  "title": "feat(plugin-typeorm): check query builder chains on a repository",
+  "sha": "d7e520b902f1a47cb68ec082719818ab1a97d69b",
+  "engine": "531fe40014d2ffb78f1965e6c5a541f7699d9a03",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "diff-review[bot]",
+  "startedAt": "2026-12-28T09:45:27Z",
+  "finishedAt": "2026-12-28T09:52:09.782Z",
+  "openedAt": "2026-12-28T09:44:58Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 2,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "major",
+      "title": "An edited entity stays old until ESLint restarts",
+      "path": "packages/plugins/typeorm/src/query-builder-runtime.ts",
+      "line": 34,
+      "body": "The data source and entities are loaded once and kept for as long as ESLint runs, as in an editor. Add `@Column({ name: \"deletedAt\" }) removedAt` to an entity and use `s.removedAt`: the correct query is reported until a restart. Load the files again when they change; the migrations already do this with `unload()`.",
+      "proof": "```ts\nconst code = 'softs.createQueryBuilder(\"s\").where(\"s.removedAt IS NULL\").getMany();';\n\nlinter.verify(code, config, { filename }); // the entity has no `removedAt` yet: 1 error, correct\nfs.writeFileSync(entityFile, entityWithRemovedAt);\n\nexpect(linter.verify(code, config, { filename })).toEqual([]);\n// \"Invalid Query: column s.removedat does not exist\"\n// A new process with the same edited file reports nothing.\n```",
+      "rule": "",
+      "commentId": 5072527470
+    },
+    {
+      "number": 2,
+      "severity": "moderate",
+      "title": "A cached query is checked as TypeORM's cache lookup",
+      "path": "packages/plugins/typeorm/src/query-builder-runtime.ts",
+      "line": 56,
+      "body": "With `cache: true` in the `DataSource`, a chain with `.cache(60000)` first sends a read of `query-result-cache`, and that is the SQL that gets checked. A correct query then fails when that table is missing. When it exists, the autofix replaces `{ total: string }` with the columns of the cache table, and mistakes in the real query are missed. Turn off `queryResultCache` on the loaded data source.",
+      "proof": "```ts\n// data source: new DataSource({ type: \"postgres\", namingStrategy: new SnakeCase(), cache: true })\nvalid: [\n  {\n    name: \"should check the query and not the cache lookup\",\n    options: withConnection(),\n    code: toSource('members.createQueryBuilder(\"m\").cache(60000).getMany();'),\n    // Should have no errors but had 1:\n    // Invalid Query: relation \"query-result-cache\" does not exist\n  },\n],\n```",
+      "rule": "",
+      "commentId": 5072527479
+    },
+    {
+      "number": 3,
+      "severity": "moderate",
+      "title": "A choice between two columns is checked as the first",
+      "path": "packages/plugins/typeorm/src/query-builder-reader.ts",
+      "line": 129,
+      "body": "For a union of texts, only the first one is used. `select(byName ? \"m.firstName\" : \"m.visits\", \"key\")` with `{ key: string | number }` is correct, but it is reported and the autofix drops `number`. A mistake in the second text is never found. Build each version, or leave the chain alone when the texts differ.",
+      "proof": "```ts\nvalid: [\n  {\n    name: \"should accept a choice between two columns\",\n    options: withConnection(),\n    code: toSource(dedent`\n      declare const byName: boolean;\n      members\n        .createQueryBuilder(\"m\")\n        .select(byName ? \"m.firstName\" : \"m.visits\", \"key\")\n        .getRawMany<{ key: string | number }>();\n    `),\n    // Should have no errors but had 1:\n    // -   key: string | number;\n    // +   key: string;\n  },\n],\n```",
+      "rule": "",
+      "commentId": 5072527485
+    },
+    {
+      "number": 4,
+      "severity": "moderate",
+      "title": "Columns pushed to a list later are ignored",
+      "path": "packages/plugins/typeorm/src/query-builder-reader.ts",
+      "line": 76,
+      "body": "A list that starts empty is treated as unknown, but one that starts with an item is read as if it never changes. With `const columns = [\"m.id\"]; columns.push(\"m.visits\")`, the correct row type is reported and the autofix removes `m_visits`. Leave the chain alone when the list is a variable that isn't `as const`.",
+      "proof": "```ts\nvalid: [\n  {\n    name: \"should accept a list of columns that grows\",\n    options: withConnection(),\n    code: toSource(dedent`\n      const columns = [\"m.id\"];\n      columns.push(\"m.visits\");\n      members\n        .createQueryBuilder(\"m\")\n        .select(columns)\n        .getRawMany<{ m_id: number; m_visits: number }>();\n    `),\n    // Should have no errors but had 1:\n    // Type annotation doesn't match the query, -   m_visits: number;\n  },\n],\n```",
+      "rule": "",
+      "commentId": 5072527496
+    },
+    {
+      "number": 5,
+      "severity": "moderate",
+      "title": "One relation by name silently turns off the checks",
+      "path": "packages/plugins/typeorm/src/query-builder-runtime.ts",
+      "line": 91,
+      "body": "With `@ManyToOne(\"Owner\")` and `import type { Owner }`, the file of `Owner` is never loaded, also when `entities` in the `DataSource` lists it. Building the metadata then fails without a message, for that entity and for every entity that is first used after it. Load the files in `entities` too, and report it when the build fails.",
+      "proof": "```ts\n// pet.ts: import type { Owner } from \"./owner\"; … @ManyToOne(\"Owner\") owner!: Owner;\n// data source: entities: [path.join(__dirname, \"x/*.ts\")], which includes owner.ts\ninvalid: [\n  {\n    name: \"should check entities that are related by name\",\n    options: withConnection(),\n    code: toSource(dedent`\n      pets.createQueryBuilder(\"p\").where(\"p.missing = 1\").getMany();\n      members.createQueryBuilder(\"m\").where(\"m.age > 18\").getMany();\n    `),\n    errors: [{ messageId: \"invalidQuery\" }, { messageId: \"invalidQuery\" }],\n    // Should have 2 errors but had 0: []\n  },\n],\n```",
+      "rule": "",
+      "commentId": 5072527503
+    },
+    {
+      "number": 6,
+      "severity": "moderate",
+      "title": "A text value in `setParameter` turns off the check",
+      "path": "packages/plugins/typeorm/src/query-builder-reader.ts",
+      "line": 70,
+      "body": "The second argument of `setParameter` is a value, but it is read as SQL. With `name: string`, `.where(\"m.age = :name\").setParameter(\"name\", name)` is skipped, while `.setParameters({ name })` reports the wrong column. Read that argument as a value.",
+      "proof": "```ts\ninvalid: [\n  {\n    name: \"should check a chain with setParameter\",\n    options: withConnection(),\n    code: toSource(\n      'members.createQueryBuilder(\"m\").where(\"m.age = :name\").setParameter(\"name\", name).getMany();',\n    ),\n    errors: [{ messageId: \"invalidQuery\" }],\n    // Should have 1 error but had 0: []\n  },\n],\n```",
+      "rule": "",
+      "commentId": 5072527511
+    },
+    {
+      "number": 7,
+      "severity": "moderate",
+      "title": "Chains in a custom repository class are never checked",
+      "path": "packages/plugins/typeorm/src/query-builder-reader.ts",
+      "line": 41,
+      "body": "Only a type named exactly `Repository` counts. With `class MemberRepository extends Repository<Member>`, both `this.createQueryBuilder(\"m\")` inside it and a call from outside are skipped without a message. The description doesn't list this among the parts that follow: look at the base types, or say so there.",
+      "proof": "```ts\n// export class MemberRepository extends Repository<Member> {}\ninvalid: [\n  {\n    name: \"should check a chain on a custom repository\",\n    options: withConnection(),\n    code: toSource(dedent`\n      declare const repository: MemberRepository;\n      repository.createQueryBuilder(\"m\").where(\"m.age > 18\").getMany();\n    `),\n    errors: [{ messageId: \"invalidQuery\" }],\n    // Should have 1 error but had 0: []\n  },\n],\n```",
+      "rule": "",
+      "commentId": 5072527523
+    },
+    {
+      "number": 8,
+      "severity": "nitpick",
+      "title": "`getRawAndEntities` and `stream` are not checked",
+      "path": "packages/plugins/typeorm/src/query-builders.ts",
+      "line": 16,
+      "body": "Both read rows from a repository chain, which the description says is covered, but they are missing from this list. `.where(\"m.age > 18\").getRawAndEntities()` reports nothing. Add them, or name them as left for later.",
+      "proof": "```ts\ninvalid: [\n  {\n    name: \"should check getRawAndEntities\",\n    options: withConnection(),\n    code: toSource('members.createQueryBuilder(\"m\").where(\"m.age > 18\").getRawAndEntities();'),\n    errors: [{ messageId: \"invalidQuery\" }],\n    // Should have 1 error but had 0: []\n  },\n],\n```",
+      "rule": "",
+      "commentId": 5072527531
+    },
+    {
+      "number": 9,
+      "severity": "nitpick",
+      "title": "Some new code can go without a test failing",
+      "path": "packages/plugins/typeorm/src/query-builder-reader.ts",
+      "line": 65,
+      "body": "The guide asks for a case for each piece of new code, or to leave it out. The new tests still pass without the `default` export name here, without the check for a spread in a list, and without `getManyAndCount`, `getOneOrFail` and `getExists` in the list of methods. An entity with `export default class` and a chain with `[...teamIds]` would cover the first two.",
+      "proof": "```sh\n# const exportName = declaration.name?.text ?? \"default\";\npnpm --filter @ts-safeql/plugin-typeorm test --run test/query-builder.spec.ts\n# Tests  6 passed (6)\n```",
+      "rule": "CONTRIBUTING.md",
+      "commentId": 5072527540
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 314,
+    "turns": 19,
+    "cost": 0.7964024000000001,
+    "inputTokens": 891750,
+    "outputTokens": 33317,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
