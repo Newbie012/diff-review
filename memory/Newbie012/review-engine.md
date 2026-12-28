@@ -1,6 +1,6 @@
 # What the reviewer learned
 
-One rule per line, with the PR it comes from. The reviewer updates this file, and you can edit it. `~7` is PR 7 of the private repository where the code was first, and `diff-review#1` one of `ts-safeql/diff-review`, where it was after that.
+One rule per line, with the PR it comes from. The reviewer updates this file, and you can edit it. `~7` is PR 7 of the private repository where the code was first, and `diff-review#1` one of `Newbie012/diff-review`, where it was after that.
 
 ## Read first
 
