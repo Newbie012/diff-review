@@ -1,0 +1,35 @@
+{
+  "repository": "Newbie012/diff-review",
+  "number": 9,
+  "title": "feat: read the setup of each repository from that repository",
+  "sha": "b8565b6a39f7b022af7c79ee82e090f0fda49934",
+  "engine": "531fe40014d2ffb78f1965e6c5a541f7699d9a03",
+  "mode": "learn",
+  "status": "done",
+  "trigger": "learn",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-28T09:34:36Z",
+  "finishedAt": "2026-12-28T09:35:35.637Z",
+  "openedAt": "2026-12-28T09:30:39Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": null,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 9,
+    "turns": 3,
+    "cost": 0.4468629,
+    "inputTokens": 686521,
+    "outputTokens": 6418,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
