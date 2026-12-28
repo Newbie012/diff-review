@@ -1,0 +1,52 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 919,
+  "title": "fix(plugin-typeorm): check each query only in the database of its entity",
+  "sha": "99d2c6aa2a2061b19e34727bd0d362e1c7fb1193",
+  "engine": "6c63410e85ba4812e3fea40f5ad9764bba292f97",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-28T21:49:11Z",
+  "finishedAt": "2026-12-28T21:56:22.229Z",
+  "openedAt": "2026-12-28T21:35:07Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 5,
+      "severity": "moderate",
+      "title": "No test keeps two source entities with one name apart",
+      "path": "packages/plugins/typeorm/src/query-builder-runtime.ts",
+      "line": 178,
+      "body": "Two databases can each have a `Member` in a source file, with the same default table name. Only `isOtherFile` keeps them apart, and it works. But with `true` in its place all query builder tests still pass, while a query on the second `Member` is checked in the first database again. The test below fails without the rule.",
+      "proof": "```ts\nit(\"should leave an entity to its data source when both list source files\", () => {\n  writeFile(\"data-source.ts\", DATA_SOURCE.replace(\"./member\", \"./first/member\"));\n  fs.mkdirSync(path.join(folder, \"first\"));\n  writeFile(\"first/member.ts\", toEntity(\"Member\"));\n  writeFile(\"member.ts\", toEntity(\"Member\"));\n\n  expect(buildSql()).toEqual({ skipped: true }); // without isOtherFile: { sql: 'SELECT \"m\".\"id\" AS \"m_id\" FROM \"member\" \"m\"' }\n});\n```",
+      "rule": "CONTRIBUTING.md",
+      "commentId": 5079294600
+    }
+  ],
+  "resolved": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 345,
+    "turns": 10,
+    "cost": 1.2392514999999997,
+    "inputTokens": 2128303,
+    "outputTokens": 40095,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
