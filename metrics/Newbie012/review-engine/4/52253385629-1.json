@@ -1,0 +1,35 @@
+{
+  "repository": "Newbie012/review-engine",
+  "number": 4,
+  "title": "docs: say in the README what it does",
+  "sha": "120bc8187cfa2b19a1d49ee8812898efe7811d3b",
+  "engine": "e2104067bf2c106bd82f5bb9fc23e1b9fa41da1a",
+  "mode": "learn",
+  "status": "done",
+  "trigger": "learn",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-28T08:05:53Z",
+  "finishedAt": "2026-12-28T08:07:23.242Z",
+  "openedAt": "2026-12-28T07:55:09Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": null,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 1,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 19,
+    "turns": 8,
+    "cost": 0.1483194,
+    "inputTokens": 187805,
+    "outputTokens": 2136,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
