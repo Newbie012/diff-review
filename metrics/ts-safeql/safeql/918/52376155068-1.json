@@ -1,0 +1,57 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 918,
+  "title": "fix(plugin-postgres-js): check queries on a client in a property or with an extended type",
+  "sha": "60b58cbcd03760299d9e598af08ec7b7a330ae0b",
+  "engine": "6c63410e85ba4812e3fea40f5ad9764bba292f97",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-28T20:11:42Z",
+  "finishedAt": "2026-12-28T20:16:27.298Z",
+  "openedAt": "2026-12-28T13:58:16Z",
+  "author": "abrahamguo",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "moderate",
+      "title": "Helpers on a `#private` client give a false error",
+      "path": "packages/plugins/postgres-js/src/plugin.ts",
+      "line": 81,
+      "body": "Queries on `this.#sql` are now checked, but `this.#sql.array(names)` and `this.#sql.json(value)` aren't recognized as helpers, so a valid query such as ``this.#sql`… WHERE name = ANY(${this.#sql.array(names)})` `` gets an error about a type without a PostgreSQL equivalent. The code drops the first member name as the client's name, but `#sql` is never in that list, so `array` itself is dropped. The same happens with `(tx ?? sql).array(names)`; read the helper's name from the part after the client expression.",
+      "proof": "",
+      "rule": "",
+      "commentId": 5078385380
+    },
+    {
+      "number": 2,
+      "severity": "moderate",
+      "title": "Queries on an awaited reserved connection are no longer checked",
+      "path": "packages/plugins/postgres-js/src/plugin.ts",
+      "line": 330,
+      "body": "``(await sql.reserve())`SELECT idd FROM users` `` was checked before, and is now skipped without an error. The `await` is removed before the type is read, so the type is `Promise<ReservedSql>` instead of `ReservedSql`. Read the type of the original `node`, which also covers ``(await getClient())`…` ``.",
+      "proof": "",
+      "rule": "",
+      "commentId": 5078385392
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 126,
+    "turns": 57,
+    "cost": 2.187855,
+    "inputTokens": 675702,
+    "outputTokens": 15488,
+    "models": [
+      "claude-opus-5-6"
+    ]
+  }
+}
