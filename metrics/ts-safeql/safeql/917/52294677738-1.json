@@ -1,0 +1,62 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 917,
+  "title": "feat(plugin-typeorm): check query builder inserts, updates and deletes",
+  "sha": "5cef3a6a200d712b9234cd37b9ad8c4a4ad60c19",
+  "engine": "531fe40014d2ffb78f1965e6c5a541f7699d9a03",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-28T12:26:46Z",
+  "finishedAt": "2026-12-28T12:31:35.353Z",
+  "openedAt": "2026-12-28T12:02:00Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 10,
+      "severity": "moderate",
+      "title": "A nested embedded object in a variable counts as missing",
+      "path": "packages/plugins/typeorm/src/query-builder-reader.ts",
+      "line": 228,
+      "body": "An object in a variable is read only one level deep. In `values({ title: name, spot })`, where `spot` has an embedded `geo`, the columns of `geo` are reported as missing, although TypeORM inserts the row. Read deeper until a type repeats, so that entities that point to each other still end.",
+      "proof": "```ts\n// Shop: title, @Column(() => Spot) spot. Spot: city, @Column(() => Geo) geo. Geo: lat, lng\n{\n  name: \"should accept a nested embedded object in a variable\",\n  options: withConnection(),\n  code: toSource(dedent`\n    declare const shops: Repository<Shop>;\n    declare const spot: Spot;\n    shops.createQueryBuilder().insert().values({ title: name, spot }).execute();\n  `), // Invalid Query: null value in columns \"lat\", \"lng\" violates not-null constraint\n},\n```",
+      "rule": "",
+      "commentId": 5073893290
+    },
+    {
+      "number": 11,
+      "severity": "nitpick",
+      "title": "No test fails when `isTarget` is removed",
+      "path": "packages/plugins/typeorm/test/query-builder.spec.ts",
+      "line": 294,
+      "body": "On a repository, `update(Member)` works without `isTarget`, because the entity is already known. On a manager, the whole chain is then skipped, and that is the case it is for. Start this line with `manager` instead of `members`, and the test guards it.",
+      "proof": "```sh\n# without `&& !this.isTarget(arg)` in query-builder-reader.ts\npnpm --filter @ts-safeql/plugin-typeorm test --run test/query-builder.spec.ts\n# Tests  28 passed (28)\n# with `manager` in this line: Should have 7 errors but had 6\n```",
+      "rule": "CONTRIBUTING.md",
+      "commentId": 5073893301
+    }
+  ],
+  "resolved": [
+    7,
+    8,
+    9
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 208,
+    "turns": 8,
+    "cost": 1.6096963,
+    "inputTokens": 3005531,
+    "outputTokens": 61263,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
