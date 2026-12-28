@@ -2,7 +2,7 @@
 
 This repository runs the reviewer for the repositories of `ts-safeql` and `Newbie012`. The code is in [review-engine](https://github.com/Newbie012/review-engine): change it there, and read its [AGENTS.md](https://github.com/Newbie012/review-engine/blob/main/engine/AGENTS.md) first.
 
-Here is only what belongs to this home: `app.json`, `settings.json`, `memory/`, `metrics/`, `prepare/`, the app's picture in `avatar/`, and `wrangler.jsonc` with its address. The live app runs on Cloudflare.
+Here is only what belongs to this home: `app.json`, `settings.json`, `memory/`, `metrics/`, the app's picture in `avatar/`, and `wrangler.jsonc` with its address. The live app runs on Cloudflare.
 
 ## Update the reviewer
 
