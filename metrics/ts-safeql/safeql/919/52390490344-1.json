@@ -1,0 +1,80 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 919,
+  "title": "fix(plugin-typeorm): check each query only in the database of its entity",
+  "sha": "1a42a2bfa064e7a2f1b558af6c0b35b70a081612",
+  "engine": "6c63410e85ba4812e3fea40f5ad9764bba292f97",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "diff-review[bot]",
+  "startedAt": "2026-12-28T21:35:30Z",
+  "finishedAt": "2026-12-28T21:42:41.072Z",
+  "openedAt": "2026-12-28T21:35:07Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 2,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "major",
+      "title": "After an edit, queries of one data source are skipped",
+      "path": "packages/plugins/typeorm/src/query-builder-runtime.ts",
+      "line": 77,
+      "body": "With `a.ts` and `b.ts` in one folder, both data sources share a loader. After an entity is edited, reloading `b.ts` drops the files of `a.ts`, so its entities load again as new classes that aren't in `listed`. All its later queries in the file are then skipped, on every lint until ESLint restarts, while `main` still reports them. A loader for each data source, with `dataSourceFile` in the key of `loaders`, fixed it here and all tests of the plugin passed.",
+      "proof": "```ts\n// a.ts lists Member, b.ts lists Team, both in one folder. No table has \"age\".\nconst code = dedent`\n  teams.createQueryBuilder(\"t\").where(\"t.age > 1\").getMany();\n  members.createQueryBuilder(\"m\").where(\"m.age > 2\").getMany();\n`;\n\nexpect(lint(code)).toHaveLength(2);\nfs.appendFileSync(\"team.ts\", \"\\n// edited\");\nexpect(lint(`${code}\\n`)).toHaveLength(2); // 1: only \"column t.age does not exist\"\n```",
+      "rule": "",
+      "commentId": 5079169064
+    },
+    {
+      "number": 2,
+      "severity": "major",
+      "title": "Queries on a built entity are no longer checked",
+      "path": "packages/plugins/typeorm/src/query-builder-runtime.ts",
+      "line": 158,
+      "body": "In a monorepo, the data source can list `src/member.ts` while another package imports `Member` from `dist/member.d.ts`. These are two classes, and the name counts only for built files found by a pattern, so every such query is skipped, also with one data source. `main` reports its wrong columns. The same happens when a built data source lists classes and the query imports the source, so let the name count whenever one of the two files is built and the other isn't.",
+      "proof": "```ts\nit(\"should build a query on the built file of an entity that the data source lists\", () => {\n  writeFile(\"data-source.ts\", DATA_SOURCE);\n  writeFile(\"member.ts\", toEntity(\"Member\"));\n  fs.mkdirSync(path.join(folder, \"dist\"));\n  writeFile(\"dist/member.d.ts\", \"export declare class Member { id: number; }\");\n  writeFile(\"dist/member.js\", BUILT_MEMBER);\n\n  const query = driver.toBuilderSQL(dedent`\n    import type { Repository } from \"typeorm\";\n    import { Member } from \"${path.join(folder, \"dist/member\")}\";\n\n    declare const members: Repository<Member>;\n    members.createQueryBuilder(\"m\").getMany();\n  `);\n\n  expect(query).toEqual({ sql: 'SELECT \"m\".\"id\" AS \"m_id\" FROM \"member\" \"m\"' }); // { skipped: true }\n});\n```",
+      "rule": "",
+      "commentId": 5079169070
+    },
+    {
+      "number": 3,
+      "severity": "moderate",
+      "title": "Built entities with the same name use the wrong database",
+      "path": "packages/plugins/typeorm/src/query-builder-runtime.ts",
+      "line": 163,
+      "body": "When two data sources list built files and each has a `Member`, the name alone matches both. A query on the second one's `Member` is then checked in the first database, and reports `relation \"b_members\" does not exist`. This is the error that the PR is meant to remove.",
+      "proof": "```ts\nit(\"should leave an entity to its data source when another built one has the same name\", () => {\n  writeDataSource(\"/member.js\");\n  writeFile(\"member.js\", BUILT_MEMBER);\n  fs.mkdirSync(path.join(folder, \"second\"));\n  writeFile(\"second/member.ts\", toEntity(\"Member\"));\n\n  const query = driver.toBuilderSQL(dedent`\n    import type { Repository } from \"typeorm\";\n    import { Member } from \"${path.join(folder, \"second/member\")}\";\n\n    declare const members: Repository<Member>;\n    members.createQueryBuilder(\"m\").getMany();\n  `);\n\n  expect(query).toEqual({ skipped: true }); // { sql: 'SELECT \"m\".\"id\" AS \"m_id\" FROM \"member\" \"m\"' }\n});\n```",
+      "rule": "",
+      "commentId": 5079169077
+    },
+    {
+      "number": 4,
+      "severity": "nitpick",
+      "title": "The description leaves out entities written as text",
+      "path": "packages/plugins/typeorm/src/query-builder-runtime.ts",
+      "line": 162,
+      "body": "The description says that a chain is checked only by the data source that lists its entity. An entity written as text never gets to this check: `second.createQueryBuilder().delete().from(\"Team\").execute()` is still checked in the first database, and reports `relation \"Team\" does not exist`. `main` does this too, so naming the exception in the description is enough.",
+      "proof": "",
+      "rule": "",
+      "commentId": 5079169100
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 315,
+    "turns": 23,
+    "cost": 0.8259382999999999,
+    "inputTokens": 1123218,
+    "outputTokens": 24682,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
