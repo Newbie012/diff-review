@@ -16,6 +16,7 @@ One rule per line, with the PR it comes from. The reviewer updates this file, an
 
 - When a PR changes behaviour that `easy-to-get-wrong.md` describes, check that its sentences are still true. When a PR adds or changes a rule there, compare it with "Decided", with the other parts and with the code it names: a "must not" or "never" can miss an exception that is said elsewhere (#5).
 - Read "this repository" and "the copy" in the docs with both kinds of home in mind: one with a copy of the engine, and one that calls the workflows of another repository (#2).
+- A home that calls the workflows of another repository can have no `package.json`, so `pnpm run …` fails there. When a PR changes which files a home needs, or a command in the docs, run each documented command in a folder with only `app.json`, `engine/` and the files that the docs tell the reader to copy (#3).
 
 ## How to try things in a review
 
