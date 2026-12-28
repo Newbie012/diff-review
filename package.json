@@ -3,7 +3,7 @@
   "type": "module",
   "scripts": {
     "engine": "./get-engine.sh",
-    "check": "engine/node_modules/.bin/prettier --check . && engine/node_modules/.bin/wrangler deploy --dry-run",
+    "check": "engine/node_modules/.bin/prettier --check . && engine/node_modules/.bin/tsc -p engine/src/server --noEmit && engine/node_modules/.bin/wrangler deploy --dry-run",
     "deploy": "./get-engine.sh && engine/node_modules/.bin/wrangler deploy",
     "format": "engine/node_modules/.bin/prettier --write .",
     "setup": "node engine/src/setup/index.ts"
