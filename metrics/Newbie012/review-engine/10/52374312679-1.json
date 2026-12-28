@@ -1,0 +1,58 @@
+{
+  "repository": "Newbie012/review-engine",
+  "number": 10,
+  "title": "feat: let the dashboard show the organization's own logo",
+  "sha": "88f0e21f80998d923f8e037ca104a5cda4d5ce9e",
+  "engine": "6c63410e85ba4812e3fea40f5ad9764bba292f97",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-28T20:00:57Z",
+  "finishedAt": "2026-12-28T20:05:16.671Z",
+  "openedAt": "2026-12-28T20:00:33Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "moderate",
+      "title": "A wide PNG logo is squashed into a square",
+      "path": "engine/src/dashboard/components/app-picture.tsx",
+      "line": 9,
+      "body": "Both places that show the logo give it a fixed square size, and the browser stretches a PNG or JPG to fill it. A PNG of 400×100 with a round mark shows a narrow oval on the sign-in page, and the docs don't ask for a square picture. Adding `object-contain` to this `img` fixes it: the mark was round again in the same browser.",
+      "proof": "```sh\n# app.json: \"logo\" is the address of a 400x100 PNG with a red circle in it\nnode engine/src/server/node.ts &\nchromium --headless --window-size=500,400 --screenshot=page.png http://localhost:4310/\n# size of the red circle in page.png: 19 x 75 pixels\n# with object-contain on the img: 18 x 18 pixels\n```",
+      "rule": "",
+      "commentId": 5078277946
+    },
+    {
+      "number": 2,
+      "severity": "nitpick",
+      "title": "No test shows a logo without `rings`",
+      "path": "engine/test/test-driver.ts",
+      "line": 742,
+      "body": "`setLogo` always turns on `rings`, so no test covers a home with its own pictures and a logo. That works today, but when the logo is limited to `rings` in both components, every server and dashboard test still passes. Leave `look` out of `setLogo` and set it in the test, once with `rings` and once without.",
+      "proof": "```sh\n# in app.tsx and app-picture.tsx:\n#   if (logo !== undefined && look === \"rings\") {\nvitest --run --project server --project dashboard\n# Tests  265 passed (265)\n```",
+      "rule": "",
+      "commentId": 5078277958
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 184,
+    "turns": 19,
+    "cost": 0.5028251,
+    "inputTokens": 643739,
+    "outputTokens": 10561,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
