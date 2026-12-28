@@ -1,0 +1,47 @@
+{
+  "repository": "Newbie012/review-engine",
+  "number": 5,
+  "title": "docs: what is easy to get wrong in this code",
+  "sha": "e4ac9ebed8af34461a1ef21f84c8daffe1e63d96",
+  "engine": "e2104067bf2c106bd82f5bb9fc23e1b9fa41da1a",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "diff-review[bot]",
+  "startedAt": "2026-12-28T07:56:02Z",
+  "finishedAt": "2026-12-28T07:58:41.892Z",
+  "openedAt": "2026-12-28T07:55:23Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 4,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "nitpick",
+      "title": "This rule forbids what \"Decided\" allows",
+      "path": "engine/.agents/docs/easy-to-get-wrong.md",
+      "line": 46,
+      "body": "It says the server must never name a closed repository to someone who isn't an admin, also not in free text. But line 13 says that someone who can edit a repository's memory sees all of it, and `server/filter-memories.ts` does that for a repo manager. `AGENTS.md` sends people only to the part about their change, so someone who works on that file can miss the exception and \"fix\" it: add \"except in the memory of a repository they can edit\" here, and tell readers to always read \"Decided\" too.",
+      "proof": "",
+      "rule": "",
+      "commentId": 5071610004
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 67,
+    "turns": 15,
+    "cost": 0.467508,
+    "inputTokens": 513395,
+    "outputTokens": 7708,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
