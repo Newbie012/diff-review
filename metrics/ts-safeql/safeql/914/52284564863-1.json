@@ -1,0 +1,47 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 914,
+  "title": "feat(plugin-typeorm): check query builder chains on a repository",
+  "sha": "cadb36960649215fd93015126365bb34add54ee5",
+  "engine": "531fe40014d2ffb78f1965e6c5a541f7699d9a03",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-28T11:22:52Z",
+  "finishedAt": "2026-12-28T11:24:58.217Z",
+  "openedAt": "2026-12-28T09:44:58Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 21,
+      "severity": "moderate",
+      "title": "A source map next to the entities breaks every check",
+      "path": "packages/plugins/typeorm/src/query-builder-runtime.ts",
+      "line": 82,
+      "body": "With `entities: [__dirname + \"/entity/*\"]`, a `team.js.map` in that folder is loaded as code, and every chain is reported with `Unexpected token ':'`. A `team.d.ts` with `export default Team` does the same for `/entity/*{.ts,.js}`. TypeORM only loads `.js`, `.mjs`, `.cjs`, `.ts`, `.mts` and `.cts` files and skips `.d.ts`: filter the list the same way, and name the file in the error.",
+      "proof": "```ts\nit(\"should skip the files that TypeORM skips\", () => {\n  // data source: entities: [__dirname + \"/entity/*\"]\n  writeFile(\"member.ts\", memberEntity);\n  writeFile(\"entity/team.js\", builtTeamEntity);\n  writeFile(\"entity/team.js.map\", '{\"version\":3,\"file\":\"team.js\",\"sources\":[\"team.ts\"]}');\n\n  expect(buildSql()).toEqual({ sql: 'SELECT \"m\".\"id\" AS \"m_id\" FROM \"member\" \"m\"' });\n  // Error: SafeQL could not load the TypeORM data source \"…/data-source.ts\": Unexpected token ':'\n  // It passed before this push.\n});\n```",
+      "rule": "",
+      "commentId": 5073339983
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 55,
+    "turns": 4,
+    "cost": 2.4208399999999997,
+    "inputTokens": 6415375,
+    "outputTokens": 87711,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
