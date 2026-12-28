@@ -1,0 +1,35 @@
+{
+  "repository": "Newbie012/review-engine",
+  "number": 7,
+  "title": "docs: add the MIT license",
+  "sha": "9b2e1920c47c430ec9bb2b67b0cee4bc567f56b0",
+  "engine": "1393cf6a2565eeaaf0481cf08bcc67ab414ffcc0",
+  "mode": "learn",
+  "status": "done",
+  "trigger": "learn",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-28T09:18:03Z",
+  "finishedAt": "2026-12-28T09:19:13.581Z",
+  "openedAt": "2026-12-28T09:14:05Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": null,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 8,
+    "turns": 3,
+    "cost": 0.2463774,
+    "inputTokens": 283006,
+    "outputTokens": 3977,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
