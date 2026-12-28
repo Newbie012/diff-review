@@ -1,0 +1,49 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 912,
+  "title": "fix(plugin-typeorm): run migrations that import an entity",
+  "sha": "5b0b2d1c4dd46d82c223a73b38139bdd873ed8aa",
+  "engine": "1393cf6a2565eeaaf0481cf08bcc67ab414ffcc0",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-28T09:26:47Z",
+  "finishedAt": "2026-12-28T09:32:54.665Z",
+  "openedAt": "2026-12-28T08:59:32Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 6,
+      "severity": "moderate",
+      "title": "Three fixes can be removed without a failing test",
+      "path": "packages/plugins/typeorm/test/migrate.spec.ts",
+      "line": 109,
+      "body": "`owner.ts` is in the migrations folder, so it is loaded as a migration too and cleared without the new namespace check. The `tsconfig.json` test has `${configDir}` only in `baseUrl` and imports only through the alias, so either `baseUrl` or the absolute `paths` can go. All three are guarded when the helper is outside the migrations folder, the alias is `[\"${configDir}/*\"]`, and the migration also has `import \"member\"`.",
+      "proof": "```sh\n# project-files.ts, one change at a time, then: vitest run test/migrate.spec.ts\n# `return isProjectFile || loaded.has(key)` -> `return loaded.has(key)`\n#   Tests  10 passed (10)\n# `return { baseUrl, paths: … }` -> `return { paths: … }`\n#   Tests  10 passed (10)\n# `return { baseUrl, paths: … }` -> `return { baseUrl }`\n#   Tests  10 passed (10)\n```",
+      "rule": ".agents/skills/create-pr/SKILL.md",
+      "commentId": 5072359319
+    }
+  ],
+  "resolved": [
+    5
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 281,
+    "turns": 10,
+    "cost": 1.4974025000000002,
+    "inputTokens": 3530081,
+    "outputTokens": 47363,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
