@@ -1,0 +1,47 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 915,
+  "title": "fix(plugin-typeorm): load the files of each package on their own",
+  "sha": "db29096bb3310df3a6cdc4e63a4746062fa6ffe3",
+  "engine": "531fe40014d2ffb78f1965e6c5a541f7699d9a03",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "diff-review[bot]",
+  "startedAt": "2026-12-28T10:19:31Z",
+  "finishedAt": "2026-12-28T10:25:49.099Z",
+  "openedAt": "2026-12-28T10:19:07Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 4,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "nitpick",
+      "title": "Each further TypeORM package makes loading migrations slower",
+      "path": "packages/plugins/typeorm/src/project-files.ts",
+      "line": 83,
+      "body": "Every migration file takes out and puts back all files of the other packages, including their copies of TypeORM. With 12 packages of 100 migrations each, the run took 7.5 s, against 3.9 s without putting them back and 3.0 s on `main`. No test needs that step or the early return above it: with both removed, the migration tests still pass and the time per package stays flat, so `others.forEach(([key]) => delete this.cache[key]); return this.loader.require(file, file);` is enough.",
+      "proof": "```ts\nit(\"should not get slower with each package\", async () => {\n  const times: number[] = [];\n\n  // 12 folders, each with a tsconfig.json and 100 migrations that import \"typeorm\"\n  for (const migrationsDir of folders) {\n    const start = performance.now();\n    await plugin.factory({}).migrate?.({ databaseUrl, sql, migrationsDir, projectDir });\n    times.push(Math.round(performance.now() - start));\n  }\n\n  // 697 360 361 380 462 478 470 533 579 651 608 671\n  expect(times[11]).toBeLessThan(times[1]! * 1.3); // expected 671 to be less than 468\n});\n```",
+      "rule": "CONTRIBUTING.md",
+      "commentId": 5072811663
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 302,
+    "turns": 16,
+    "cost": 0.4531896,
+    "inputTokens": 551424,
+    "outputTokens": 14211,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
