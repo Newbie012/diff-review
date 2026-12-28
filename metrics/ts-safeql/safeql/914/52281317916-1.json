@@ -1,0 +1,38 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 914,
+  "title": "feat(plugin-typeorm): check query builder chains on a repository",
+  "sha": "ff850315747ae7c3eb7fea8d14585cc60c852065",
+  "engine": "531fe40014d2ffb78f1965e6c5a541f7699d9a03",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-28T11:03:08Z",
+  "finishedAt": "2026-12-28T11:05:23.263Z",
+  "openedAt": "2026-12-28T09:44:58Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 5,
+  "findings": [],
+  "resolved": [
+    19,
+    20
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 64,
+    "turns": 4,
+    "cost": 2.2568091,
+    "inputTokens": 5686064,
+    "outputTokens": 83343,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
