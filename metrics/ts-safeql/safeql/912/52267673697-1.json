@@ -1,0 +1,35 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 912,
+  "title": "fix(plugin-typeorm): run migrations that import an entity",
+  "sha": "f9ea5907c669f1bd2f93b663a300bc8dcf9221e8",
+  "engine": "531fe40014d2ffb78f1965e6c5a541f7699d9a03",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-28T09:37:21Z",
+  "finishedAt": "2026-12-28T09:40:03.533Z",
+  "openedAt": "2026-12-28T08:59:32Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 5,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 47,
+    "turns": 4,
+    "cost": 1.7818195000000001,
+    "inputTokens": 4754329,
+    "outputTokens": 54338,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
