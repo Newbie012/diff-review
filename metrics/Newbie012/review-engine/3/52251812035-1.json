@@ -1,0 +1,47 @@
+{
+  "repository": "Newbie012/review-engine",
+  "number": 3,
+  "title": "refactor: keep the start on Cloudflare in the engine",
+  "sha": "71e375250b994d679b5a1c4c2596db07c080307f",
+  "engine": "e2104067bf2c106bd82f5bb9fc23e1b9fa41da1a",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "diff-review[bot]",
+  "startedAt": "2026-12-28T07:54:59Z",
+  "finishedAt": "2026-12-28T07:58:08.992Z",
+  "openedAt": "2026-12-28T07:54:35Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "moderate",
+      "title": "The documented deploy fails in a home without the code",
+      "path": "engine/docs/set-up.md",
+      "line": 127,
+      "body": "A home with `app.json`, `engine/` and the copied `wrangler.jsonc` has no `package.json`, so `pnpm run deploy` from the Cloudflare section stops with \"No package.json found\". The description also says that a home needs only a `wrangler.jsonc`. Tell the reader to copy `package.json` too, or to run `engine/node_modules/.bin/wrangler deploy --secrets-file secrets.env` there: a dry run works both ways.",
+      "proof": "```sh\n# home/ has app.json, engine/ (installed) and wrangler.jsonc\ncd home\npnpm run deploy --secrets-file secrets.env\n# [ERR_PNPM_NO_PKG_MANIFEST] No package.json found in home\n```",
+      "rule": "",
+      "commentId": 5071605575
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 117,
+    "turns": 14,
+    "cost": 0.3839133,
+    "inputTokens": 351770,
+    "outputTokens": 7299,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
