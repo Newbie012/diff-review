@@ -20,5 +20,4 @@ Do you disagree, or have a question? Reply to the finding, or write `@diff-revie
 - [settings.json](settings.json): what the dashboard saves
 - [memory/](memory): what it learned from earlier PRs
 - [METRICS.md](METRICS.md): how good the reviews are, and what they cost
-- [prepare/](prepare): how to get each repository ready for its tests
 - [AGENTS.md](AGENTS.md): how to update the reviewer
