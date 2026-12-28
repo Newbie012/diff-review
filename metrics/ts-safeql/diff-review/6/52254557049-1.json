@@ -1,0 +1,37 @@
+{
+  "repository": "ts-safeql/diff-review",
+  "number": 6,
+  "title": "refactor: keep only what belongs to SafeQL",
+  "sha": "0197efb76a2e3493f28299ba82c9e27c6943cc66",
+  "engine": "e2104067bf2c106bd82f5bb9fc23e1b9fa41da1a",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-28T08:13:45Z",
+  "finishedAt": "2026-12-28T08:15:09.351Z",
+  "openedAt": "2026-12-28T08:07:44Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 5,
+  "findings": [],
+  "resolved": [
+    1
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 33,
+    "turns": 5,
+    "cost": 0.4826857,
+    "inputTokens": 729716,
+    "outputTokens": 9127,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
