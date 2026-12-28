@@ -1,0 +1,102 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 917,
+  "title": "feat(plugin-typeorm): check query builder inserts, updates and deletes",
+  "sha": "8a792ee7bb085bc02b680563cc15c8118c587c89",
+  "engine": "531fe40014d2ffb78f1965e6c5a541f7699d9a03",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "diff-review[bot]",
+  "startedAt": "2026-12-28T12:02:30Z",
+  "finishedAt": "2026-12-28T12:10:05.931Z",
+  "openedAt": "2026-12-28T12:02:00Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "moderate",
+      "title": "Valid inserts fail for entities with a generated column",
+      "path": "packages/plugins/typeorm/src/query-builder-runtime.ts",
+      "line": 194,
+      "body": "Rows in a variable get a value for every column, also for one with `asExpression`, such as a `tsvector` for search. PostgreSQL refuses that value, so SafeQL reports an insert that works when TypeORM runs it with only titles. Adding `|| column.asExpression` to this condition fixes it.",
+      "proof": "```ts\n// Article: @Column({ type: \"tsvector\", generatedType: \"STORED\", asExpression: \"to_tsvector('english', title)\" }) search\n{\n  name: \"should accept rows for an entity with a generated column\",\n  options: withConnection(),\n  code: toSource(dedent`\n    declare const articles: Repository<Article>;\n    declare const titles: { title: string }[];\n    articles.createQueryBuilder().insert().values(titles).execute();\n  `), // Invalid Query: cannot insert a non-DEFAULT value into column \"search\"\n},\n```",
+      "rule": "",
+      "commentId": 5073717896
+    },
+    {
+      "number": 2,
+      "severity": "moderate",
+      "title": "A renamed TypeORM operator gives an internal error",
+      "path": "packages/plugins/typeorm/src/query-builder-reader.ts",
+      "line": 129,
+      "body": "With `import { In as AnyOf }`, the plugin looks for a TypeORM function called `AnyOf`, and the chain gets the error \"Function.prototype.apply was called on undefined\". This also hits chains that only read, which had no error before this PR. `this.symbols.findExportName(…, \"typeorm\")` gives the original name.",
+      "proof": "```ts\n{\n  name: \"should accept an operator that is renamed on import\",\n  options: withConnection(),\n  // import { In as AnyOf } from \"typeorm\";\n  code: toSource(`members.createQueryBuilder(\"m\").where({ id: AnyOf(teamIds) }).getMany();`),\n  // Function.prototype.apply was called on undefined, which is a undefined and not a function\n},\n```",
+      "rule": "",
+      "commentId": 5073717908
+    },
+    {
+      "number": 3,
+      "severity": "moderate",
+      "title": "Rows given before `into()` are reported as empty",
+      "path": "packages/plugins/typeorm/src/query-builder-runtime.ts",
+      "line": 190,
+      "body": "`insert().values(rows).into(Member)` is valid, and TypeORM inserts the rows. Here the row is filled when `values()` is read, before the entity is known, so it stays empty and every required column is reported as missing. Fill it after the other calls, or skip the chain when there is no entity yet.",
+      "proof": "```ts\n{\n  name: \"should accept rows before the entity\",\n  options: withConnection(),\n  code: toSource(`dataSource.createQueryBuilder().insert().values(rows).into(Member).execute();`),\n  // Invalid Query: null value in columns \"first_name\", \"team_id\" violates not-null constraint\n},\n```",
+      "rule": "",
+      "commentId": 5073717921
+    },
+    {
+      "number": 4,
+      "severity": "moderate",
+      "title": "A cast on a written row hides a missing column",
+      "path": "packages/plugins/typeorm/src/query-builder-reader.ts",
+      "line": 104,
+      "body": "`values({ firstName: name } as Member)` isn't reported, although the same row without the cast is. `satisfies` and extra parentheses do the same, because `isLiteral` sees the cast and not the row. `isLiteral(this.symbols.unwrap(args[0]))` fixes all three.",
+      "proof": "```ts\n{\n  name: \"should report a missing column in a row with a cast\",\n  options: withConnection(),\n  code: toSource(`members.createQueryBuilder().insert().values({ firstName: name } as Member).execute();`),\n  errors: [{ messageId: \"invalidQuery\" }], // Should have 1 error but had 0\n},\n```",
+      "rule": "",
+      "commentId": 5073717933
+    },
+    {
+      "number": 5,
+      "severity": "nitpick",
+      "title": "Updates with a partial row are skipped without a word",
+      "path": "packages/plugins/typeorm/src/query-builder-reader.ts",
+      "line": 108,
+      "body": "The description says that rows kept in a variable are covered, but `update().set(patch).where(\"age = 1\")` with a `Partial<Member>` isn't checked at all, so the wrong `age` stays hidden. Name this in the description, or check the rest of the chain as an insert does.",
+      "proof": "```ts\n{\n  name: \"should report a wrong condition next to a partial row\",\n  options: withConnection(),\n  code: toSource(dedent`\n    declare const patch: Partial<Member>;\n    members.createQueryBuilder().update().set(patch).where(\"age = 1\").execute();\n  `),\n  errors: [{ messageId: \"invalidQuery\" }], // no error\n},\n```",
+      "rule": "",
+      "commentId": 5073717939
+    },
+    {
+      "number": 6,
+      "severity": "nitpick",
+      "title": "Some new conditions have no test that needs them",
+      "path": "packages/plugins/typeorm/src/query-builder-runtime.ts",
+      "line": 195,
+      "body": "All 78 tests of the plugin pass without `isCreateDate`, `isUpdateDate`, `isVersion` and `column.isInsert` here, and without `values[0] === ast.UNRESOLVED` in the reader. The last one matters for `values({ ...patch, firstName: name })`, so it needs a case. Remove the others, or add the case that needs them.",
+      "proof": "```sh\n# without these five conditions\npnpm --filter @ts-safeql/plugin-typeorm test --run\n# Tests  78 passed (78)\n```",
+      "rule": "CONTRIBUTING.md",
+      "commentId": 5073717943
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 377,
+    "turns": 23,
+    "cost": 0.8797372000000001,
+    "inputTokens": 1190079,
+    "outputTokens": 31947,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
