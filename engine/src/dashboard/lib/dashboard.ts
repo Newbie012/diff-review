@@ -1,15 +1,26 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import type { DashboardData } from "../../server/dashboard-data.ts";
 import { readApp, readDashboard, SignedOutError } from "@/lib/api";
 import { shortenName } from "@/lib/format";
 
 const WHILE_REVIEWING = 10_000;
 const OTHERWISE = 60_000;
 
+async function readNamedDashboard() {
+  const data = await readDashboard();
+  const { repositories, runs, activeRuns } = data;
+  const inRuns = [...runs, ...activeRuns].map(({ repository }) => repository);
+  return { ...data, sharedNames: findSharedNames([...repositories, ...inRuns]) };
+}
+
+function findSharedNames(repositories: string[]): string[] {
+  const names = [...new Set(repositories)].map(shortenName);
+  return names.filter((name, index) => names.indexOf(name) !== index);
+}
+
 export function useDashboardQuery() {
   return useQuery({
     queryKey: ["dashboard"],
-    queryFn: readDashboard,
+    queryFn: readNamedDashboard,
     retry: (count, error) => !(error instanceof SignedOutError) && count < 2,
     refetchInterval: ({ state }) => (state.data?.activeRuns.length ? WHILE_REVIEWING : OTHERWISE),
   });
@@ -29,7 +40,7 @@ export function useApp() {
   return data;
 }
 
-export function useDashboard(): DashboardData {
+export function useDashboard() {
   const { data } = useDashboardQuery();
 
   if (data === undefined) {
@@ -40,14 +51,12 @@ export function useDashboard(): DashboardData {
 }
 
 export function useShortName() {
-  const { repositories, runs } = useDashboard();
-  const all = new Set([...repositories, ...runs.map(({ repository }) => repository)]);
+  const { sharedNames } = useDashboard();
 
   return (name: string): string => {
     const short = shortenName(name);
-    const [repository] = short.split("#");
-    const sameName = [...all].filter((other) => shortenName(other) === repository);
-    return sameName.length > 1 ? name : short;
+    const [repository = short] = short.split("#");
+    return sharedNames.includes(repository) ? name : short;
   };
 }
 
