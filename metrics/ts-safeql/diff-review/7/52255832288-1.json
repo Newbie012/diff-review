@@ -1,0 +1,35 @@
+{
+  "repository": "ts-safeql/diff-review",
+  "number": 7,
+  "title": "refactor: move the home to Newbie012",
+  "sha": "673dfcc03d3b2ee10b533b1a3116ec5b0e2db2fd",
+  "engine": "1393cf6a2565eeaaf0481cf08bcc67ab414ffcc0",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-28T08:22:17Z",
+  "finishedAt": "2026-12-28T08:25:20.550Z",
+  "openedAt": "2026-12-28T08:19:59Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 5,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 119,
+    "turns": 19,
+    "cost": 0.4836441,
+    "inputTokens": 659444,
+    "outputTokens": 8745,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
