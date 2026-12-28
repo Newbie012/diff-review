@@ -1,9 +1,18 @@
 # Agent guidelines
 
-The reviewer itself is in `engine/`. Read [engine/AGENTS.md](engine/AGENTS.md) first: it has the commands, where things are, what breaks easily, and the rules for code and PRs.
+This repository runs the reviewer for SafeQL. The code is in [review-engine](https://github.com/Newbie012/review-engine): change it there, and read its [AGENTS.md](https://github.com/Newbie012/review-engine/blob/main/engine/AGENTS.md) first.
 
-`engine/` and the workflows are the same for every organization, and an update replaces them. The rest belongs to this one: `app.json`, `settings.json`, `memory/`, `metrics/`, `prepare/`, the app's picture in `avatar/`, and `cloudflare.ts` with `wrangler.jsonc`. The live app runs on Cloudflare.
+Here is only what belongs to this organization: `app.json`, `settings.json`, `memory/`, `metrics/`, `prepare/`, the app's picture in `avatar/`, and `cloudflare.ts` with `wrangler.jsonc`. The live app runs on Cloudflare.
+
+## Update the reviewer
+
+1. Read what changed in `review-engine`. Its code gets the secrets of this repository.
+2. Put the new commit in both `review.yml` and `metrics.yml`, in `.github/workflows/`.
+3. Run `pnpm run engine`, which gets that version, and `pnpm check`.
+4. After the merge, reviews use it at once. The server and the dashboard change with `pnpm run deploy`.
+
+## Rules
 
 - Ask before you run `pnpm run deploy` or `pnpm run setup`.
-- A change to a workflow or to `engine/src/review/` works from the merge on, without a deploy.
-- Keep the README short, for busy readers. Details go in `engine/docs/`.
+- This repository is public, and so are its logs.
+- Keep the README short, for busy readers. Details go in `engine/docs/` of `review-engine`.
