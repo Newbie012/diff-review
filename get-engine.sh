@@ -3,9 +3,9 @@ set -eu
 cd "$(dirname "$0")"
 
 source=Newbie012/review-engine
-version=$(sed -nE "s|.*uses: $source/.*@([0-9a-f]{40})\$|\1|p" .github/workflows/*.yml | sort -u)
+version=$(grep -hi "$source/" .github/workflows/*.yml | sed 's/.*@//' | sort -u)
 
-if [ "$(echo "$version" | wc -w)" -ne 1 ]; then
+if ! echo "$version" | tr '\n' ' ' | grep -qxE '[0-9a-f]{40} '; then
   echo "The workflows have to use one version of $source, as a full commit." >&2
   exit 1
 fi
