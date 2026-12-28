@@ -10,11 +10,13 @@
 
 | Month | PRs | Reviews | Too big | Failed | Last score | Findings | Proven | Fixed | Declined | Missed | Right | Found | Minutes | Cost | Cost per PR | Tokens |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 2026-12 | 28 | 64 | 2 | 0 | 4.5 | 78 | 86% | 49 | 4 | 11 | 92% | 82% | 2.4 | $79.76 | $2.85 | 151.38M |
+| 2026-12 | 80 | 167 | 2 | 1 | 4.8 | 173 | 82% | 136 | 6 | 16 | 96% | 89% | 2.4 | $184.54 | $2.31 | 320.72M |
 
 ## By repository
 
 | Repository | PRs | Reviews | Too big | Failed | Last score | Findings | Proven | Fixed | Declined | Missed | Right | Found | Minutes | Cost | Cost per PR | Tokens |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| ts-safeql/pr-reviewer | 16 | 33 | 2 | 0 | 4.3 | 29 | 79% | 9 | 0 | 0 | 100% | 100% | 1.6 | $24.73 | $1.55 | 37.42M |
-| ts-safeql/safeql | 12 | 31 | 0 | 0 | 4.8 | 49 | 90% | 40 | 4 | 11 | 91% | 78% | 3.3 | $55.03 | $4.59 | 113.96M |
+| ts-safeql/pr-reviewer | 56 | 108 | 2 | 1 | 4.7 | 107 | 79% | 80 | 2 | 0 | 98% | 100% | 2.1 | $96.63 | $1.73 | 156.30M |
+| ts-safeql/safeql | 17 | 44 | 0 | 0 | 4.9 | 55 | 89% | 46 | 4 | 14 | 92% | 77% | 3.3 | $72.73 | $4.28 | 139.51M |
+| ts-safeql/diff-review | 5 | 12 | 0 | 0 | 5.0 | 8 | 100% | 7 | 0 | 2 | 100% | 78% | 1.7 | $12.95 | $2.59 | 21.91M |
+| Newbie012/review-engine | 2 | 3 | 0 | 0 | 5.0 | 3 | 33% | 3 | 0 | 0 | 100% | 100% | 1.2 | $2.24 | $1.12 | 3.01M |
