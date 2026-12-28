@@ -1,0 +1,71 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 914,
+  "title": "feat(plugin-typeorm): check query builder chains on a repository",
+  "sha": "9023d4b2a46aceca932af5bc730d8e640515354e",
+  "engine": "531fe40014d2ffb78f1965e6c5a541f7699d9a03",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-28T10:40:56Z",
+  "finishedAt": "2026-12-28T10:44:15.472Z",
+  "openedAt": "2026-12-28T09:44:58Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 16,
+      "severity": "moderate",
+      "title": "An optional condition is treated as always there",
+      "path": "packages/plugins/typeorm/src/query-builder-reader.ts",
+      "line": 167,
+      "body": "With `declare const filter: { nickname?: string }`, `.where(filter)` is checked as if `nickname` is always set. The correct `{ n: string | null }` is then reported and the autofix removes `null`, although no condition is sent when it is missing; `{ ...(isNamed ? { nickname: name } : {}) }` does the same. Leave the chain alone when an object of conditions has an optional property; for parameters it is fine.",
+      "proof": "```ts\nvalid: [\n  {\n    name: \"should accept null when a condition can be missing\",\n    options: withConnection(),\n    code: toSource(dedent`\n      declare const filter: { nickname?: string };\n      members\n        .createQueryBuilder(\"m\")\n        .select(\"m.nickname\", \"n\")\n        .where(filter)\n        .getRawMany<{ n: string | null }>();\n    `),\n    // Should have no errors but had 1:\n    // -   n: string | null;\n    // +   n: string;\n    // No error before this push.\n  },\n],\n```",
+      "rule": "",
+      "commentId": 5072972220
+    },
+    {
+      "number": 17,
+      "severity": "moderate",
+      "title": "A nested object turns off the check",
+      "path": "packages/plugins/typeorm/src/query-builder-reader.ts",
+      "line": 168,
+      "body": "An object inside an object is now replaced by a number, so TypeORM can't build the query and nothing is reported. This hits `orderBy({ \"m.firstName\": { order: \"ASC\", nulls: \"NULLS FIRST\" } })` and a condition on an embedded entity, such as `where({ label: { text: name } })`. Both were checked before this push; read the properties of a nested plain object too.",
+      "proof": "```ts\ninvalid: [\n  {\n    name: \"should report a wrong column next to a sort with nulls\",\n    options: withConnection(),\n    code: toSource(dedent`\n      members\n        .createQueryBuilder(\"m\")\n        .where(\"m.age = 1\")\n        .orderBy({ \"m.firstName\": { order: \"ASC\", nulls: \"NULLS FIRST\" } })\n        .getMany();\n    `),\n    errors: [{ messageId: \"invalidQuery\" }],\n    // Should have 1 error but had 0: []\n    // 1 error before this push.\n  },\n],\n```",
+      "rule": "",
+      "commentId": 5072972234
+    },
+    {
+      "number": 18,
+      "severity": "nitpick",
+      "title": "No test needs the `hasEveryName` check",
+      "path": "packages/plugins/typeorm/src/query-builder-reader.ts",
+      "line": 165,
+      "body": "The new `Record<string, string>` case also passes without it, because such a type has no properties and is left alone for that reason. Only a type with both known and unknown names needs the check, such as `{ name: string; [key: string]: string }`. Add that case or remove the check.",
+      "proof": "```sh\n# const properties = isObject ? this.checker.getPropertiesOfType(type) : [];\npnpm --filter @ts-safeql/plugin-typeorm test --run test/query-builder.spec.ts\n# Tests  19 passed (19)\n```",
+      "rule": "CONTRIBUTING.md",
+      "commentId": 5072972241
+    }
+  ],
+  "resolved": [
+    11
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 110,
+    "turns": 5,
+    "cost": 1.8794712,
+    "inputTokens": 4118986,
+    "outputTokens": 72384,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
