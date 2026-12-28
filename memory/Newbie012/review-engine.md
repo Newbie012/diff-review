@@ -20,6 +20,7 @@ One rule per line, with the PR it comes from. The reviewer updates this file, an
 - `readDashboard` runs for every page and again every minute or less, and already asks GitHub once or more for each repository. When a PR adds data to it, count the requests with 25 repositories on `base/` and on the PR. What only one page shows belongs in a route of its own, like `preparation` (#8).
 - When code takes one error of GitHub for an answer, such as a 404 for "not there", let the fake give another one, such as a 403, and check that a test fails when both count the same (#8).
 - With polling, each comment needs its own 👀 and run, as with the webhook, and only pushes found together may share one. After a change to how the server finds what already started, try two comments on one PR in one poll, a restart, and a start that failed (#9).
+- A picture that a home chooses can have any shape, and the dashboard shows it in a square. Try a wide and a tall PNG in a real browser: an SVG with a `viewBox` keeps its shape and hides the bug (#10).
 
 ## How to try things in a review
 
