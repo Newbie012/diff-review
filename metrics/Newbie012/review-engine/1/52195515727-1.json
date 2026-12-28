@@ -1,0 +1,35 @@
+{
+  "repository": "Newbie012/review-engine",
+  "number": 1,
+  "title": "docs: a home may be public",
+  "sha": "c1c55edc39763d35e31ad2906bd7a5189495fc33",
+  "engine": "7043922661c2cfd09b8dd677106092aafec85823",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "diff-review[bot]",
+  "startedAt": "2026-12-28T00:32:02Z",
+  "finishedAt": "2026-12-28T00:33:27.254Z",
+  "openedAt": "2026-12-28T00:31:29Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 5,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 23,
+    "turns": 11,
+    "cost": 0.1887473,
+    "inputTokens": 201409,
+    "outputTokens": 2588,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
