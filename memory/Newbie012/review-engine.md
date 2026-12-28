@@ -19,11 +19,14 @@ One rule per line, with the PR it comes from. The reviewer updates this file, an
 - A home that calls the workflows of another repository can have no `package.json`, so `pnpm run …` fails there. When a PR changes which files a home needs, or a command in the docs, run each documented command in a folder with only `app.json`, `engine/` and the files that the docs tell the reader to copy (#3).
 - `readDashboard` runs for every page and again every minute or less, and already asks GitHub once or more for each repository. When a PR adds data to it, count the requests with 25 repositories on `base/` and on the PR. What only one page shows belongs in a route of its own, like `preparation` (#8).
 - When code takes one error of GitHub for an answer, such as a 404 for "not there", let the fake give another one, such as a 403, and check that a test fails when both count the same (#8).
+- With polling, each comment needs its own 👀 and run, as with the webhook, and only pushes found together may share one. After a change to how the server finds what already started, try two comments on one PR in one poll, a restart, and a start that failed (#9).
 
 ## How to try things in a review
 
 - `test/` below is in `engine/`, and `server/` in `engine/src/`.
 - `test/server/` runs twice: on Node as `server`, and in Cloudflare's simulator as `cloudflare`. Run both after a change there, the second in a copy in `$TMPDIR`, because the review's sandbox breaks it (~23, ~32).
 - To count requests to GitHub, add a counter to `createGitHubFetch` in a copy of `test/test-driver.ts` (#8).
+- In a test of polling, use `usePolling({ minutesAgo: 1 })` or more. With 0, the event and its run fall in the same second, `hasRun` doesn't find the run in the fake, and a bug stays hidden (#9).
+- For `wrangler dev`, use a copy with a real copy of `node_modules`, not a link to it, and without `build` in `wrangler.jsonc`. With a link it fails on the empty `package.json` of the sandbox (#9).
 - Prove a bug in the dashboard in `test/dashboard/`. For layout or the security policy, build the pages, start `server/node.ts` and open it in `chromium --headless` (~17, ~23, ~42).
 - A review can't build the `Dockerfile`, so follow its steps in a copy of `engine/` (~27, ~34, ~43).
