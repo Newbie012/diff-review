@@ -1,0 +1,47 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 911,
+  "title": "fix(eslint-plugin): report a plugin's error at its query",
+  "sha": "8cbe35e2c06d398aa40cc47ceabf188a8156faa6",
+  "engine": "1393cf6a2565eeaaf0481cf08bcc67ab414ffcc0",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-28T09:01:56Z",
+  "finishedAt": "2026-12-28T09:05:28.515Z",
+  "openedAt": "2026-12-28T08:58:46Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "moderate",
+      "title": "A plugin error on a tagged query still stops ESLint",
+      "path": ".changeset/plugin-query-errors.md",
+      "line": 5,
+      "body": "The release note covers any query a plugin can't read, but only `resolveQuery` is guarded. When `onTarget` or `onExpression` throws on `` sql`SELECT ${id}::int` ``, or `typeCheck` throws on a call that `resolveQuery` accepted, the whole run still ends. Guard those hooks with `runPlugin` too, or limit the note to errors while a plugin resolves a call, such as a query builder chain.",
+      "proof": "```ts\n// failingPlugin: onTarget() { throw new Error(\"tsx is missing\"); }\nruleTester.run(\"tag plugin that fails\", checkSqlRule, {\n  valid: [],\n  invalid: [\n    {\n      name: \"is reported at the query it failed on\",\n      options: withConnection({ ...connections.withTag, plugins: [failingPlugin] }),\n      code: normalizeIndent`\n        declare const id: number;\n        sql\\`SELECT \\${id}::int AS one\\`;\n      `,\n      errors: [{ messageId: \"error\", data: { error: \"tsx is missing\" }, line: 2 }],\n      // Error: tsx is missing\n      // Occurred while linting file.ts:2\n      // The same happens when onExpression throws, or typeCheck on a call\n    },\n  ],\n});\n```",
+      "rule": "",
+      "commentId": 5072125230
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 126,
+    "turns": 20,
+    "cost": 0.5548372,
+    "inputTokens": 932648,
+    "outputTokens": 10520,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
