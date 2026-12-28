@@ -1,0 +1,35 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 911,
+  "title": "fix(eslint-plugin): report a plugin's error at its query",
+  "sha": "cfc31a425df401a3ec1a05fc0ffdb2c542d59392",
+  "engine": "1393cf6a2565eeaaf0481cf08bcc67ab414ffcc0",
+  "mode": "learn",
+  "status": "done",
+  "trigger": "learn",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-28T09:12:00Z",
+  "finishedAt": "2026-12-28T09:15:29.469Z",
+  "openedAt": "2026-12-28T08:58:46Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": null,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 1,
+    "declined": 0,
+    "missed": 2
+  },
+  "usage": {
+    "seconds": 110,
+    "turns": 6,
+    "cost": 0.9625157,
+    "inputTokens": 1932932,
+    "outputTokens": 27974,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
