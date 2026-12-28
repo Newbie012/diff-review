@@ -4,9 +4,9 @@ One rule per line, with the PR it comes from. The reviewer updates this file, an
 
 ## Decided, so don't report
 
-- A query with more versions than `maxQueryVersions` is checked one fragment at a time. An error that only two fragments cause together can be missed (#858).
+- A query with more versions than `maxQueryVersions` is checked one fragment at a time, so an error that two fragments cause together can be missed (#858).
 - When versions of a query differ, the result type is a union, and a looser version replaces a narrower one with the same columns (#849).
-- `int[]` is typed with one dimension, although PostgreSQL allows more in the same column (#817).
+- `int[]` is typed with one dimension, although PostgreSQL allows more (#817).
 - Two conditions with the same text, written inside the query, count as one. An error that two unrelated ones cause together is reported (#846).
 - All public packages are released together, so a new plugin with an older core isn't supported (#810).
 - `any` is the type of a `jsonb` field without a schema (#820).
@@ -17,7 +17,7 @@ One rule per line, with the PR it comes from. The reviewer updates this file, an
 - Too rare to report: SQL text or a column name that looks like a placeholder with a cast (`'$1::text'`), a domain over an array type, and an array of a number domain passed as `string[]` (#895).
 - With Kysely's `PostgresDialect`, an array of a domain or of a composite type is typed as a list, although `node-postgres` returns text. The docs say to set it in `overrides.types` (#896).
 - A single `string` passed where a query needs an array is reported on purpose, although it could hold an array literal such as `"{a}"` (#896).
-- With a plugin, the `transform` of a target that only skips a tag is for the tags it names. Other tags of the plugin don't inherit it. When several targets name the same tag, the first one wins (#897).
+- With a plugin, the `transform` of a target that only skips a tag applies only to the tags it names. When several targets name the same tag, the first one wins (#897).
 - With Slonik, `skipTypeAnnotations` doesn't turn off the Zod schema check of `sql.type`. Only report it when a text promises that (#897).
 - When a plugin runs the migrations, each ESLint process builds the shadow database again, and two at once can break each other. The docs say to give each its own `databaseName`. Two projects with one name but different `connectionUrl`s also clash (#899).
 - Too rare to report about a migrations folder: an empty one that is removed, an unreadable file that isn't `.sql`, or a file changed and changed back between two reads (#899).
@@ -30,28 +30,29 @@ One rule per line, with the PR it comes from. The reviewer updates this file, an
 ## Worth checking
 
 - A change to how result types are compared must still apply `transform`, and reject a type without `[]` (#858).
-- Work that every query pays for shows in the PR's benchmark comment. Over about 15% is real (#858).
+- In the PR's benchmark comment, over about 15% is real (#858).
 - Code that asks TypeScript whether a value can be null gives another answer without `strictNullChecks`. Try a nullable column in the type argument, without `strict` (#867, #901).
 - PostgreSQL nests block comments (#858).
 - PostgreSQL describes a parameter that is compared with a domain by its base type, so an override or a check on the domain can be skipped (#895).
 - A change that reads `overrides.types` must work for a plain type, `jsonb`, an array (`_uuid`), an enum and a domain, both for values passed in and for results (#895).
 - A change that accepts more must still refuse what an override forbids. Compare the errors with `base/` (#895, #896).
 - The `parameter` of an override is also matched with the TypeScript type of every value passed in, to pick its cast. A new default can catch unrelated values, so try `string`, `string[]` and `string[][]` on a plain `text[]` column (#896).
-- Compare a written list of PostgreSQL types with `pg_type` and with what the driver returns. Domains, composite and `reg*` types are easily left out (#896).
+- Compare a written list of PostgreSQL types with `pg_type` and what the driver returns. Try domains, composite and `reg*` types (#896).
 - A change to `targets` must work for a tag that a target names, a tag of the plugin that none names (`tx`), and the project's own `sql` function. Try a right and a wrong type, and no target, one and two (#897).
 - A plugin brings its own default targets, such as `sql` with `{type}[]`. Merging them with the user's targets can check a query twice or undo a skip, so also try a target for `sql` itself, `@(sql|tx)` and `*`, and a short one without a `transform` (#897).
-- A change to the shadow database must work with `.sql` migrations and with a plugin's, with `eslint --concurrency 3` and with two ESLint processes up to a second apart (#899).
+- A change to the shadow database must work with `.sql` migrations and a plugin's, `eslint --concurrency 3` and two ESLint processes up to a second apart (#899).
 - A statement that waits for a lock also falls under `statement_timeout` and `lock_timeout`. Try `?statement_timeout=1000` in `connectionUrl` (#899).
 - A plugin that runs a library's migrations must read what its CLI and loader accept: `module.exports = class`, an array in an `index` file, subfolders. An empty folder and one with only `.sql` files must keep working (#904).
 - Run each migration with the library itself too, and compare: SQL in capitals or outside `up`, an extension the library adds, its own `CREATE EXTENSION`, `CREATE INDEX CONCURRENTLY`, and a new enum value used at once. Without a transaction, let the second statement fail and try again (#904).
 - A `private` package must stay out of the `fixed` group in `.changeset/config.json`. Otherwise `scripts/github-release.ts` skips all releases (#900).
 - When a plugin finds calls by a method's name, try every class of the library that has it. Its type argument can differ there, so run `tsc` on the autofix (#900).
-- Apply the autofix and lint again: a correct type must not be reported with a fix that writes the same text (#901).
+- Apply the autofix and lint again: it must not report the text it wrote (#901).
 - A change to how an annotation is read must work for a target whose `transform` names a type (`[{type}[], Meta]`), a generic type (`Page<{type}>`) and a rest part, each written in place, in an alias, with named parts and in another column order. Try the `transform` of a target and of a plugin (#901, #903).
 - What is read from one target must not change another. Try two, where the `transform` of one names the row type of the other (#901).
-- A placeholder type such as `any` matches everything, so a wrong type can pass. Try a query without `RETURNING` with typed rows (#901).
+- A placeholder type such as `any` hides a wrong type. Try a query without `RETURNING` with typed rows (#901).
 - An override with a `return` also wins over the JSON Schema of a column, so a plugin's default for `jsonb` must leave it out. One in `overrides.types` must also win after an operator on that column (#902, #907).
 - When an expression that was `any` gets a type, a wrong `| null` shows for the first time. Try `t`, `t.*` and a missing row of a `LEFT JOIN` as its operand (#907).
+- A change that drops `| null` needs a case for each guard that keeps it. Take each out, and try a key that only one `CASE` branch has, and a nested object that is null after a `LEFT JOIN` (#909).
 - A JSON Schema without `"additionalProperties": false` allows keys that the type doesn't show. In a merge, try such a column on each side, with a required and an optional key on the other (`profile || theme`). A schema without `properties` is `any`, so it tests nothing (#907).
 - What SafeQL checks as the sent query must be what the driver sends. `pg` sends a plain `$1`, so `date_trunc('day', $1)` with a `Date` fails and `SELECT $1` with a `boolean` returns text. Also try a fixed text, a value used twice and a skipped `$1` (#902, #903).
 - A check of values must treat `string | undefined` like `string | null`, look at each member of a union (`string | (() => string)`), and know a variable typed `null` like a written `null` (#902, #903).
