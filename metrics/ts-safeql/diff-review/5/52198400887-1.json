@@ -1,0 +1,35 @@
+{
+  "repository": "ts-safeql/diff-review",
+  "number": 5,
+  "title": "feat: load the reviewer from review-engine",
+  "sha": "d88a4bd90264f6b2a690c2cfbae387dcb3aec8c4",
+  "engine": "e2104067bf2c106bd82f5bb9fc23e1b9fa41da1a",
+  "mode": "learn",
+  "status": "done",
+  "trigger": "learn",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-28T00:55:36Z",
+  "finishedAt": "2026-12-28T00:57:16.338Z",
+  "openedAt": "2026-12-28T00:45:57Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": null,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 1,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 40,
+    "turns": 3,
+    "cost": 0.8607326,
+    "inputTokens": 1754937,
+    "outputTokens": 22706,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
