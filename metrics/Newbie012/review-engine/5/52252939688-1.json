@@ -1,0 +1,35 @@
+{
+  "repository": "Newbie012/review-engine",
+  "number": 5,
+  "title": "docs: what is easy to get wrong in this code",
+  "sha": "d2b76af9f974d5f3429d63ce0196180f4fc24d71",
+  "engine": "e2104067bf2c106bd82f5bb9fc23e1b9fa41da1a",
+  "mode": "learn",
+  "status": "done",
+  "trigger": "learn",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-28T08:02:55Z",
+  "finishedAt": "2026-12-28T08:04:22.112Z",
+  "openedAt": "2026-12-28T07:55:23Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": null,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 1,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 21,
+    "turns": 4,
+    "cost": 0.6053030999999999,
+    "inputTokens": 1059007,
+    "outputTokens": 11486,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
