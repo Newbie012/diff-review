@@ -1,0 +1,38 @@
+{
+  "repository": "Newbie012/review-engine",
+  "number": 9,
+  "title": "feat: add polling for servers that GitHub can't reach",
+  "sha": "d6790a1165a7edc6a91d9fc640fce1d0fe7dcfce",
+  "engine": "531fe40014d2ffb78f1965e6c5a541f7699d9a03",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-28T17:21:25Z",
+  "finishedAt": "2026-12-28T17:24:37.699Z",
+  "openedAt": "2026-12-28T17:07:22Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 5,
+  "findings": [],
+  "resolved": [
+    1,
+    3
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 103,
+    "turns": 6,
+    "cost": 1.1214237,
+    "inputTokens": 2013139,
+    "outputTokens": 29450,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
