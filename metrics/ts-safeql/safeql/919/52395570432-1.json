@@ -1,0 +1,35 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 919,
+  "title": "fix(plugin-typeorm): check each query only in the database of its entity",
+  "sha": "382fe399b9b21e5b84c1e91585865d46eef11045",
+  "engine": "6c63410e85ba4812e3fea40f5ad9764bba292f97",
+  "mode": "learn",
+  "status": "done",
+  "trigger": "learn",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-28T22:06:54Z",
+  "finishedAt": "2026-12-28T22:11:03.243Z",
+  "openedAt": "2026-12-28T21:35:07Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": null,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 5,
+    "declined": 0,
+    "missed": 1
+  },
+  "usage": {
+    "seconds": 130,
+    "turns": 7,
+    "cost": 1.7546491999999998,
+    "inputTokens": 3756196,
+    "outputTokens": 60697,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
