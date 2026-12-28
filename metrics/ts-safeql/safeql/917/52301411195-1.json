@@ -1,0 +1,35 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 917,
+  "title": "feat(plugin-typeorm): check query builder inserts, updates and deletes",
+  "sha": "7a54db9dd714e1513ca845591f070272bd1d5d9a",
+  "engine": "531fe40014d2ffb78f1965e6c5a541f7699d9a03",
+  "mode": "learn",
+  "status": "done",
+  "trigger": "learn",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-28T13:07:58Z",
+  "finishedAt": "2026-12-28T13:10:43.294Z",
+  "openedAt": "2026-12-28T12:02:00Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": null,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 14,
+    "declined": 0,
+    "missed": 2
+  },
+  "usage": {
+    "seconds": 90,
+    "turns": 6,
+    "cost": 2.4784087,
+    "inputTokens": 5775605,
+    "outputTokens": 95022,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
