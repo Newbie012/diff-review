@@ -1,0 +1,35 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 905,
+  "title": "feat(plugin-typeorm): publish the TypeORM plugin",
+  "sha": "2db311df78e4ee9481f60a61d05c18bb25b4bfd3",
+  "engine": "6c63410e85ba4812e3fea40f5ad9764bba292f97",
+  "mode": "learn",
+  "status": "done",
+  "trigger": "learn",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-28T22:56:50Z",
+  "finishedAt": "2026-12-28T22:59:38.854Z",
+  "openedAt": "2026-12-27T05:22:39Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": null,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 4,
+    "declined": 0,
+    "missed": 3
+  },
+  "usage": {
+    "seconds": 93,
+    "turns": 7,
+    "cost": 2.0361344000000003,
+    "inputTokens": 4153968,
+    "outputTokens": 43516,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
