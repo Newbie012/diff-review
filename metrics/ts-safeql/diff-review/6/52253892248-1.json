@@ -1,0 +1,47 @@
+{
+  "repository": "ts-safeql/diff-review",
+  "number": 6,
+  "title": "refactor: keep only what belongs to SafeQL",
+  "sha": "ba032252c93222687c9871f480d22f4edf4d186b",
+  "engine": "e2104067bf2c106bd82f5bb9fc23e1b9fa41da1a",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-28T08:09:24Z",
+  "finishedAt": "2026-12-28T08:12:50.792Z",
+  "openedAt": "2026-12-28T08:07:44Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "moderate",
+      "title": "A broken `app.json` now passes `pnpm check` and CI",
+      "path": "package.json",
+      "line": 6,
+      "body": "The removed `tsc` step also compared `app.json` with the type that the server needs. With `admins` misspelled as `admin`, or without `site`, the check failed before and now passes, and the server then breaks on `appInfo.admins.includes`. Put `engine/node_modules/.bin/tsc -p engine/src/server` back in `check`: it passes today and catches both.",
+      "proof": "```sh\nsed -i 's/\"admins\"/\"admin\"/' app.json\npnpm check\n# base: exit 2, cloudflare.ts(4,29): error TS2741: Property 'admins' is missing in type ...\n# PR:   exit 0, \"--dry-run: exiting now.\"\n```",
+      "rule": "",
+      "commentId": 5071710203
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 133,
+    "turns": 15,
+    "cost": 0.3947137,
+    "inputTokens": 444755,
+    "outputTokens": 7203,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
