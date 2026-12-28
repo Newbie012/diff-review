@@ -1,0 +1,72 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 917,
+  "title": "feat(plugin-typeorm): check query builder inserts, updates and deletes",
+  "sha": "18822f6b0fe6b8e46f7b5bfd3898d8ad472a0480",
+  "engine": "531fe40014d2ffb78f1965e6c5a541f7699d9a03",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-28T12:39:27Z",
+  "finishedAt": "2026-12-28T12:44:36.915Z",
+  "openedAt": "2026-12-28T12:02:00Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 2,
+  "findings": [
+    {
+      "number": 12,
+      "severity": "major",
+      "title": "A related entity counts as missing next to its id column",
+      "path": "packages/plugins/typeorm/src/query-builder-runtime.ts",
+      "line": 204,
+      "body": "Many entities have both `authorId` and `author` on the column `author_id`. For `values({ title: name, author: team })`, the `author` stays a plain number, in which TypeORM finds no id, so SafeQL reports `author_id` as missing. The insert works when it runs and had no error before this push, so give the join columns of such a relation a value here too.",
+      "proof": "```ts\n// Post: @Column() authorId; @ManyToOne(() => Team) @JoinColumn({ name: \"author_id\" }) author\n{\n  name: \"should accept a related entity that also has an id column\",\n  options: withConnection(),\n  code: toSource(dedent`\n    declare const posts: Repository<Post>;\n    posts.createQueryBuilder().insert().values({ title: name, author: team }).execute();\n  `), // Invalid Query: null value in column \"author_id\" violates not-null constraint\n},\n```",
+      "rule": "",
+      "commentId": 5074006818
+    },
+    {
+      "number": 13,
+      "severity": "moderate",
+      "title": "A relation inside an embedded object counts as missing",
+      "path": "packages/plugins/typeorm/src/query-builder-runtime.ts",
+      "line": 215,
+      "body": "`columnsFromTree` doesn't have the join column of a relation inside the embedded class. In `values({ zone })`, where `Zone` has a `team`, `team_id` is then reported as missing. TypeORM inserts this row, and it had no error before this push.",
+      "proof": "```ts\n// Hall: @Column(() => Zone) zone. Zone: zone, @ManyToOne(() => Team) @JoinColumn({ name: \"team_id\" }) team\n{\n  name: \"should accept an embedded object with a relation\",\n  options: withConnection(),\n  code: toSource(dedent`\n    declare const halls: Repository<Hall>;\n    declare const zone: Zone;\n    halls.createQueryBuilder().insert().values({ zone }).execute();\n  `), // Invalid Query: null value in column \"team_id\" violates not-null constraint\n},\n```",
+      "rule": "",
+      "commentId": 5074006831
+    },
+    {
+      "number": 14,
+      "severity": "nitpick",
+      "title": "No test fails when embedded objects are skipped",
+      "path": "packages/plugins/typeorm/src/query-builder-runtime.ts",
+      "line": 214,
+      "body": "Without this line, TypeORM can't build the query, so the chain isn't checked at all. The new cases still pass, because they only expect no error. A wrong condition after `places.createQueryBuilder().update().set({ address })` in the list of reported chains guards it.",
+      "proof": "```sh\n# without `Reflect.set(owner, propertyName, {});`\npnpm --filter @ts-safeql/plugin-typeorm test --run test/query-builder.spec.ts\n# Tests  28 passed (28)\n# with `.update().set({ address }).where(\"age > 18\")` added: Should have 8 errors but had 7\n```",
+      "rule": "CONTRIBUTING.md",
+      "commentId": 5074006846
+    }
+  ],
+  "resolved": [
+    10,
+    11
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 223,
+    "turns": 6,
+    "cost": 1.9321282,
+    "inputTokens": 3843244,
+    "outputTokens": 75461,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
