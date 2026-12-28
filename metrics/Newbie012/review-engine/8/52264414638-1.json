@@ -1,0 +1,58 @@
+{
+  "repository": "Newbie012/review-engine",
+  "number": 8,
+  "title": "feat: let each repository keep the steps that prepare it",
+  "sha": "ce864528a0150581b1c10f68e96c5892cc477630",
+  "engine": "1393cf6a2565eeaaf0481cf08bcc67ab414ffcc0",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "diff-review[bot]",
+  "startedAt": "2026-12-28T09:17:32Z",
+  "finishedAt": "2026-12-28T09:22:31.089Z",
+  "openedAt": "2026-12-28T09:17:09Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "moderate",
+      "title": "The dashboard can stop opening with about 22 repositories",
+      "path": "engine/src/server/insider.ts",
+      "line": 85,
+      "body": "Each load now asks GitHub once more for every repository that the person manages, on every page, while only the settings page shows the answer. For an admin with 25 repositories that is 56 requests instead of 31, and Cloudflare's free plan stops a Worker after 50, so the whole dashboard fails there (the limit is from memory, not tried on Cloudflare). Ask for the file of many repositories in one GraphQL query per account, or only for the repository whose settings are open.",
+      "proof": "```ts\n// `calls` counts the requests that reach the fake GitHub\nit(\"should stay under 50 requests with 25 repositories\", async ({ driver }) => {\n  for (let i = 2; i < 25; i++) driver.createRepository({ name: `acme/r${i}` });\n  await driver.signIn({ person: driver.admin });\n  calls = 0;\n  await driver.readDashboard();\n  expect(calls).toBeLessThanOrEqual(50); // 56, and 31 on main\n});\n```",
+      "rule": "",
+      "commentId": 5072269800
+    },
+    {
+      "number": 2,
+      "severity": "nitpick",
+      "title": "No test sees when a GitHub error counts as \"no steps\"",
+      "path": "engine/src/server/is-prepared.ts",
+      "line": 11,
+      "body": "Only a 404 should mean that the steps are missing. Without the check of the status, a 403 would tell a manager to add steps that are already there, and all server and dashboard tests still pass. A test where GitHub refuses to show the file would guard it.",
+      "proof": "```sh\n# is-prepared.ts: if (error instanceof RequestError) { return false; }\npnpm -C engine vitest --run --project server --project dashboard\n# Tests  234 passed (234)\n```",
+      "rule": "",
+      "commentId": 5072269809
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 234,
+    "turns": 23,
+    "cost": 0.6068792000000001,
+    "inputTokens": 914209,
+    "outputTokens": 12703,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
