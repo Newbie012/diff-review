@@ -1,0 +1,35 @@
+{
+  "repository": "Newbie012/review-engine",
+  "number": 2,
+  "title": "feat: let a home use the workflows of another repository",
+  "sha": "22f2faec721cf858e1364854e4335743b4cce0bd",
+  "engine": "7043922661c2cfd09b8dd677106092aafec85823",
+  "mode": "learn",
+  "status": "done",
+  "trigger": "learn",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-28T00:45:33Z",
+  "finishedAt": "2026-12-28T00:47:50.664Z",
+  "openedAt": "2026-12-28T00:36:06Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": null,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 3,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 49,
+    "turns": 4,
+    "cost": 0.6614577,
+    "inputTokens": 882613,
+    "outputTokens": 19694,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
