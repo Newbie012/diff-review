@@ -1,0 +1,69 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 916,
+  "title": "feat(plugin-typeorm): check query builder chains wherever they start",
+  "sha": "91cf237c9744a0583d85e98d4a17a1773477463a",
+  "engine": "531fe40014d2ffb78f1965e6c5a541f7699d9a03",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-28T11:46:46Z",
+  "finishedAt": "2026-12-28T11:51:47.290Z",
+  "openedAt": "2026-12-28T11:38:58Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "moderate",
+      "title": "A chain on one of two repositories crashes the check",
+      "path": "packages/plugins/typeorm/src/query-builder-reader.ts",
+      "line": 60,
+      "body": "For `(isNamed ? members : teams).createQueryBuilder(\"r\")`, the builder's type is a union, which has no type arguments, so `type` is undefined here. The correct query is then reported with `Cannot read properties of undefined (reading 'getSymbol')`, while `main` skips it. `type && this.findEntity(type)` skips it again.",
+      "proof": "```ts\n{\n  name: \"should leave a chain on one of two repositories\",\n  options: withConnection(),\n  code: toSource(dedent`\n    declare const teams: Repository<Team>;\n    (isNamed ? members : teams).createQueryBuilder(\"r\").where(\"r.id = 1\").getMany();\n  `), // Should have no errors but had 1: \"Cannot read properties of undefined (reading 'getSymbol')\"\n},\n```",
+      "rule": "",
+      "commentId": 5073565391
+    },
+    {
+      "number": 2,
+      "severity": "moderate",
+      "title": "A correct query that names its entity gets an error",
+      "path": "packages/plugins/typeorm/src/query-builder-runtime.ts",
+      "line": 87,
+      "body": "A chain on a data source or manager can run before any entity's metadata is built, so TypeORM takes `\"Member\"` for a table name. `dataSource.createQueryBuilder().select(\"m.id\", \"id\").from(\"Member\", \"m\").getRawMany()` then reports `relation \"Member\" does not exist`, unless an earlier chain used the class. Building the metadata of all listed entities before the chain, when there is none yet, fixes it.",
+      "proof": "```ts\nit(\"should find an entity by name\", () => {\n  writeFile(\"data-source.ts\", DATA_SOURCE);\n  writeFile(\"member.ts\", toEntity(\"Member\", \"member_id\"));\n\n  const query = driver.toBuilderSQL(dedent`\n    import type { DataSource } from \"typeorm\";\n    declare const dataSource: DataSource;\n    dataSource.createQueryBuilder().select(\"m.id\", \"id\").from(\"Member\", \"m\").getRawMany();\n  `);\n\n  expect(query).toEqual({ sql: 'SELECT \"m\".\"member_id\" AS \"id\" FROM \"member\" \"m\"' });\n  // sql: 'SELECT m.id AS \"id\" FROM \"Member\" \"m\"'\n});\n```",
+      "rule": "",
+      "commentId": 5073565401
+    },
+    {
+      "number": 3,
+      "severity": "nitpick",
+      "title": "No test covers a data source dropped by another package",
+      "path": "packages/plugins/typeorm/src/query-builder-runtime.ts",
+      "line": 45,
+      "body": "The tests still pass without this condition, but it is needed. When two packages have their own `tsconfig.json`, checking the second drops the files of the first, and without this line a later edit of the first data source goes unnoticed. A test that checks package A, then B, then edits A's naming strategy covers it.",
+      "proof": "```sh\nsed -i 's/!loaded.includes(this.dataSourceFile)/false/' src/query-builder-runtime.ts\nnpx vitest run test/query-builder.spec.ts test/query-builder-files.spec.ts\n# Tests  31 passed (31)\n```",
+      "rule": "CONTRIBUTING.md",
+      "commentId": 5073565407
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 193,
+    "turns": 8,
+    "cost": 1.1131375,
+    "inputTokens": 1868127,
+    "outputTokens": 36540,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
