@@ -1,0 +1,35 @@
+{
+  "repository": "ts-safeql/diff-review",
+  "number": 3,
+  "title": "feat: review the repositories of other accounts too",
+  "sha": "fb76f2272d6eb506e3107490b8e69420855326e3",
+  "engine": "d24c972e83d4b34abe0afd03b352aa9bbb52910a",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-28T00:19:52Z",
+  "finishedAt": "2026-12-28T00:22:12.171Z",
+  "openedAt": "2026-12-27T23:56:13Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 5,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 42,
+    "turns": 5,
+    "cost": 1.1175445000000002,
+    "inputTokens": 2301612,
+    "outputTokens": 18694,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
