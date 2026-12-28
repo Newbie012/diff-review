@@ -1,0 +1,69 @@
+{
+  "repository": "Newbie012/review-engine",
+  "number": 2,
+  "title": "feat: let a home use the workflows of another repository",
+  "sha": "c5998ca9e32f11c69f9b0edab512f0f424628a91",
+  "engine": "7043922661c2cfd09b8dd677106092aafec85823",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-28T00:36:37Z",
+  "finishedAt": "2026-12-28T00:40:34.415Z",
+  "openedAt": "2026-12-28T00:36:06Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "moderate",
+      "title": "Metrics are never saved when the home has an engine copy",
+      "path": ".github/workflows/metrics.yml",
+      "line": 33,
+      "body": "When `engine/` is committed in the home, replacing it leaves unstaged changes, and the later `git pull --rebase` refuses to run. This happens even with the same version, because the new copy only has `engine/src/`, so `METRICS.md` is never pushed. `git pull --rebase --autostash` fixes it.",
+      "proof": "```sh\n# a home with engine/ committed, after the step that replaces it\nnode engine/src/metrics-report/index.ts\ngit add METRICS.md\ngit commit -m \"Update the metrics\"\ngit pull --rebase\n# error: cannot pull with rebase: You have unstaged changes.\n# exit code 128, so git push never runs\n```",
+      "rule": "",
+      "commentId": 5069343798
+    },
+    {
+      "number": 2,
+      "severity": "nitpick",
+      "title": "Older sentences in the docs are untrue for such a home",
+      "path": "engine/docs/set-up.md",
+      "line": 92,
+      "body": "`set-up.md` still says that each organization has its own copy of this repository, and that without `pictures` the rings load from \"this repository\", which everyone who reads the PRs must be able to open. For this home they load from the engine's repository. `engine/AGENTS.md` also says that each review workflow has one `sparse-checkout` list, but a new file now has to go in two, or it's missing in one kind of home.",
+      "proof": "",
+      "rule": "",
+      "commentId": 5069343800
+    },
+    {
+      "number": 3,
+      "severity": "nitpick",
+      "title": "The guide leaves out the schedule for the metrics",
+      "path": "engine/docs/set-up.md",
+      "line": 127,
+      "body": "\"In the same way\" points to an example that only has `workflow_dispatch`, and the schedule in the called workflow doesn't start runs in the home. Someone who writes `metrics.yml` from it gets no daily `METRICS.md`, which the guide promises. Say that it also needs `schedule: [{ cron: \"0 5 * * *\" }]`.",
+      "proof": "",
+      "rule": "",
+      "commentId": 5069343803
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 152,
+    "turns": 23,
+    "cost": 0.5136773,
+    "inputTokens": 556251,
+    "outputTokens": 12803,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
