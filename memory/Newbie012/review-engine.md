@@ -17,10 +17,13 @@ One rule per line, with the PR it comes from. The reviewer updates this file, an
 - When a PR changes behaviour that `easy-to-get-wrong.md` describes, check that its sentences are still true. When a PR adds or changes a rule there, compare it with "Decided", with the other parts and with the code it names: a "must not" or "never" can miss an exception that is said elsewhere (#5).
 - Read "this repository" and "the copy" in the docs with both kinds of home in mind: one with a copy of the engine, and one that calls the workflows of another repository (#2).
 - A home that calls the workflows of another repository can have no `package.json`, so `pnpm run …` fails there. When a PR changes which files a home needs, or a command in the docs, run each documented command in a folder with only `app.json`, `engine/` and the files that the docs tell the reader to copy (#3).
+- `readDashboard` runs for every page and again every minute or less, and already asks GitHub once or more for each repository. When a PR adds data to it, count the requests with 25 repositories on `base/` and on the PR. What only one page shows belongs in a route of its own, like `preparation` (#8).
+- When code takes one error of GitHub for an answer, such as a 404 for "not there", let the fake give another one, such as a 403, and check that a test fails when both count the same (#8).
 
 ## How to try things in a review
 
 - `test/` below is in `engine/`, and `server/` in `engine/src/`.
 - `test/server/` runs twice: on Node as `server`, and in Cloudflare's simulator as `cloudflare`. Run both after a change there, the second in a copy in `$TMPDIR`, because the review's sandbox breaks it (~23, ~32).
+- To count requests to GitHub, add a counter to `createGitHubFetch` in a copy of `test/test-driver.ts` (#8).
 - Prove a bug in the dashboard in `test/dashboard/`. For layout or the security policy, build the pages, start `server/node.ts` and open it in `chromium --headless` (~17, ~23, ~42).
 - A review can't build the `Dockerfile`, so follow its steps in a copy of `engine/` (~27, ~34, ~43).
