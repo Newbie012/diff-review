@@ -1,0 +1,35 @@
+{
+  "repository": "Newbie012/review-engine",
+  "number": 8,
+  "title": "feat: let each repository keep the steps that prepare it",
+  "sha": "b6da560cfc45c2bb936a4ce4dd50bf75bbfb0624",
+  "engine": "1393cf6a2565eeaaf0481cf08bcc67ab414ffcc0",
+  "mode": "learn",
+  "status": "done",
+  "trigger": "learn",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-28T09:30:16Z",
+  "finishedAt": "2026-12-28T09:32:24.147Z",
+  "openedAt": "2026-12-28T09:17:09Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": null,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 2,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 18,
+    "turns": 3,
+    "cost": 0.8480009000000001,
+    "inputTokens": 1590074,
+    "outputTokens": 18254,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
