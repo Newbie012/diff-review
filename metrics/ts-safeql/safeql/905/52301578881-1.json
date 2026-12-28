@@ -1,0 +1,47 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 905,
+  "title": "feat(plugin-typeorm): publish the TypeORM plugin",
+  "sha": "9304d0437bf0688d9ec1f454046a0bbd3123c10b",
+  "engine": "531fe40014d2ffb78f1965e6c5a541f7699d9a03",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-28T13:08:59Z",
+  "finishedAt": "2026-12-28T13:14:01.164Z",
+  "openedAt": "2026-12-27T05:22:39Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 4,
+  "findings": [
+    {
+      "number": 4,
+      "severity": "nitpick",
+      "title": "Docs don't say query builder values aren't checked",
+      "path": "docs/compatibility/typeorm.md",
+      "line": 94,
+      "body": "With `name` a string, `where(\"m.id = :id\", { id: name })` gives no error, while the same value in `query()` is reported as `operator does not exist: integer = text`. Neither this list nor \"What isn't checked\" says so, so a reader can think the values are covered. Add a line such as: \"The type of the values, such as `{ id: name }`. SafeQL checks the rest of the query.\"",
+      "proof": "```ts\nruleTester.run(\"check-sql\", rules[\"check-sql\"], {\n  valid: [],\n  invalid: [\n    {\n      name: \"should report a wrong value in query()\",\n      options: withConnection(),\n      code: toSource(`dataSource.query(\"SELECT id FROM members WHERE id = $1\", [name]);`),\n      errors: [{ messageId: \"invalidQuery\" }], // passes\n    },\n    {\n      name: \"should report a wrong value in a query builder chain\",\n      options: withConnection(),\n      code: toSource(`members.createQueryBuilder(\"m\").where(\"m.id = :id\", { id: name }).getMany();`),\n      errors: [{ messageId: \"invalidQuery\" }], // Should have 1 error but had 0: []\n    },\n  ],\n});\n```",
+      "rule": "",
+      "commentId": 5074271195
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 219,
+    "turns": 37,
+    "cost": 0.7626873000000001,
+    "inputTokens": 1573816,
+    "outputTokens": 17002,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
