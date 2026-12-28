@@ -2,7 +2,7 @@
 
 This repository runs the reviewer for SafeQL. The code is in [review-engine](https://github.com/Newbie012/review-engine): change it there, and read its [AGENTS.md](https://github.com/Newbie012/review-engine/blob/main/engine/AGENTS.md) first.
 
-Here is only what belongs to this organization: `app.json`, `settings.json`, `memory/`, `metrics/`, `prepare/`, the app's picture in `avatar/`, and `cloudflare.ts` with `wrangler.jsonc`. The live app runs on Cloudflare.
+Here is only what belongs to this organization: `app.json`, `settings.json`, `memory/`, `metrics/`, `prepare/`, the app's picture in `avatar/`, and `wrangler.jsonc` with its address. The live app runs on Cloudflare.
 
 ## Update the reviewer
 
@@ -15,4 +15,5 @@ Here is only what belongs to this organization: `app.json`, `settings.json`, `me
 
 - Ask before you run `pnpm run deploy` or `pnpm run setup`.
 - This repository is public, and so are its logs.
-- Keep the README short, for busy readers. Details go in `engine/docs/` of `review-engine`.
+- Keep the README short, for busy readers. What the reviewer does and how it works goes in `review-engine`.
+- Lessons about the code of `review-engine` that stay true go in its [Easy to get wrong](https://github.com/Newbie012/review-engine/blob/main/engine/.agents/docs/easy-to-get-wrong.md). Move them there from `memory/Newbie012/review-engine.md` now and then.
