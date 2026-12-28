@@ -1,5 +1,5 @@
 {
-  "repository": "ts-safeql/diff-review",
+  "repository": "Newbie012/diff-review",
   "number": 1,
   "title": "feat: choose which files count for the size of a PR, and limit tests on their own",
   "sha": "3604b9bb98e9bf719d1cce9301d3eea788285757",
