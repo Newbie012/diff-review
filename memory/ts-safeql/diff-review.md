@@ -6,3 +6,5 @@ One rule per line, with the PR it comes from. The reviewer updates this file, an
 
 - The workflows run the code of `review-engine` with this repository's secrets, so both have to name the same full commit. When that commit changes, read what changed between the old and the new one, then run `pnpm run engine` and `pnpm check` (#5).
 - `get-engine.sh` has no tests, and `pnpm check` doesn't look at the versions. After a change to it, put a made-up `curl` first in the `PATH` and try a branch, a short commit, another commit, one with a comment after it and no version, in each of the two workflows in turn (#5).
+- Only the `tsc` step of `pnpm check` compares `app.json` with what the server needs: the dry run of the deploy passes with a broken one. After a change to `check`, to `app.json` or to where the server starts, run `pnpm check` with `admins` misspelled and without `site`, and see that it fails (#6).
+- To see if a move or a new version changes the server, run `wrangler deploy --dry-run --outdir` in a copy of `base/` and of `pr/`, each with its own engine, and compare the two `cloudflare.js` (#6).
