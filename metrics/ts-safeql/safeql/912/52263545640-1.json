@@ -1,0 +1,52 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 912,
+  "title": "fix(plugin-typeorm): run migrations that import an entity",
+  "sha": "a2ac951ab841a01d0c7963ef81982fb2f3240958",
+  "engine": "1393cf6a2565eeaaf0481cf08bcc67ab414ffcc0",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-28T09:12:13Z",
+  "finishedAt": "2026-12-28T09:15:18.781Z",
+  "openedAt": "2026-12-28T08:59:32Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 5,
+      "severity": "moderate",
+      "title": "Imports through a `baseUrl` with `${configDir}` don't resolve",
+      "path": "packages/plugins/typeorm/src/project-files.ts",
+      "line": 89,
+      "body": "Only `paths` is made absolute, so `\"baseUrl\": \"${configDir}\"` still points to the temporary folder. A migration with `import { name } from \"name\"` then stops with `Cannot find module 'name'`, although it worked before when ESLint ran in the project's folder. Passing on the parsed `baseUrl` next to `paths` fixes it, and a test with a `baseUrl` would also guard `extends: tsconfig`, which no test needs now.",
+      "proof": "```ts\nit(\"should resolve a baseUrl with ${configDir} from the project\", async () => {\n  writeFile(\"tsconfig.json\", '{ \"compilerOptions\": { \"baseUrl\": \"${configDir}\" } }');\n  writeFile(\"name.ts\", 'export const name = \"member\";');\n  writeFile(\"create-member.ts\", `import { name } from \"name\";\\nconsole.log(name);\\n${CREATE_MEMBER}`);\n  process.chdir(folder);\n  await runMigrations(); // Error: Cannot find module 'name', passes on main\n  expect(await listColumns(\"member\")).toEqual([\"id\"]);\n});\n```",
+      "rule": "",
+      "commentId": 5072212006
+    }
+  ],
+  "resolved": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 103,
+    "turns": 7,
+    "cost": 1.1652044,
+    "inputTokens": 2050830,
+    "outputTokens": 37727,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
