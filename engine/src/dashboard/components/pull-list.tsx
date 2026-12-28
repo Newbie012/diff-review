@@ -7,8 +7,8 @@ import { LongList } from "@/components/long-list";
 import { Cell, ROW, RowContent } from "@/components/row";
 import { StatusIcon } from "@/components/status-icon";
 import { TabList } from "@/components/tab-list";
-import { useApp } from "@/lib/dashboard";
-import { formatAge, shortenName } from "@/lib/format";
+import { useApp, useShortName } from "@/lib/dashboard";
+import { formatAge } from "@/lib/format";
 import { describeState, findTone, type Pull, toPullName } from "@/lib/pulls";
 import type { Search } from "@/lib/search";
 
@@ -83,6 +83,7 @@ export function PullTabs({ pulls, tabs, value, onChange }: PullTabsProps) {
 type PullRowProps = { pull: Pull };
 
 function PullRow({ pull }: PullRowProps) {
+  const shortenName = useShortName();
   const { title, author, blocker, score, updatedAt, isActive } = pull;
   const tone = findTone(pull);
 

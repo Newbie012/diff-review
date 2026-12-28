@@ -1,8 +1,10 @@
 import type { App } from "octokit";
 import type { AppInfo } from "../settings/app-info.ts";
+import { isInAccounts } from "./accounts.ts";
+import { addReviewLabel } from "./add-review-label.ts";
+import { HomeRepository } from "./home-repository.ts";
 import { isAllowed } from "./is-allowed.ts";
 import { writeLog } from "./log.ts";
-import { addReviewLabel, startReview } from "./start-review.ts";
 import { findTrigger, type WebhookEvent } from "./trigger.ts";
 
 type Delivery = { app: App; appInfo: AppInfo; request: Request };
@@ -25,7 +27,7 @@ export async function receiveWebhook({ app, appInfo, request }: Delivery): Promi
     reviewer: appInfo.name,
   });
 
-  if (trigger === null) {
+  if (trigger === null || !isInAccounts(event.repository.owner.login, appInfo)) {
     return new Response("Nothing to do.");
   }
 
@@ -45,8 +47,11 @@ export async function receiveWebhook({ app, appInfo, request }: Delivery): Promi
     }
   }
 
+  const home = await HomeRepository.open(app, appInfo);
+
   const canStart = await isAllowed({
     github,
+    home,
     appInfo,
     repository: `${owner.login}/${name}`,
     trigger,
@@ -87,10 +92,12 @@ export async function receiveWebhook({ app, appInfo, request }: Delivery): Promi
   } else {
     const commentedAt = event.comment?.created_at ?? "";
 
-    await startReview(
-      { github, appInfo },
-      { ...pull, trigger: kind, "commented-at": commentedAt, "started-by": event.sender.login },
-    );
+    await home.startReview({
+      ...pull,
+      trigger: kind,
+      "commented-at": commentedAt,
+      "started-by": event.sender.login,
+    });
   }
 
   writeLog({ ...line, outcome: "started" });

@@ -5,7 +5,8 @@ import { Hint } from "@/components/hint";
 import { InlineMarkdown } from "@/components/markdown";
 import { Cell, ROW, RowContent } from "@/components/row";
 import { describeSeverity, SeverityIcon } from "@/components/severity-icon";
-import { formatAge, shortenName } from "@/lib/format";
+import { useShortName } from "@/lib/dashboard";
+import { formatAge } from "@/lib/format";
 import type { Search } from "@/lib/search";
 
 export type FindingState = "Open" | "Resolved" | "Left open";
@@ -21,6 +22,7 @@ export type ShownFinding = PastFinding & { state: FindingState };
 type FindingRowProps = { finding: ShownFinding };
 
 export function FindingRow({ finding }: FindingRowProps) {
+  const shortenName = useShortName();
   const { severity, title, path, line, repository, pull, proof, state, foundAt } = finding;
 
   return (

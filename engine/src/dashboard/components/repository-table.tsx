@@ -2,7 +2,8 @@ import { Link } from "@tanstack/react-router";
 import type { PastFinding } from "../../metrics-report/findings.ts";
 import { summarize } from "../../metrics-report/summary.ts";
 import type { RunMetrics } from "../../review/run-metrics.ts";
-import { formatDuration, formatMoney, formatShare, shortenName } from "@/lib/format";
+import { useShortName } from "@/lib/dashboard";
+import { formatDuration, formatMoney, formatShare } from "@/lib/format";
 import { useCan } from "@/lib/roles";
 import type { Search } from "@/lib/search";
 
@@ -16,6 +17,7 @@ type RepositoryTableProps = {
 };
 
 export function RepositoryTable({ repositories, runs, findings }: RepositoryTableProps) {
+  const shortenName = useShortName();
   const can = useCan();
   const canSeeCost = repositories.some((repository) => can("see cost", repository));
   const columns = canSeeCost ? [...COLUMNS, ...COST_COLUMNS] : COLUMNS;

@@ -3,8 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { Hint } from "@/components/hint";
 import { InlineMarkdown } from "@/components/markdown";
 import { TabList } from "@/components/tab-list";
-import { useDashboard } from "@/lib/dashboard";
-import { shortenName } from "@/lib/format";
+import { useDashboard, useShortName } from "@/lib/dashboard";
 import type { MemorySection, Rule } from "@/lib/memory";
 import { toPullName } from "@/lib/pulls";
 import type { Search } from "@/lib/search";
@@ -72,6 +71,7 @@ const LINK = "text-muted-foreground underline-offset-3 hover:text-foreground hov
 type PullLinkProps = { name: string; isShort: boolean };
 
 function PullLink({ name, isShort }: PullLinkProps) {
+  const shortenName = useShortName();
   const known = useDashboard().runs.find((run) => toPullName(run) === name);
   const [repository, number] = name.split("#");
   const text = isShort ? `#${number}` : shortenName(name);

@@ -782,7 +782,9 @@ export class TestDriver {
   }
 
   async sendWebhook({ name, event, signature }: Delivery): Promise<Response> {
-    const body = JSON.stringify({ installation: { id: 5 }, ...event });
+    const { repository } = event as { repository?: { owner: { login: string } } };
+    const id = this.state.findInstallation(repository?.owner.login ?? "acme");
+    const body = JSON.stringify({ installation: { id }, ...event });
 
     return this.sendToServer(
       new Request(app.site, {
@@ -812,6 +814,14 @@ export class TestDriver {
     return this.sync;
   }
 
+  disableAccount(account: string) {
+    this.state.suspendedAccounts.push(account);
+  }
+
+  addAccounts(accounts: string[] | undefined) {
+    this.updateAppInfo({ accounts });
+  }
+
   private updateAppInfo(changes: Partial<AppInfo>) {
     const changed = { ...appInfo, ...changes };
     this.state.homeFiles.set("app.json", JSON.stringify(changed));
@@ -828,7 +838,8 @@ export class TestDriver {
 
   private async openSetup(): Promise<Setup> {
     const { Setup } = await import("./fakes/setup.ts");
-    this.setup ??= new Setup({ ...SECRETS, APP_PRIVATE_KEY: await privateKey });
+    const secrets = { ...SECRETS, APP_PRIVATE_KEY: await privateKey };
+    this.setup ??= new Setup(secrets, this.state.homeFiles.get("app.json") ?? "");
     return this.setup;
   }
 

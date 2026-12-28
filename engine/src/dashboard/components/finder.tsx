@@ -9,8 +9,7 @@ import { InlineMarkdown } from "@/components/markdown";
 import { PAGES } from "@/components/rail";
 import { SeverityIcon } from "@/components/severity-icon";
 import { StatusIcon } from "@/components/status-icon";
-import { useDashboard } from "@/lib/dashboard";
-import { shortenName } from "@/lib/format";
+import { useDashboard, useShortName } from "@/lib/dashboard";
 import { findTone, listAllPulls, toPullName } from "@/lib/pulls";
 import type { Search } from "@/lib/search";
 
@@ -87,6 +86,7 @@ function FinderList({ onClose }: FinderListProps) {
 }
 
 function useFinderItems(): Found[] {
+  const shortenName = useShortName();
   const data = useDashboard();
   const navigate = useNavigate();
 

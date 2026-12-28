@@ -17,8 +17,7 @@ import { PAGES, Rail } from "@/components/rail";
 import { Button } from "@/components/ui/button";
 import { Sheet } from "@/components/ui/sheet";
 import type { ActiveRun } from "../../server/dashboard-data.ts";
-import { useApp, useDashboard } from "@/lib/dashboard";
-import { shortenName } from "@/lib/format";
+import { useApp, useDashboard, useShortName } from "@/lib/dashboard";
 import { toPullName } from "@/lib/pulls";
 import { useRunAddress } from "@/lib/roles";
 import { describeActive } from "@/lib/runs";
@@ -181,6 +180,7 @@ function ActiveRunList({ runs }: ActiveRunListProps) {
 type ActiveRunLinksProps = { run: ActiveRun };
 
 function ActiveRunLinks({ run }: ActiveRunLinksProps) {
+  const shortenName = useShortName();
   const canOpenRun = useRunAddress()(run) === run.address;
 
   return (

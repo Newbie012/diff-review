@@ -8,8 +8,7 @@ import { useNavigate } from "@tanstack/react-router";
 import { Choice } from "@/components/choice";
 import { SEVERITIES } from "@/components/severity-icon";
 import { Input } from "@/components/ui/input";
-import { useDashboard } from "@/lib/dashboard";
-import { shortenName } from "@/lib/format";
+import { useDashboard, useShortName } from "@/lib/dashboard";
 import { CONTRIBUTORS, ORGANIZATION } from "@/lib/memory";
 import { PERIODS } from "@/lib/period";
 import { LEVELS } from "@/lib/pulls";
@@ -17,6 +16,7 @@ import { useMemoryNames } from "@/lib/roles";
 import { type Search, usePageSearch, usePeriod, useRepository } from "@/lib/search";
 
 export function RepositoryChoice() {
+  const shortenName = useShortName();
   const { repositories } = useDashboard();
   const change = useChangeSearch();
 
@@ -36,6 +36,7 @@ export function RepositoryChoice() {
 type MemoryChoiceProps = { value: string };
 
 export function MemoryChoice({ value }: MemoryChoiceProps) {
+  const shortenName = useShortName();
   const { repositories } = useDashboard();
   const change = useChangeSearch();
 
@@ -44,7 +45,10 @@ export function MemoryChoice({ value }: MemoryChoiceProps) {
       label="Rules for"
       icon={NotebookIcon}
       value={value}
-      options={useMemoryNames().map((name) => ({ value: name, label: toMemoryLabel(name) }))}
+      options={useMemoryNames().map((name) => ({
+        value: name,
+        label: toMemoryLabel(name, shortenName),
+      }))}
       onChange={(name) => {
         return change(
           repositories.includes(name) ? { repository: name, memory: undefined } : { memory: name },
@@ -54,12 +58,12 @@ export function MemoryChoice({ value }: MemoryChoiceProps) {
   );
 }
 
-function toMemoryLabel(name: string): string {
+function toMemoryLabel(name: string, shortenName: (name: string) => string): string {
   if (name === ORGANIZATION) {
     return "Organization";
   }
 
-  return name.startsWith(CONTRIBUTORS) ? `@${shortenName(name)}` : shortenName(name);
+  return name.startsWith(CONTRIBUTORS) ? `@${name.slice(CONTRIBUTORS.length)}` : shortenName(name);
 }
 
 export function PeriodChoice() {

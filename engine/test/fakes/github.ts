@@ -78,6 +78,8 @@ const ISSUE = `${REPOSITORY}/issues/:number{[0-9]+}`;
 
 type Dispatch = { ref: string; inputs: Record<string, string> };
 
+type TokenQuestion = { state: GitHubState; c: Context; account: string };
+
 type NewReview = { body: string; comments: { path: string; line: number; body: string }[] };
 
 type NewStatus = { state: string; description: string; context: string };
@@ -92,12 +94,25 @@ export class GitHubState {
   readonly events: WebhookEvent[] = [];
   personOnGitHub: PersonTestModel | undefined;
   isStuck = false;
+  readonly suspendedAccounts: string[] = [];
   stuckRequests = 0;
   private lastId = 100;
 
   createId(): number {
     this.lastId += 1;
     return this.lastId;
+  }
+
+  listAccounts(): string[] {
+    return [...new Set([app.home, ...this.repositories.map(({ name }) => name)].map(toOwner))];
+  }
+
+  findSuspension(account: string): string | null {
+    return this.suspendedAccounts.includes(account) ? "2026-12-26T09:00:00Z" : null;
+  }
+
+  findInstallation(account: string): number {
+    return this.listAccounts().indexOf(account) + 5;
   }
 
   findPull({ repository, number }: PullNameTestModel): PullState | undefined {
@@ -141,8 +156,34 @@ export function createFakeGitHub(state: GitHubState): Hono {
 function addAccountRoutes(github: Hono, state: GitHubState) {
   const expiry = "2999-01-01T00:00:00Z";
 
-  github.post("/app/installations/5/access_tokens", (c) => {
-    return c.json({ token: "token", expires_at: expiry, permissions: {} }, 201);
+  github.use("/repos/:owner/*", async (c, next) => {
+    const isOther = isTokenOfOther({ state, c, account: c.req.param("owner") });
+    return isOther ? toNotFound(c) : next();
+  });
+
+  github.get("/app/installations", (c) => {
+    return c.json(
+      state.listAccounts().map((login) => {
+        return {
+          id: state.findInstallation(login),
+          account: { login },
+          suspended_at: state.findSuspension(login),
+        };
+      }),
+    );
+  });
+
+  github.post("/app/installations/:id/access_tokens", (c) => {
+    const account = state.listAccounts().find((login) => {
+      return state.findInstallation(login) === Number(c.req.param("id"));
+    });
+
+    if (account === undefined || state.findSuspension(account) !== null) {
+      return c.json({ message: "This installation has been suspended" }, 403);
+    }
+
+    const token = `installation-${c.req.param("id")}`;
+    return c.json({ token, expires_at: expiry, permissions: {} }, 201);
   });
 
   github.post("/login/oauth/access_token", (c) => {
@@ -160,13 +201,15 @@ function addAccountRoutes(github: Hono, state: GitHubState) {
 
   github.get("/installation/repositories", (c) => {
     const repositories = state.repositories
-      .filter(({ hasApp }) => hasApp)
+      .filter(({ name, hasApp }) => hasApp && !isTokenOfOther({ state, c, account: toOwner(name) }))
       .map(({ name }) => ({ full_name: name }));
 
     return c.json({ total_count: repositories.length, repositories });
   });
 
-  github.get(`${REPOSITORY}/installation`, (c) => c.json({ id: 5 }));
+  github.get(`${REPOSITORY}/installation`, (c) => {
+    return c.json({ id: state.findInstallation(c.req.param("owner")) });
+  });
 
   github.get(`${REPOSITORY}/collaborators/:login/permission`, (c) => {
     const person = findPerson(state, c.req.param("login"));
@@ -185,6 +228,10 @@ function addHomeRoutes(github: Hono, state: GitHubState) {
   const files = new HomeFiles(state);
 
   github.post("/graphql", async (c) => {
+    if (isTokenOfOther({ state, c, account: toOwner(app.home) })) {
+      return toNotFound(c);
+    }
+
     const { query } = await c.req.json<{ query: string }>();
 
     if (query.includes("resolveReviewThread")) {
@@ -460,6 +507,15 @@ function findPull(state: GitHubState, c: Context): PullState {
 
 function toPullName(c: Context): PullNameTestModel {
   return { repository: toName(c), number: Number(c.req.param("number")) };
+}
+
+function isTokenOfOther({ state, c, account }: TokenQuestion): boolean {
+  const [, id] = /installation-(\d+)$/.exec(c.req.header("authorization") ?? "") ?? [];
+  return id !== undefined && Number(id) !== state.findInstallation(account);
+}
+
+function toOwner(repository: string): string {
+  return repository.replace(/\/.*/, "");
 }
 
 function toName(c: Context): string {
