@@ -1,0 +1,35 @@
+{
+  "repository": "Newbie012/review-engine",
+  "number": 3,
+  "title": "refactor: keep the start on Cloudflare in the engine",
+  "sha": "a38a2a3dc1d5f58534e32a4fcdda605a9445bedd",
+  "engine": "e2104067bf2c106bd82f5bb9fc23e1b9fa41da1a",
+  "mode": "learn",
+  "status": "done",
+  "trigger": "learn",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-28T08:05:42Z",
+  "finishedAt": "2026-12-28T08:07:07.676Z",
+  "openedAt": "2026-12-28T07:54:35Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": null,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 1,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 22,
+    "turns": 6,
+    "cost": 0.15944799999999998,
+    "inputTokens": 104747,
+    "outputTokens": 2837,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
