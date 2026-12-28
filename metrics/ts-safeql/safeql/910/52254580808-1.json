@@ -1,0 +1,58 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 910,
+  "title": "fix(engine): type the columns of PostgreSQL's own views",
+  "sha": "70a6c22b6b90359516135ca7d3bb014dfdf84901",
+  "engine": "e2104067bf2c106bd82f5bb9fc23e1b9fa41da1a",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-28T08:14:12Z",
+  "finishedAt": "2026-12-28T08:19:16.891Z",
+  "openedAt": "2026-12-28T08:13:13Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 4,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "nitpick",
+      "title": "Release note promises exact nulls that many columns don't get",
+      "path": ".changeset/system-view-columns.md",
+      "line": 5,
+      "body": "The note says columns are `| null` \"only when they can be null\", but `pg_indexes.schemaname`, `pg_settings.name` and `information_schema.tables.table_type` keep `| null`, although none of their rows had a null. SafeQL can't prove these from the definition, because of a left join, a set-returning function and a `CASE` that ends in `ELSE NULL`. Say instead that a column loses `| null` when the view's definition shows it can't be null, and drop \"so you don't have to handle a null that never comes\".",
+      "proof": "```sql\n--# then a pg_indexes column is nullable only when it can be null\nSELECT schemaname, indexname FROM pg_indexes\n--> { schemaname: string; indexname: string }\n-- { schemaname: string | null; indexname: string }, with 0 nulls in 124 rows\n```",
+      "rule": "",
+      "commentId": 5071763018
+    },
+    {
+      "number": 2,
+      "severity": "nitpick",
+      "title": "No test guards the cache after a failed view read",
+      "path": "packages/engine/src/batch.ts",
+      "line": 107,
+      "body": "Without `unreadViews.length === 0`, all tests in `batch.spec.ts` still pass. The condition matters when reading a definition fails once, such as on a lost connection: without it, the next lint takes `indexname: string | null` from the cache. The test below passes now and fails without the condition.",
+      "proof": "```ts\nit(\"should not cache a result when reading a system view fails\", async () => {\n  vi.spyOn(host, \"readSystemViews\").mockRejectedValueOnce(new Error(\"connection lost\"));\n  await expect(lint(\"SELECT indexname FROM pg_indexes\")).rejects.toThrow(\"connection lost\");\n\n  const nullabilities = await lint(\"SELECT indexname FROM pg_indexes\");\n  expect(nullabilities).toEqual([\"nonnull\"]); // without the condition: [\"nullable\"]\n});\n```",
+      "rule": "CONTRIBUTING.md",
+      "commentId": 5071763025
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 217,
+    "turns": 25,
+    "cost": 0.8483357,
+    "inputTokens": 1286723,
+    "outputTokens": 21565,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
