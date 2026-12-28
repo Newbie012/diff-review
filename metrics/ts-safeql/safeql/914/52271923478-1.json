@@ -1,0 +1,62 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 914,
+  "title": "feat(plugin-typeorm): check query builder chains on a repository",
+  "sha": "c739434b03efa1b421e78e4aa90cce1a3fba5a2d",
+  "engine": "531fe40014d2ffb78f1965e6c5a541f7699d9a03",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-28T10:03:59Z",
+  "finishedAt": "2026-12-28T10:08:11.837Z",
+  "openedAt": "2026-12-28T09:44:58Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 14,
+      "severity": "moderate",
+      "title": "`getRawAndEntities` with some columns loses the key",
+      "path": "packages/plugins/typeorm/src/query-builder-reader.ts",
+      "line": 19,
+      "body": "When a chain selects only some columns, `getRawAndEntities` also reads the primary key, and `getRawMany` doesn't. With `.select([\"m.firstName\"])`, `raw` has `m_id` when it runs, but the correct type is now reported and the autofix removes it; before this push it was accepted. Keep the real method, and leave `take` and `skip` out of the chain instead.",
+      "proof": "```ts\nvalid: [\n  {\n    name: \"should keep the key that getRawAndEntities adds\",\n    options: withConnection(),\n    code: toSource(dedent`\n      members\n        .createQueryBuilder(\"m\")\n        .select([\"m.firstName\"])\n        .getRawAndEntities<{ m_id: number; m_first_name: string }>();\n    `),\n    // Should have no errors but had 1:\n    // -   m_id: number;\n    // The same select on a real database:\n    // getRawAndEntities: raw has the name and m_id, getRawMany: only the name\n  },\n],\n```",
+      "rule": "",
+      "commentId": 5072664832
+    },
+    {
+      "number": 15,
+      "severity": "moderate",
+      "title": "A list of values that is `as const` turns off the check",
+      "path": "packages/plugins/typeorm/src/query-builder-reader.ts",
+      "line": 165,
+      "body": "With `const names = [\"a\", \"b\"] as const`, `.where(\"m.age IN (:...names)\", { names })` reports nothing, although the column doesn't exist. Such a list is a tuple, which `isArrayType` doesn't accept, so TypeORM gets one number where it needs a list and fails. It was reported before this push; accept `isTupleType` here too.",
+      "proof": "```ts\ninvalid: [\n  {\n    name: \"should report a wrong column next to a list that is as const\",\n    options: withConnection(),\n    code: toSource(dedent`\n      const names = [\"a\", \"b\"] as const;\n      members.createQueryBuilder(\"m\").where(\"m.age IN (:...names)\", { names }).getMany();\n    `),\n    errors: [{ messageId: \"invalidQuery\" }],\n    // Should have 1 error but had 0: []\n  },\n],\n```",
+      "rule": "",
+      "commentId": 5072664840
+    }
+  ],
+  "resolved": [
+    10,
+    12,
+    13
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 172,
+    "turns": 8,
+    "cost": 1.4052648000000003,
+    "inputTokens": 2397328,
+    "outputTokens": 56019,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
