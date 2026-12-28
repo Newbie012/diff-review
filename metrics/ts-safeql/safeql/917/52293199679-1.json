@@ -1,0 +1,76 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 917,
+  "title": "feat(plugin-typeorm): check query builder inserts, updates and deletes",
+  "sha": "d23f75c0770384899a186042cc9015303a141c23",
+  "engine": "531fe40014d2ffb78f1965e6c5a541f7699d9a03",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-28T12:17:41Z",
+  "finishedAt": "2026-12-28T12:21:35.369Z",
+  "openedAt": "2026-12-28T12:02:00Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 7,
+      "severity": "moderate",
+      "title": "A list with an entity in a variable is reported",
+      "path": "packages/plugins/typeorm/src/query-builder-reader.ts",
+      "line": 107,
+      "body": "`values([member])` is read as if the row sets every property of its type, also the generated `id`, while `values(member)` works. A new entity from `members.create()` in a list gets an error, although the insert is valid. Treat a list as known only when each of its items is a written row.",
+      "proof": "```ts\n{\n  name: \"should accept a list with a new entity\",\n  options: withConnection(),\n  code: toSource(\n    \"members.createQueryBuilder().insert().values([members.create({ firstName: name, team })]).execute();\",\n  ), // Invalid Query: cannot insert a non-DEFAULT value into column \"id\"\n},\n```",
+      "rule": "",
+      "commentId": 5073809941
+    },
+    {
+      "number": 8,
+      "severity": "moderate",
+      "title": "An embedded object in a variable counts as missing",
+      "path": "packages/plugins/typeorm/src/query-builder-reader.ts",
+      "line": 131,
+      "body": "In `values({ title: name, address })`, the embedded `address` is replaced by a single number, so TypeORM finds no `city` or `zip` in it. SafeQL then reports both as missing, although the insert works when it runs. Fill the columns of an embedded object as for a row in a variable.",
+      "proof": "```ts\n// Place: @Column() title; @Column(() => Address) address, with the required columns city and zip\n{\n  name: \"should accept an embedded object in a variable\",\n  options: withConnection(),\n  code: toSource(dedent`\n    declare const places: Repository<Place>;\n    declare const address: Address;\n    places.createQueryBuilder().insert().values({ title: name, address }).execute();\n  `), // Invalid Query: null value in columns \"city\", \"zip\" violates not-null constraint\n},\n```",
+      "rule": "",
+      "commentId": 5073809947
+    },
+    {
+      "number": 9,
+      "severity": "moderate",
+      "title": "A partial row given to `update()` is reported",
+      "path": "packages/plugins/typeorm/src/query-builder-reader.ts",
+      "line": 27,
+      "body": "`update(Member, patch)` is read as if `patch` sets every property of `Partial<Member>`, also the generated `id`, so a valid update gets an error. The short form `update(patch)` isn't checked at all. Both take the same row as `set(patch)`, which works, so read the last argument of `update()` the same way.",
+      "proof": "```ts\n{\n  name: \"should accept a partial row in update()\",\n  options: withConnection(),\n  code: toSource(\n    'manager.createQueryBuilder().update(Member, patch).where(\"id = 1\").execute();',\n  ), // Invalid Query: column \"id\" can only be updated to DEFAULT\n},\n```",
+      "rule": "",
+      "commentId": 5073809955
+    }
+  ],
+  "resolved": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 157,
+    "turns": 11,
+    "cost": 1.2389161000000002,
+    "inputTokens": 2084247,
+    "outputTokens": 46797,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
