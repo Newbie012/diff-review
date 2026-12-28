@@ -1,0 +1,49 @@
+{
+  "repository": "Newbie012/review-engine",
+  "number": 9,
+  "title": "feat: add polling for servers that GitHub can't reach",
+  "sha": "a767e22246dcafd7fc61e3f43041fbbde015a535",
+  "engine": "531fe40014d2ffb78f1965e6c5a541f7699d9a03",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-28T17:14:46Z",
+  "finishedAt": "2026-12-28T17:18:12.155Z",
+  "openedAt": "2026-12-28T17:07:22Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 3,
+      "severity": "nitpick",
+      "title": "The glossary doesn't have the new word \"polling\"",
+      "path": "engine/GLOSSARY.md",
+      "line": 58,
+      "body": "The guidelines ask to add a new word to the glossary first. \"Polling\" is now a value in `app.json`, a word in the docs and part of the name `EventPoller`, but only \"Event\" was added. Add a row, such as \"**Polling**: the server asks GitHub for events, instead of getting them by webhook\".",
+      "proof": "",
+      "rule": "engine/AGENTS.md",
+      "commentId": 5076694772
+    }
+  ],
+  "resolved": [
+    2
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 140,
+    "turns": 10,
+    "cost": 0.9819644,
+    "inputTokens": 1543904,
+    "outputTokens": 25055,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
