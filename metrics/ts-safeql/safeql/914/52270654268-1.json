@@ -1,0 +1,90 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 914,
+  "title": "feat(plugin-typeorm): check query builder chains on a repository",
+  "sha": "d3d03687a9e2269724297cf624138c88d1224286",
+  "engine": "531fe40014d2ffb78f1965e6c5a541f7699d9a03",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-28T09:56:15Z",
+  "finishedAt": "2026-12-28T10:00:04.582Z",
+  "openedAt": "2026-12-28T09:44:58Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 10,
+      "severity": "moderate",
+      "title": "`getRawAndEntities` with a join and `take` gets wrong types",
+      "path": "packages/plugins/typeorm/src/query-builders.ts",
+      "line": 18,
+      "body": "With a join and `take` or `skip`, TypeORM first sends a query for the ids and then one for the rows, and only the first is checked. The autofix then writes `{ ids_m_id: number }`, and a correct row type is replaced by it, although `raw` has the rows of the second query. Check the second query for this method, or leave such chains alone.",
+      "proof": "```ts\nvalid: [\n  {\n    name: \"should read the rows of a page and not its ids\",\n    options: withConnection(),\n    code: toSource(\n      'members.createQueryBuilder(\"m\").innerJoin(\"m.team\", \"t\").take(10).getRawAndEntities();',\n    ),\n    // Query is missing type annotation\n    //   Fix with: { ids_m_id: number }\n    // `raw` really has m_id, m_first_name, m_nickname, …\n  },\n],\n```",
+      "rule": "",
+      "commentId": 5072598039
+    },
+    {
+      "number": 11,
+      "severity": "moderate",
+      "title": "Entities that a broken one imports are still skipped",
+      "path": "packages/plugins/typeorm/src/query-builder-runtime.ts",
+      "line": 41,
+      "body": "`Dog` has `@ManyToOne(\"Owner\")` with `import type { Owner }`, and also imports `Member`. After a chain on `Dog`, `Member` counts as loaded before and has no metadata, so this filter drops it, and chains on `Member` and `Team` report nothing. `Dog` is skipped too, although `entities` in the `DataSource` lists the file of `Owner`: loading those files solves both, and the filter should always keep the entity that is asked for and those it needs.",
+      "proof": "```ts\n// dog.ts: import type { Owner } from \"./owner\"; import { Member } from \"../entity/member\";\n//         @ManyToOne(\"Owner\") owner!: Owner;  @ManyToOne(() => Member) member!: Member;\n// data source: `entities` lists owner.ts, dog.ts, member.ts and team.ts\ninvalid: [\n  {\n    name: \"should check an entity with a relation by name\",\n    options: withConnection(),\n    code: toSource('dogs.createQueryBuilder(\"p\").where(\"p.missing = 1\").getMany();'),\n    errors: [{ messageId: \"invalidQuery\" }], // Should have 1 error but had 0: []\n  },\n  {\n    name: \"should check an entity that it imports\",\n    options: withConnection(),\n    code: toSource('members.createQueryBuilder(\"m\").where(\"m.age > 18\").getMany();'),\n    errors: [{ messageId: \"invalidQuery\" }], // Should have 1 error but had 0: []\n  },\n],\n```",
+      "rule": "",
+      "commentId": 5072598049
+    },
+    {
+      "number": 12,
+      "severity": "moderate",
+      "title": "A choice between two conditions can drop `| null`",
+      "path": "packages/plugins/typeorm/src/query-builder-reader.ts",
+      "line": 143,
+      "body": "Only `select` and `addSelect` leave a choice alone, but a condition also decides whether a column can be null. With `.where(named ? \"m.nickname IS NOT NULL\" : \"m.visits > 0\")`, only the first text is checked, so the correct `{ n: string | null }` is reported and the autofix removes `null`. Treat `where`, `andWhere`, `having` and join conditions the same way when the chain returns raw rows.",
+      "proof": "```ts\nvalid: [\n  {\n    name: \"should accept null when only one of two conditions excludes it\",\n    options: withConnection(),\n    code: toSource(dedent`\n      declare const named: boolean;\n      members\n        .createQueryBuilder(\"m\")\n        .select(\"m.nickname\", \"n\")\n        .where(named ? \"m.nickname IS NOT NULL\" : \"m.visits > 0\")\n        .getRawMany<{ n: string | null }>();\n    `),\n    // Should have no errors but had 1:\n    // -   n: string | null;\n    // +   n: string;\n  },\n],\n```",
+      "rule": "",
+      "commentId": 5072598057
+    },
+    {
+      "number": 13,
+      "severity": "nitpick",
+      "title": "No test covers a column list that is `as const`",
+      "path": "packages/plugins/typeorm/src/query-builder-reader.ts",
+      "line": 106,
+      "body": "The new tests still pass when `!isTuple` is removed, and a chain with `const columns = [\"m.id\"] as const` would then no longer be checked. Add a wrong query with such a list.",
+      "proof": "```sh\n# return !typescript.isArrayLiteralExpression(list);\npnpm --filter @ts-safeql/plugin-typeorm test --run test/query-builder.spec.ts\n# Tests  17 passed (17)\n```",
+      "rule": "CONTRIBUTING.md",
+      "commentId": 5072598067
+    }
+  ],
+  "resolved": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 126,
+    "turns": 6,
+    "cost": 1.0696599000000002,
+    "inputTokens": 1417508,
+    "outputTokens": 44177,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
