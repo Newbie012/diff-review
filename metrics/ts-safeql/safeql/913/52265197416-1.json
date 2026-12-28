@@ -1,0 +1,35 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 913,
+  "title": "ci: keep the steps that prepare a review here",
+  "sha": "a54dab9cb16291f0ce27547f67fbb58281eed423",
+  "engine": "1393cf6a2565eeaaf0481cf08bcc67ab414ffcc0",
+  "mode": "learn",
+  "status": "done",
+  "trigger": "learn",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-28T09:22:18Z",
+  "finishedAt": "2026-12-28T09:23:42.175Z",
+  "openedAt": "2026-12-28T09:17:25Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": null,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 9,
+    "turns": 3,
+    "cost": 0.3244314,
+    "inputTokens": 538850,
+    "outputTokens": 5654,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
