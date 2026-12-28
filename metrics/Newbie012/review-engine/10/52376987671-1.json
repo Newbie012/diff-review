@@ -1,0 +1,35 @@
+{
+  "repository": "Newbie012/review-engine",
+  "number": 10,
+  "title": "feat: let the dashboard show the organization's own logo",
+  "sha": "79622476577ef811ef2aad9110bca0e460bed44a",
+  "engine": "6c63410e85ba4812e3fea40f5ad9764bba292f97",
+  "mode": "learn",
+  "status": "done",
+  "trigger": "learn",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-28T20:15:53Z",
+  "finishedAt": "2026-12-28T20:18:00.576Z",
+  "openedAt": "2026-12-28T20:00:33Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": null,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 2,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 53,
+    "turns": 4,
+    "cost": 0.7605395,
+    "inputTokens": 1307625,
+    "outputTokens": 21857,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
