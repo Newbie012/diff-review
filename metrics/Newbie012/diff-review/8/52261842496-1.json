@@ -1,0 +1,35 @@
+{
+  "repository": "Newbie012/diff-review",
+  "number": 8,
+  "title": "chore: put the records of this repository under its new name",
+  "sha": "ee0908ef245933add87f71f4fa74bb31c06f1225",
+  "engine": "1393cf6a2565eeaaf0481cf08bcc67ab414ffcc0",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "diff-review[bot]",
+  "startedAt": "2026-12-28T09:01:28Z",
+  "finishedAt": "2026-12-28T09:03:24.195Z",
+  "openedAt": "2026-12-28T09:01:06Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 5,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 49,
+    "turns": 15,
+    "cost": 0.31352169999999996,
+    "inputTokens": 412925,
+    "outputTokens": 5363,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
