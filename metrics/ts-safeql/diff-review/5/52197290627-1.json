@@ -1,0 +1,47 @@
+{
+  "repository": "ts-safeql/diff-review",
+  "number": 5,
+  "title": "feat: load the reviewer from review-engine",
+  "sha": "2ff70313c3404f4b902e5d6fac6f642af4f576d0",
+  "engine": "7043922661c2cfd09b8dd677106092aafec85823",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "diff-review[bot]",
+  "startedAt": "2026-12-28T00:46:19Z",
+  "finishedAt": "2026-12-28T00:49:49.546Z",
+  "openedAt": "2026-12-28T00:45:57Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "moderate",
+      "title": "Two different versions pass when one isn't a bare commit",
+      "path": "get-engine.sh",
+      "line": 6,
+      "body": "The search skips a `uses:` line that doesn't end in a full commit, so only the other workflow's version is counted. With `review.yml@main` and a full commit in `metrics.yml`, `pnpm run engine` and `pnpm check` both pass, while reviews would run whatever is on `main` with this repository's secrets. A short commit, or a different commit followed by `# v1`, slips through too: read every version with `s|.*uses: $source/[^@]*@([^ ]+).*|\\1|p`, then require exactly one, with 40 hex characters.",
+      "proof": "```sh\nsed -i 's|review.yml@.*|review.yml@main|' .github/workflows/review.yml\ngrep -h \"uses: Newbie012\" .github/workflows/*.yml\n# uses: Newbie012/review-engine/.github/workflows/metrics.yml@a0351b03d77749b761af46ef539627f7a8a73588\n# uses: Newbie012/review-engine/.github/workflows/review.yml@main\n./get-engine.sh; echo \"exit $?\" # exit 0, expected 1\npnpm check; echo \"exit $?\" # exit 0\n```",
+      "rule": "",
+      "commentId": 5069381231
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 137,
+    "turns": 21,
+    "cost": 0.5421726,
+    "inputTokens": 644741,
+    "outputTokens": 12375,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
