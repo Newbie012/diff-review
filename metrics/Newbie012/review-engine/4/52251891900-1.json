@@ -1,0 +1,47 @@
+{
+  "repository": "Newbie012/review-engine",
+  "number": 4,
+  "title": "docs: say in the README what it does",
+  "sha": "f9eca4ae226dd5aba0f97f273ed5e16afe82c87c",
+  "engine": "e2104067bf2c106bd82f5bb9fc23e1b9fa41da1a",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "diff-review[bot]",
+  "startedAt": "2026-12-28T07:55:33Z",
+  "finishedAt": "2026-12-28T07:58:10.720Z",
+  "openedAt": "2026-12-28T07:55:09Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 4,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "nitpick",
+      "title": "Screen readers miss the verdict in each score picture",
+      "path": "README.md",
+      "line": 9,
+      "body": "The three pictures show \"Good to merge\", \"Needs a fix\" and \"Needs a rethink\", but their alt texts only say \"Score 5\", \"Score 3\" and \"Score 1\". Someone who can't see the pictures doesn't get these words, and the table doesn't repeat them. Put them in each `alt`, such as `alt=\"Good to merge · Score 5 of 5\"`.",
+      "proof": "```sh\nfor i in 5 3 1; do\n  grep -o \"alt=\\\"Score $i\\\"\" README.md\n  sed 's/<[^>]*>/|/g' engine/src/dashboard/public/rings/$i-light.svg | tr -s '|'\ndone\n# alt=\"Score 5\"\n# |5|Good to merge|Score 5 of 5|\n# alt=\"Score 3\"\n# |3|Needs a fix|Score 3 of 5|\n# alt=\"Score 1\"\n# |1|Needs a rethink|Score 1 of 5|\n```",
+      "rule": "",
+      "commentId": 5071605747
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 64,
+    "turns": 16,
+    "cost": 0.3408817,
+    "inputTokens": 464009,
+    "outputTokens": 6268,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
