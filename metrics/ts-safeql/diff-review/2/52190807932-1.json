@@ -1,0 +1,38 @@
+{
+  "repository": "ts-safeql/diff-review",
+  "number": 2,
+  "title": "feat: choose people's roles for every repository or for one",
+  "sha": "175fa063be4a000281bd305c005df929611f4666",
+  "engine": "a1d61633efc4d27abd26369ce549b0e90a39ccf9",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-27T23:52:31Z",
+  "finishedAt": "2026-12-27T23:54:37.506Z",
+  "openedAt": "2026-12-27T23:41:25Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 5,
+  "findings": [],
+  "resolved": [
+    1,
+    2
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 50,
+    "turns": 5,
+    "cost": 0.7915395000000001,
+    "inputTokens": 1185765,
+    "outputTokens": 16231,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}

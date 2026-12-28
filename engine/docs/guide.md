@@ -9,7 +9,7 @@ You need an approval from an admin, and to be a [developer](#who-can-do-what) in
 
 Three things stop a review:
 
-- **The PR is too big.** Over 500 changed lines of code, it's rejected right away. Tests, docs and deleted files don't count.
+- **The PR is too big.** Over 500 changed lines of code, it's rejected right away. Tests, docs and deleted files don't count. The limit and the kinds of files are [settings](#settings).
 - **The PR is from a fork.** A push doesn't start a review. [Ask again](how-it-works.md#prs-from-forks) when you want one.
 - **The PR had 10 reviews.** It pauses, and the status stays yellow. Press `Continue` in the main comment for 10 more.
 
@@ -54,8 +54,13 @@ Change them in the dashboard, for all repositories or for one. The next review u
 | ----------------- | -------------------------------------------------------------------------------------- |
 | `reviewEveryPull` | Reviews every PR that isn't a draft or from a fork, also when its author didn't opt in |
 | `maxCodeLines`    | A PR that changes more code than this is rejected                                      |
+| `maxTestLines`    | A PR that changes more lines of tests than this is rejected. `null` for no limit       |
+| `testFiles`       | Which files are tests, and don't count as code                                         |
+| `uncountedFiles`  | Which files never count, such as generated files and docs                              |
 | `maxReviews`      | How many reviews one PR gets before it pauses                                          |
 | `tone`            | How it sounds, in your own words, such as "Plain and neutral."                         |
+
+A setting that isn't in the file has [its first value](../src/settings/settings.ts). Lists of files work like in `.gitignore`: `test/` is every folder with that name, `*.spec.*` is a file name, and `src/api` starts at the top. Only `!` doesn't work. Deleted files never count, and neither do files that `.gitattributes` marks as `linguist-generated`.
 
 ## Memory
 

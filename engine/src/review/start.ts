@@ -7,6 +7,7 @@ import { MainComment } from "./main-comment.ts";
 import { toStatus } from "./progress.ts";
 import { PullRequest } from "./pull-request.ts";
 import { findRole } from "./find-role.ts";
+import { findExcess } from "./pull-size.ts";
 import { settings } from "./settings.ts";
 
 type Participant = { login: string; role: Role | null };
@@ -16,9 +17,6 @@ const MEMORY_ACTIONS: Record<string, Action> = {
   repository: "teach the repository's rules",
   contributor: "change the shared memory",
 };
-
-const NOT_CODE =
-  /(^|\/)(tests?|__tests__|__snapshots__|fixtures|docs|generated|vendor|\.changeset|\.agents)\/|\.(md|mdx|sql|json|snap|lock|sum)$|[._](spec|test)\.\w+$|-lock\.\w+$/;
 
 const repository = new GitHubRepository(readRequiredEnv("REPOSITORY"));
 const pull = new PullRequest(repository, readRequiredEnv("PR_NUMBER"));
@@ -79,18 +77,22 @@ function findMode(): string {
     return "reply";
   }
 
-  const lines = countCodeLines();
+  const excess = findExcess({
+    files: pull.readFiles(),
+    attributes: repository.findFile(".gitattributes") ?? "",
+    settings,
+  });
 
-  if (lines > settings.maxCodeLines) {
+  if (excess !== null) {
     const rejected = {
       ...progress,
       isRejected: true,
       unreviewedPushes: 0,
-      note: `This PR is too big to review. It changes ${lines} lines of code, not counting tests, docs and deleted files, and the limit is ${settings.maxCodeLines}. Split it into PRs that each work on their own.`,
+      note: `This PR is too big to review. It changes ${excess.size}, and the limit is ${excess.limit}. Deleted files and files that the settings leave out don't count. Split it into PRs that each work on their own.`,
     };
 
     comment.save(rejected);
-    pull.setStatus(sha, { state: "failure", description: `1/5: too big (${lines} lines)` });
+    pull.setStatus(sha, { state: "failure", description: `1/5: too big (${excess.size})` });
     return "rejected";
   }
 
@@ -143,11 +145,4 @@ function listMemoryParts(participants: Participant[]): string {
     .join(", ");
 
   return parts === "" ? "none" : parts;
-}
-
-function countCodeLines(): number {
-  return pull
-    .readFiles()
-    .filter(({ filename, status }) => status !== "removed" && !NOT_CODE.test(filename))
-    .reduce((total, { additions, deletions }) => total + additions + deletions, 0);
 }

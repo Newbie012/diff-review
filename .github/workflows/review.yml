@@ -57,6 +57,7 @@ jobs:
           private-key: ${{ secrets.APP_PRIVATE_KEY }}
           owner: ${{ inputs.owner }}
           repositories: ${{ inputs.repository }}
+          permission-contents: read
           permission-issues: write
           permission-metadata: read
           permission-pull-requests: write

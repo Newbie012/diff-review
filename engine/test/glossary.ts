@@ -19,12 +19,13 @@ export interface RepositoryTestModel {
   name: string;
   hasApp: boolean;
   access: Map<PersonTestModel["id"], AccessTestModel>;
+  files: Record<string, string>;
 }
 
 export function generateRepositoryTestModel(
   overrides?: Partial<RepositoryTestModel>,
 ): RepositoryTestModel {
-  return { name: "acme/shop", hasApp: true, access: new Map(), ...overrides };
+  return { name: "acme/shop", hasApp: true, access: new Map(), files: {}, ...overrides };
 }
 
 export interface FileTestModel {
@@ -231,6 +232,9 @@ export interface ClaudeCallTestModel {
 export interface SettingsTestModel {
   reviewEveryPull: boolean;
   maxCodeLines: number;
+  maxTestLines?: number | null;
+  testFiles?: string[];
+  uncountedFiles?: string[];
   maxReviews: number;
   tone: string;
 }
