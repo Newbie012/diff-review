@@ -1,0 +1,35 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 915,
+  "title": "fix(plugin-typeorm): load the files of each package on their own",
+  "sha": "3d5e2dcffb2cd2f771444e3192e0a87e7bb331ec",
+  "engine": "531fe40014d2ffb78f1965e6c5a541f7699d9a03",
+  "mode": "learn",
+  "status": "done",
+  "trigger": "learn",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-28T10:30:48Z",
+  "finishedAt": "2026-12-28T10:33:23.065Z",
+  "openedAt": "2026-12-28T10:19:07Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": null,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 1,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 94,
+    "turns": 5,
+    "cost": 0.8607605,
+    "inputTokens": 1442033,
+    "outputTokens": 32556,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
