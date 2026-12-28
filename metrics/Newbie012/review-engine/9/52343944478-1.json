@@ -1,0 +1,58 @@
+{
+  "repository": "Newbie012/review-engine",
+  "number": 9,
+  "title": "feat: ask GitHub for events when it can't reach the server",
+  "sha": "a8c944d0e50d285add22c505eb4e534300d44d04",
+  "engine": "531fe40014d2ffb78f1965e6c5a541f7699d9a03",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "diff-review[bot]",
+  "startedAt": "2026-12-28T17:07:46Z",
+  "finishedAt": "2026-12-28T17:13:18.673Z",
+  "openedAt": "2026-12-28T17:07:22Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "moderate",
+      "title": "A second comment in the same read is ignored",
+      "path": "engine/src/server/handle-event.ts",
+      "line": 74,
+      "body": "`hasRun` compares only the trigger and the PR, so the run just started for one comment also counts as the run for the next one. Two replies sent within 10 seconds, or while the server was down, give one 👀 and one run, where the webhook gives two. When a review read the PR between the two comments, that one run stops as already answered, because it carries the time of the first comment, and the second comment never gets an answer.\n\nFor a `reply`, check something that belongs to the comment itself, such as the reviewer's own 👀 on it, set after the run has started.",
+      "proof": "```ts\nit(\"should react to both comments that it finds together\", async ({ driver }) => {\n  const pull = driver.createPull({ labeledBy: driver.admin });\n  driver.hideServer({ minutesAgo: 1 });\n  const first = await driver.commentOnPull({ pull, by: driver.admin, text: \"@review-owl why?\" });\n  const second = await driver.commentOnPull({ pull, by: driver.admin, text: \"@review-owl and this?\" });\n\n  await driver.askForEvents();\n\n  expect(first.reactions).toEqual([\"eyes\"]);\n  expect(second.reactions).toEqual([\"eyes\"]); // [], and listRuns() has only the run of the first\n});\n```",
+      "rule": "",
+      "commentId": 5076648955
+    },
+    {
+      "number": 2,
+      "severity": "nitpick",
+      "title": "The test passes when the server asks GitHub anyway",
+      "path": "engine/test/node/server.spec.ts",
+      "line": 96,
+      "body": "It only looks for the line \"Asking GitHub for events.\", not for a request. With `reader.start()` moved out of the `if` in `node.ts`, every server asks GitHub and all 12 tests still pass. Expect the output not to contain `GitHub was asked`, which does fail then.",
+      "proof": "```sh\n# node.ts: reader.start() moved below the if, so it always runs\nvitest run --project review test/node/server.spec.ts\n# Tests  12 passed (12)\n```",
+      "rule": "",
+      "commentId": 5076648970
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 225,
+    "turns": 26,
+    "cost": 0.7343666,
+    "inputTokens": 859604,
+    "outputTokens": 19188,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
