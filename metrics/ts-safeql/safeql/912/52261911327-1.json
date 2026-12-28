@@ -1,0 +1,80 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 912,
+  "title": "fix(plugin-typeorm): run migrations that import an entity",
+  "sha": "ed4efdd352dd94b16ee1925a5d7104f51feb2f4f",
+  "engine": "1393cf6a2565eeaaf0481cf08bcc67ab414ffcc0",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-28T09:02:14Z",
+  "finishedAt": "2026-12-28T09:08:18.912Z",
+  "openedAt": "2026-12-28T08:59:32Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "moderate",
+      "title": "An edited JSON file keeps its old content",
+      "path": "packages/plugins/typeorm/src/project-files.ts",
+      "line": 49,
+      "body": "`tsx` caches a `.json` file without the namespace, so `unload` never removes it. When a migration imports `./table.json` and you edit that file in the editor, the database is rebuilt with the old content and then marked as up to date, so a restart doesn't correct it. Before this change, every project file that the run had loaded was removed, JSON included.",
+      "proof": "```ts\nit(\"should read a changed JSON file again\", async () => {\n  writeFile(\"table.json\", '{ \"column\": \"id\" }');\n  writeFile(\"a.ts\", `import table from \"./table.json\";\n    export class A1700000000000 {\n      async up(q) { await q.query(\\`CREATE TABLE member (\\${table.column} INT)\\`); }\n    }`);\n  await runMigrations();\n  await emptyDatabase();\n  writeFile(\"table.json\", '{ \"column\": \"code\" }');\n  await runMigrations();\n  expect(await listColumns(\"member\")).toEqual([\"code\"]); // [\"id\"], passes on main\n});\n```",
+      "rule": "",
+      "commentId": 5072149764
+    },
+    {
+      "number": 2,
+      "severity": "moderate",
+      "title": "Path aliases with `${configDir}` no longer resolve",
+      "path": "packages/plugins/typeorm/src/project-files.ts",
+      "line": 81,
+      "body": "The settings file is in the system's temporary folder and extends the project's `tsconfig.json`, so `${configDir}` now means that temporary folder. With `\"@/*\": [\"${configDir}/src/*\"]`, a migration that imports `@/tables` stops with `Cannot find module '@/tables'`. It worked before when ESLint ran in the project's folder.",
+      "proof": "```ts\nit(\"should resolve ${configDir} from the project\", async () => {\n  writeFile(\"tsconfig.json\", '{ \"compilerOptions\": { \"paths\": { \"@/*\": [\"${configDir}/*\"] } } }');\n  writeFile(\"name.ts\", 'export const name = \"member\";');\n  writeFile(\"create-member.ts\", `import { name } from \"@/name\";\\nconsole.log(name);\\n${CREATE_MEMBER}`);\n  process.chdir(folder);\n  await runMigrations(); // Error: Cannot find module '@/name', passes on main\n  expect(await listColumns(\"member\")).toEqual([\"id\"]);\n});\n```",
+      "rule": "",
+      "commentId": 5072149774
+    },
+    {
+      "number": 3,
+      "severity": "moderate",
+      "title": "Migrations outside the package with `typeorm` stop running",
+      "path": "packages/plugins/typeorm/src/project-files.ts",
+      "line": 36,
+      "body": "`typeorm` is now resolved from each migration file, also when the file only imports its types or is plain JavaScript. In a monorepo with `db/migrations` at the root and `typeorm` installed only in `packages/api`, every migration stops with `Cannot find module 'typeorm'`. Falling back to the plugin's own `typeorm`, with `createRequire(import.meta.url).resolve(name)`, makes the test below pass.",
+      "proof": "```ts\nit(\"should run a migration outside the package that has typeorm\", async () => {\n  const migrationsDir = fs.mkdtempSync(path.join(os.tmpdir(), \"db-\"));\n  fs.writeFileSync(path.join(migrationsDir, \"create-member.ts\"), CREATE_MEMBER);\n  const { url: databaseUrl, sql } = database;\n  // Run without NODE_PATH, which pnpm sets for its commands.\n  await plugin.factory({}).migrate?.({ databaseUrl, sql, migrationsDir, projectDir: __dirname });\n  // Error: Cannot find module 'typeorm', passes on main\n  expect(await listColumns(\"member\")).toEqual([\"id\"]);\n});\n```",
+      "rule": "",
+      "commentId": 5072149780
+    },
+    {
+      "number": 4,
+      "severity": "moderate",
+      "title": "No test notices when the project's `tsconfig.json` is ignored",
+      "path": "packages/plugins/typeorm/test/migrate.spec.ts",
+      "line": 115,
+      "body": "The description says that files are loaded with the nearest `tsconfig.json`, but all tests still pass when that file is never read. They also pass without the forced `experimentalDecorators`. A test whose folder has its own `tsconfig.json`, with a path alias and without `experimentalDecorators`, would guard both.",
+      "proof": "```sh\n# project-files.ts: remove `extends: tsconfig,`\nvitest run test/migrate.spec.ts # Tests  10 passed (10)\n# project-files.ts: remove `compilerOptions: { experimentalDecorators: true },` instead\nvitest run test/migrate.spec.ts # Tests  10 passed (10)\n```",
+      "rule": ".agents/skills/create-pr/SKILL.md",
+      "commentId": 5072149790
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 261,
+    "turns": 24,
+    "cost": 0.8961847,
+    "inputTokens": 1417825,
+    "outputTokens": 27749,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
