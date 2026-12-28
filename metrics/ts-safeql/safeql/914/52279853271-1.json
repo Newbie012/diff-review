@@ -1,0 +1,62 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 914,
+  "title": "feat(plugin-typeorm): check query builder chains on a repository",
+  "sha": "9fa781e0460ec8ae3fac5a0159e5e9f7cd8f5c73",
+  "engine": "531fe40014d2ffb78f1965e6c5a541f7699d9a03",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-28T10:53:39Z",
+  "finishedAt": "2026-12-28T10:56:32.790Z",
+  "openedAt": "2026-12-28T09:44:58Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 19,
+      "severity": "moderate",
+      "title": "An empty list in a parameter object gives a false error",
+      "path": "packages/plugins/typeorm/src/query-builder-reader.ts",
+      "line": 179,
+      "body": "With `const params = { ids: [] as number[] }; params.ids.push(1)`, the list is read as it was first written, so the SQL has `IN ()` and a correct query is reported as a syntax error. A list in a variable of its own is still fine, and so was this case before this push. Read an empty list in a property from its type.",
+      "proof": "```ts\nvalid: [\n  {\n    name: \"should accept a parameter list that starts empty\",\n    options: withConnection(),\n    code: toSource(dedent`\n      const params = { ids: [] as number[] };\n      params.ids.push(1);\n      members.createQueryBuilder(\"m\").where(\"m.id IN (:...ids)\", params).getMany();\n    `),\n    // Should have no errors but had 1:\n    // Invalid Query: syntax error at or near \")\"\n  },\n],\n```",
+      "rule": "",
+      "commentId": 5073076736
+    },
+    {
+      "number": 20,
+      "severity": "nitpick",
+      "title": "Two new conditions can go without a test failing",
+      "path": "packages/plugins/typeorm/src/query-builder-reader.ts",
+      "line": 132,
+      "body": "The tests still pass without the `SORT_ORDER` check here, and when every argument is read as `\"sql\"` in `readCall`. Without them, a chain with `orderBy(\"m.firstName\", direction)` or with an optional parameter is silently skipped. Add a wrong column next to each of the two.",
+      "proof": "```sh\n# const isKnown = !type.isUnion() || use === \"value\";\npnpm --filter @ts-safeql/plugin-typeorm test --run test/query-builder.spec.ts\n# Tests  20 passed (20)\n\n# const use = \"sql\";\npnpm --filter @ts-safeql/plugin-typeorm test --run test/query-builder.spec.ts\n# Tests  20 passed (20)\n```",
+      "rule": "CONTRIBUTING.md",
+      "commentId": 5073076742
+    }
+  ],
+  "resolved": [
+    16,
+    17,
+    18
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 93,
+    "turns": 5,
+    "cost": 2.0959808,
+    "inputTokens": 4993085,
+    "outputTokens": 78836,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
