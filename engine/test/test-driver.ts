@@ -814,6 +814,10 @@ export class TestDriver {
     return this.sync;
   }
 
+  disableAccount(account: string) {
+    this.state.suspendedAccounts.push(account);
+  }
+
   addAccounts(accounts: string[] | undefined) {
     this.updateAppInfo({ accounts });
   }

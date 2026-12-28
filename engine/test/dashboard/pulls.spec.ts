@@ -35,6 +35,26 @@ describe("pull requests", () => {
     expect(items).toEqual([expect.stringContaining(`Sell shoes shop#7 ${state} stranger`)]);
   });
 
+  it("should name the owner only of repositories that share a name", async ({ driver }) => {
+    // ARRANGE
+    driver.addAccounts(["octocat"]);
+    driver.createRepository({ name: "octocat/shop" });
+    driver.createPull({ repository: "acme/api", number: 1, title: "Sort" });
+    driver.createPull({ repository: "acme/shop", number: 7, title: "Sell" });
+    driver.createPull({ repository: "octocat/shop", number: 7, title: "Buy" });
+
+    // ACT
+    await driver.openPage({ person: driver.admin, path: "/pulls" });
+    const items = driver.listPageItems().toSorted();
+
+    // ASSERT
+    expect(items).toEqual([
+      expect.stringContaining("Sell acme/shop#7"),
+      expect.stringContaining("Sort api#1"),
+      expect.stringContaining("Buy octocat/shop#7"),
+    ]);
+  });
+
   it("should say that a review is running", async ({ driver }) => {
     // ARRANGE
     driver.createRun({ pull: driver.createPull() });

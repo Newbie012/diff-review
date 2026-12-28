@@ -71,6 +71,20 @@ describe("repositories of another account", () => {
     ]);
   });
 
+  it("should leave the dashboard when their account suspends the app", async ({ driver }) => {
+    // ARRANGE
+    driver.addAccounts(["octocat"]);
+    driver.createRepository({ name: repository });
+    driver.disableAccount("octocat");
+    await driver.signIn({ person: driver.admin });
+
+    // ACT
+    const { repositories } = await driver.readDashboard();
+
+    // ASSERT
+    expect(repositories).toEqual(["acme/shop", "acme/api"]);
+  });
+
   it("should follow a person's access there", async ({ driver }) => {
     // ARRANGE
     driver.addAccounts(["octocat"]);

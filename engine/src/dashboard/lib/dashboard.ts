@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { DashboardData } from "../../server/dashboard-data.ts";
 import { readApp, readDashboard, SignedOutError } from "@/lib/api";
+import { shortenName } from "@/lib/format";
 
 const WHILE_REVIEWING = 10_000;
 const OTHERWISE = 60_000;
@@ -36,6 +37,18 @@ export function useDashboard(): DashboardData {
   }
 
   return data;
+}
+
+export function useShortName() {
+  const { repositories, runs } = useDashboard();
+  const all = new Set([...repositories, ...runs.map(({ repository }) => repository)]);
+
+  return (name: string): string => {
+    const short = shortenName(name);
+    const [repository] = short.split("#");
+    const sameName = [...all].filter((other) => shortenName(other) === repository);
+    return sameName.length > 1 ? name : short;
+  };
 }
 
 export function useSave<T>(save: (value: T) => Promise<unknown>) {

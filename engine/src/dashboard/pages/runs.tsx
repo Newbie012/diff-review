@@ -12,8 +12,8 @@ import { PageHead } from "@/components/page-head";
 import { Cell, ROW, RowContent } from "@/components/row";
 import { StatusIcon } from "@/components/status-icon";
 import { TabList } from "@/components/tab-list";
-import { useDashboard } from "@/lib/dashboard";
-import { formatAge, formatDuration, formatMoney, shortenName } from "@/lib/format";
+import { useDashboard, useShortName } from "@/lib/dashboard";
+import { formatAge, formatDuration, formatMoney } from "@/lib/format";
 import { isWithin } from "@/lib/period";
 import { toPullName, toTone } from "@/lib/pulls";
 import { useRunAddress } from "@/lib/roles";
@@ -30,6 +30,7 @@ const TABS = [
 type InRepository = { repository: string };
 
 export function RunsPage() {
+  const shortenName = useShortName();
   const data = useDashboard();
   const period = usePeriod();
   const selected = useRepository();
@@ -103,6 +104,7 @@ export function RunsPage() {
 type RunRowProps = { run: PastRun };
 
 function RunRow({ run }: RunRowProps) {
+  const shortenName = useShortName();
   const { title, usage, finishedAt } = run;
   const toAddress = useRunAddress();
 

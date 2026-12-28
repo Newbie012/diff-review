@@ -6,7 +6,6 @@ import { PageHead } from "@/components/page-head";
 import { RuleTabs } from "@/components/rule-tabs";
 import { Button } from "@/components/ui/button";
 import { useDashboard } from "@/lib/dashboard";
-import { shortenName } from "@/lib/format";
 import { CONTRIBUTORS, ORGANIZATION, parseMemory } from "@/lib/memory";
 import { useCanEditMemory, useMemoryNames } from "@/lib/roles";
 import { usePageSearch, useRepository } from "@/lib/search";
@@ -89,6 +88,6 @@ function describeMemory(name: string): string {
   }
 
   return name.startsWith(CONTRIBUTORS)
-    ? `What to look for in the pull requests of ${shortenName(name)}. Learned from merged ones.`
+    ? `What to look for in the pull requests of ${name.slice(CONTRIBUTORS.length)}. Learned from merged ones.`
     : "Reviews of this repository follow these rules. Learned from merged pull requests.";
 }

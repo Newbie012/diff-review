@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { Hint } from "@/components/hint";
 
 export const ROW =
-  "group/row grid min-h-11.5 w-full grid-cols-[1.125rem_7.25rem_minmax(0,1fr)_auto_0.8125rem] items-center gap-x-3 rounded-[0.5625rem] px-3 py-2 text-left transition-colors duration-100 -outline-offset-2 hover:bg-row max-md:grid-cols-[1.125rem_minmax(0,1fr)_0.8125rem]";
+  "group/row grid min-h-11.5 w-full grid-cols-[1.125rem_8.25rem_minmax(0,1fr)_auto_0.8125rem] items-center gap-x-3 rounded-[0.5625rem] px-3 py-2 text-left transition-colors duration-100 -outline-offset-2 hover:bg-row max-md:grid-cols-[1.125rem_minmax(0,1fr)_0.8125rem]";
 
 type RowContentProps = {
   icon: ReactNode;
@@ -20,7 +20,9 @@ export function RowContent({ icon, iconHint, name, title, mark, children }: RowC
       <Hint text={iconHint}>
         <span className="grid place-items-center max-md:self-start max-md:pt-0.5">{icon}</span>
       </Hint>
-      <span className="truncate font-mono text-xs text-muted-foreground max-md:hidden">{name}</span>
+      <span title={name} className="truncate font-mono text-xs text-muted-foreground max-md:hidden">
+        {name}
+      </span>
       <span className="truncate text-base font-medium">{title}</span>
       <span className="flex items-center gap-5 whitespace-nowrap text-muted-foreground max-md:col-start-2 max-md:row-start-2 max-md:gap-3.5 max-md:overflow-hidden">
         <span className="shrink-0 font-mono text-xs md:hidden">{name}</span>

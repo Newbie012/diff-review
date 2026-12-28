@@ -10,8 +10,8 @@ import { useChangeSearch } from "@/components/filters";
 import { FindingItem } from "@/components/finding-item";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetTitle } from "@/components/ui/sheet";
-import { useDashboard } from "@/lib/dashboard";
-import { formatAge, formatDuration, formatMoney, shortenName } from "@/lib/format";
+import { useDashboard, useShortName } from "@/lib/dashboard";
+import { formatAge, formatDuration, formatMoney } from "@/lib/format";
 import { describeState, keepPull, listAllPulls, type Pull, toPullName } from "@/lib/pulls";
 import { useCan, useRunAddress } from "@/lib/roles";
 import { describeActive, describeMode, describeResult } from "@/lib/runs";
@@ -40,6 +40,7 @@ export function PullSheet() {
 type PullDetailsProps = { pull: Pull };
 
 function PullDetails({ pull }: PullDetailsProps) {
+  const shortenName = useShortName();
   const { repository, number, title, author, isOpen } = pull;
   const { runs: allRuns, activeRuns } = useDashboard();
   const can = useCan();

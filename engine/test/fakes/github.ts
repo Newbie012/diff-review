@@ -94,6 +94,7 @@ export class GitHubState {
   readonly events: WebhookEvent[] = [];
   personOnGitHub: PersonTestModel | undefined;
   isStuck = false;
+  readonly suspendedAccounts: string[] = [];
   stuckRequests = 0;
   private lastId = 100;
 
@@ -104,6 +105,10 @@ export class GitHubState {
 
   listAccounts(): string[] {
     return [...new Set([app.home, ...this.repositories.map(({ name }) => name)].map(toOwner))];
+  }
+
+  findSuspension(account: string): string | null {
+    return this.suspendedAccounts.includes(account) ? "2026-12-26T09:00:00Z" : null;
   }
 
   findInstallation(account: string): number {
@@ -159,12 +164,24 @@ function addAccountRoutes(github: Hono, state: GitHubState) {
   github.get("/app/installations", (c) => {
     return c.json(
       state.listAccounts().map((login) => {
-        return { id: state.findInstallation(login), account: { login }, suspended_at: null };
+        return {
+          id: state.findInstallation(login),
+          account: { login },
+          suspended_at: state.findSuspension(login),
+        };
       }),
     );
   });
 
   github.post("/app/installations/:id/access_tokens", (c) => {
+    const account = state.listAccounts().find((login) => {
+      return state.findInstallation(login) === Number(c.req.param("id"));
+    });
+
+    if (account === undefined || state.findSuspension(account) !== null) {
+      return c.json({ message: "This installation has been suspended" }, 403);
+    }
+
     const token = `installation-${c.req.param("id")}`;
     return c.json({ token, expires_at: expiry, permissions: {} }, 201);
   });
