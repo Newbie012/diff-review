@@ -1,8 +1,8 @@
 # diff-review
 
-A GitHub App that reviews SafeQL's PRs. It looks for real bugs, tries to prove each one, and gives the PR a score.
+A GitHub App that reviews the PRs of [SafeQL](https://github.com/ts-safeql/safeql), and those of its own code. It looks for real bugs, tries to prove each one, and gives the PR a score.
 
-The code is in [review-engine](https://github.com/Newbie012/review-engine), which also says [what the scores mean](https://github.com/Newbie012/review-engine#read-the-score) and [how it works](https://github.com/Newbie012/review-engine#how-it-works). Here are only SafeQL's settings, memory and metrics, and the workflow that runs the reviews.
+The code is in [review-engine](https://github.com/Newbie012/review-engine), which also says [what the scores mean](https://github.com/Newbie012/review-engine#read-the-score) and [how it works](https://github.com/Newbie012/review-engine#how-it-works). Here are the settings, the memory and the metrics, and the workflow that runs the reviews.
 
 ## Get a review
 
