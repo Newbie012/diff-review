@@ -1,0 +1,35 @@
+{
+  "repository": "Newbie012/review-engine",
+  "number": 13,
+  "title": "feat: add people by name, and turn on automatic reviews for them",
+  "sha": "06f2e3bccda0903ff0100e8b9dc3ff6bbceb4e89",
+  "engine": "6c63410e85ba4812e3fea40f5ad9764bba292f97",
+  "mode": "learn",
+  "status": "done",
+  "trigger": "learn",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-29T08:44:18Z",
+  "finishedAt": "2026-12-29T08:46:32.564Z",
+  "openedAt": "2026-12-29T08:18:05Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": null,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 5,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 69,
+    "turns": 6,
+    "cost": 1.3889051000000001,
+    "inputTokens": 3300999,
+    "outputTokens": 43022,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
