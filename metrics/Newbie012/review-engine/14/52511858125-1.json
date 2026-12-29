@@ -1,0 +1,47 @@
+{
+  "repository": "Newbie012/review-engine",
+  "number": 14,
+  "title": "fix: start a new session when the last one can't go on",
+  "sha": "d05717b7ce2a0f4a11cffa4077c698ce5d523eb4",
+  "engine": "6c63410e85ba4812e3fea40f5ad9764bba292f97",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "diff-review[bot]",
+  "startedAt": "2026-12-29T11:34:38Z",
+  "finishedAt": "2026-12-29T11:37:18.964Z",
+  "openedAt": "2026-12-29T11:34:15Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "moderate",
+      "title": "A slow failure leaves the PR on \"Reviewing\" forever",
+      "path": ".github/workflows/review.yml",
+      "line": 240,
+      "body": "The new session starts after any failure of a resumed one, also after its 40-minute timeout, but the whole job still stops at 45 minutes. GitHub then marks the job as `cancelled`, and `send` skips cancelled jobs: the comment and the status stay on \"Reviewing\", and no metrics are saved, where `main` says \"The last review didn't finish\". For example, a resumed review that times out at 40 minutes gets a second try of under 5; start the new session only when the first one ended quickly, or give the job enough time for both.",
+      "proof": "",
+      "rule": "",
+      "commentId": 5085283365
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 86,
+    "turns": 15,
+    "cost": 0.5163048,
+    "inputTokens": 493914,
+    "outputTokens": 9240,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
