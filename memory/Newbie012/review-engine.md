@@ -22,6 +22,7 @@ One rule per line, with the PR it comes from. The reviewer updates this file, an
 - With polling, each comment needs its own 👀 and run, as with the webhook, and only pushes found together may share one. After a change to how the server finds what already started, try two comments on one PR in one poll, a restart, and a start that failed (#9).
 - A picture that a home chooses can have any shape, and the dashboard shows it in a square. Try a wide and a tall PNG in a real browser: an SVG with a `viewBox` keeps its shape and hides the bug (#10).
 - A better title on the PR doesn't always reach the history: a PR with one commit can be squashed under the title of that commit. When you report a title, say that the squashed commit needs the new one too (#11).
+- The job in `review-fork.yml` that tries a fork's tests gets the PR's code in its own way, not with `read-pull`. When either changes how it gets code, give both the same repository. When that job gets another file, check the sentence in `AGENTS.md` that lists its files (#12).
 
 ## How to try things in a review
 
@@ -32,3 +33,4 @@ One rule per line, with the PR it comes from. The reviewer updates this file, an
 - For `wrangler dev`, use a copy with a real copy of `node_modules`, not a link to it, and without `build` in `wrangler.jsonc`. With a link it fails on the empty `package.json` of the sandbox (#9).
 - Prove a bug in the dashboard in `test/dashboard/`. For layout or the security policy, build the pages, start `server/node.ts` and open it in `chromium --headless` (~17, ~23, ~42).
 - A review can't build the `Dockerfile`, so follow its steps in a copy of `engine/` (~27, ~34, ~43).
+- The submodule scripts in `actions/read-pull/` run in a review without a real token: make a small repository in `$TMPDIR` with the public `octocat/Hello-World` as a submodule, by HTTPS and by SSH, next to one that doesn't exist, and put a made-up `gh` first in `PATH`. Use a new clone for each try, because after a failed one git can leave a folder empty and report no error (#12).
