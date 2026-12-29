@@ -1,0 +1,35 @@
+{
+  "repository": "Newbie012/review-engine",
+  "number": 17,
+  "title": "chore: use plain step names",
+  "sha": "dfd9594d07b9bcc8388447db444e791f70237f58",
+  "engine": "a6d191ccf159c77d4f653699e0c85d7a6fdf11b1",
+  "mode": "learn",
+  "status": "done",
+  "trigger": "learn",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-29T12:28:35Z",
+  "finishedAt": "2026-12-29T12:30:01.810Z",
+  "openedAt": "2026-12-29T12:21:30Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": null,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 2,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 26,
+    "turns": 4,
+    "cost": 0.4966573,
+    "inputTokens": 718844,
+    "outputTokens": 11758,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
