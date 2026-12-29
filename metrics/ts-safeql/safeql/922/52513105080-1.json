@@ -1,0 +1,35 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 922,
+  "title": "test: run two test suites at a time",
+  "sha": "d3ea92af76be96765ef9db380ff59cc814cd7061",
+  "engine": "6c63410e85ba4812e3fea40f5ad9764bba292f97",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "diff-review[bot]",
+  "startedAt": "2026-12-29T11:42:28Z",
+  "finishedAt": "2026-12-29T11:49:57.446Z",
+  "openedAt": "2026-12-29T11:33:31Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 5,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 366,
+    "turns": 14,
+    "cost": 0.3026097,
+    "inputTokens": 441941,
+    "outputTokens": 5680,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
