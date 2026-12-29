@@ -1,0 +1,35 @@
+{
+  "repository": "Newbie012/diff-review",
+  "number": 12,
+  "title": "chore: update the engine, for Claude Code 2.1.358",
+  "sha": "f800613688b8a9d0252b24f4c6087ef5d62a0284",
+  "engine": "8029281db754bd18243028a6b58c923408e8769f",
+  "mode": "learn",
+  "status": "done",
+  "trigger": "learn",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-29T12:35:17Z",
+  "finishedAt": "2026-12-29T12:36:49.147Z",
+  "openedAt": "2026-12-29T12:09:23Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": null,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 1,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 14,
+    "turns": 3,
+    "cost": 1.606095,
+    "inputTokens": 1318170,
+    "outputTokens": 11476,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
