@@ -1,0 +1,47 @@
+{
+  "repository": "Newbie012/diff-review",
+  "number": 12,
+  "title": "chore: update the engine, for Claude Code 2.1.358",
+  "sha": "8dce25225ae67fd9b9f682be0ba7e3992c039a5e",
+  "engine": "a6d191ccf159c77d4f653699e0c85d7a6fdf11b1",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "diff-review[bot]",
+  "startedAt": "2026-12-29T12:09:49Z",
+  "finishedAt": "2026-12-29T12:12:08.177Z",
+  "openedAt": "2026-12-29T12:09:23Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 2,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "major",
+      "title": "Reviews stay on Claude Code 2.1.345",
+      "path": ".github/workflows/review.yml",
+      "line": 18,
+      "body": "`c42555f` is review-engine#14. The update to Claude Code 2.1.358 is the next commit, review-engine#15, so after the merge every review still runs on the 2.1.345 that the action installs. `main` already has `c42555f` since #11, so this PR changes no file there. Use `5113beb2ab22e1a924a53dc37163b25b2bdbf1ba` here and in `metrics.yml`.",
+      "proof": "```sh\n# in a clone of review-engine\ngit grep -c \"claude-code@2.1.358\" c42555f -- .github/workflows/review.yml\n# (no match: the pinned commit doesn't install it)\ngit grep -c \"claude-code@2.1.358\" 5113beb -- .github/workflows/review.yml\n# 5113beb:.github/workflows/review.yml:1\n\n# in a clone of diff-review, with this PR as p12\ngit merge-tree --write-tree origin/main p12  # c89abd374b65d42675f6345438c4201feb57e398\ngit rev-parse 'origin/main^{tree}'           # c89abd374b65d42675f6345438c4201feb57e398, so the merge is empty\n```",
+      "rule": "",
+      "commentId": 5085602250
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 72,
+    "turns": 11,
+    "cost": 0.27774560000000004,
+    "inputTokens": 354580,
+    "outputTokens": 4642,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
