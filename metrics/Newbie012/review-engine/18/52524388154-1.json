@@ -1,0 +1,35 @@
+{
+  "repository": "Newbie012/review-engine",
+  "number": 18,
+  "title": "feat: show what's being saved, and what each role can do",
+  "sha": "09b5be6eae44dd279e8dfee6cc3d3c0399079204",
+  "engine": "8029281db754bd18243028a6b58c923408e8769f",
+  "mode": "learn",
+  "status": "done",
+  "trigger": "learn",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-29T12:51:13Z",
+  "finishedAt": "2026-12-29T12:52:41.960Z",
+  "openedAt": "2026-12-29T12:37:50Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": null,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 2,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 38,
+    "turns": 5,
+    "cost": 1.6095773999999996,
+    "inputTokens": 1476730,
+    "outputTokens": 17150,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
