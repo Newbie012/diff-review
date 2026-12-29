@@ -1,0 +1,35 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 925,
+  "title": "test: read the types of installed packages once",
+  "sha": "73e39ef6cda6fd573abb891adced54c9ef492d90",
+  "engine": "8029281db754bd18243028a6b58c923408e8769f",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-29T12:46:38Z",
+  "finishedAt": "2026-12-29T12:49:33.460Z",
+  "openedAt": "2026-12-29T12:34:36Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 5,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 100,
+    "turns": 7,
+    "cost": 1.1813851,
+    "inputTokens": 1059428,
+    "outputTokens": 13804,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
