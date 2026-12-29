@@ -1,0 +1,35 @@
+{
+  "repository": "Newbie012/review-engine",
+  "number": 16,
+  "title": "chore: get Claude Code 2.1.358 from the action",
+  "sha": "161834a2a2a4b54049c5c433c5f99ef49e4ebcfb",
+  "engine": "867538d98f45bdaf688422b4459c2b258f88d9eb",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-29T12:18:55Z",
+  "finishedAt": "2026-12-29T12:20:05.377Z",
+  "openedAt": "2026-12-29T12:15:29Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 5,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 10,
+    "turns": 3,
+    "cost": 1.5120902,
+    "inputTokens": 873773,
+    "outputTokens": 8403,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
