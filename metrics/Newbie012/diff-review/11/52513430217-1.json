@@ -1,0 +1,47 @@
+{
+  "repository": "Newbie012/diff-review",
+  "number": 11,
+  "title": "chore: update the engine, so a broken session doesn't stop reviews",
+  "sha": "3f70dfa0d20752f9d0edb3caee86af89fa76d3be",
+  "engine": "6c63410e85ba4812e3fea40f5ad9764bba292f97",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "diff-review[bot]",
+  "startedAt": "2026-12-29T11:44:28Z",
+  "finishedAt": "2026-12-29T11:47:37.577Z",
+  "openedAt": "2026-12-29T11:44:05Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 4,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "nitpick",
+      "title": "README tells people to opt in when they already are",
+      "path": "README.md",
+      "line": 11,
+      "body": "With this version, an admin who adds someone also turns on their automatic reviews, so after the next deploy a new person who follows \"opt in, under Settings\" finds it already on. The engine's own guide was changed for this, but this line wasn't. For example: \"**For all your PRs:** automatic reviews are on once an admin adds you. Turn them off or on under Settings in the dashboard.\"",
+      "proof": "",
+      "rule": "",
+      "commentId": null
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 123,
+    "turns": 14,
+    "cost": 0.3931985,
+    "inputTokens": 462210,
+    "outputTokens": 5463,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
