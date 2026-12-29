@@ -1,0 +1,35 @@
+{
+  "repository": "Newbie012/diff-review",
+  "number": 13,
+  "title": "chore: update the engine, for the dashboard",
+  "sha": "eed1170e16c0789b9a42f3d0095703d84878ad44",
+  "engine": "8029281db754bd18243028a6b58c923408e8769f",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-29T13:10:36Z",
+  "finishedAt": "2026-12-29T13:12:44.744Z",
+  "openedAt": "2026-12-29T12:51:29Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 5,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 61,
+    "turns": 8,
+    "cost": 0.7328911,
+    "inputTokens": 642784,
+    "outputTokens": 5201,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
