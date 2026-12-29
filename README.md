@@ -8,7 +8,7 @@ The code is in [review-engine](https://github.com/Newbie012/review-engine), whic
 
 You need a yes from an admin, and write access to the repository. An admin can also choose [your role](https://github.com/Newbie012/review-engine/blob/main/engine/docs/guide.md#who-can-do-what). Then:
 
-- **For all your PRs:** opt in, under Settings in [the dashboard](https://diff-review.eliya.app).
+- **For all your PRs:** turn on automatic reviews, under Settings in [the dashboard](https://diff-review.eliya.app), if an admin hasn't done it yet.
 - **For one PR:** write `@diff-review` in a comment.
 
 After that, it reviews every push, with [a few exceptions](https://github.com/Newbie012/review-engine/blob/main/engine/docs/guide.md#start-a-review).
