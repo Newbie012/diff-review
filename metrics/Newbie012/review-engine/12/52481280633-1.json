@@ -1,0 +1,52 @@
+{
+  "repository": "Newbie012/review-engine",
+  "number": 12,
+  "title": "feat: get the submodules of a repository",
+  "sha": "d16bab1609aafcc5aacf418cdff8b9b198c9fd20",
+  "engine": "6c63410e85ba4812e3fea40f5ad9764bba292f97",
+  "mode": "reply",
+  "status": "done",
+  "trigger": "reply",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-29T08:25:06Z",
+  "finishedAt": "2026-12-29T08:26:59.210Z",
+  "openedAt": "2026-12-29T08:18:05Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 4,
+  "findings": [
+    {
+      "number": 5,
+      "severity": "nitpick",
+      "title": "The list of files for the fork's test job is outdated",
+      "path": "engine/AGENTS.md",
+      "line": 46,
+      "body": "It says that the job that tries the tests of a fork gets only `engine/src/review/actions.ts`, `engine/src/review/fork/` and the steps that prepare the repository. Since the last push it also gets `engine/actions/read-pull/get-submodules.sh`. Add that file to the sentence.",
+      "proof": "",
+      "rule": "",
+      "commentId": null
+    }
+  ],
+  "resolved": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 42,
+    "turns": 6,
+    "cost": 0.6503680000000001,
+    "inputTokens": 886461,
+    "outputTokens": 16946,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
