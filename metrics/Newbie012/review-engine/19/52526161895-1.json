@@ -1,0 +1,49 @@
+{
+  "repository": "Newbie012/review-engine",
+  "number": 19,
+  "title": "feat: leave archived repositories out of the dashboard",
+  "sha": "3f34db6e20a1e32795efa8113c884fd06ccac33a",
+  "engine": "8029281db754bd18243028a6b58c923408e8769f",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-29T13:02:16Z",
+  "finishedAt": "2026-12-29T13:04:38.083Z",
+  "openedAt": "2026-12-29T12:53:55Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 4,
+  "findings": [
+    {
+      "number": 3,
+      "severity": "nitpick",
+      "title": "The overview drops the cost of archived repositories",
+      "path": "engine/src/server/insider.ts",
+      "line": 105,
+      "body": "When all repositories that someone manages are archived, \"Time per review\" and \"Cost\" disappear from their overview, while the page with runs still shows the $1.50. `overview.tsx` looks for a repository whose cost they can see in `repositories`, which no longer has the archived ones. Let `shown` there use the names in `roles` when no repository is chosen.",
+      "proof": "```ts\nit(\"should show the cost to a manager with only an archived repository\", async ({ driver }) => {\n  const person = driver.createPerson({ login: \"dana\" });\n  driver.createApproval(person);\n  driver.createRepository({ name: \"acme/old\", isArchived: true });\n  driver.setAccess({ person, repository: \"acme/old\", access: \"maintain\" });\n  driver.createMetrics({ repository: \"acme/old\", number: 6 });\n\n  await driver.openPage({ person, path: \"/\" });\n\n  expect(driver.readPage()).toContain(\"Cost $1.50\"); // \"Findings 0 Resolved – Reviews 1 Last 7 days\"\n});\n```",
+      "rule": "",
+      "commentId": 5086099993
+    }
+  ],
+  "resolved": [
+    2
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 68,
+    "turns": 5,
+    "cost": 1.3012118000000004,
+    "inputTokens": 1289692,
+    "outputTokens": 12030,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
