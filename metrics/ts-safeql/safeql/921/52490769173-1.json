@@ -1,0 +1,69 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 921,
+  "title": "docs: shorten the release notes of 6.2 and split features from bug fixes",
+  "sha": "5b37dfdb87911004824f2a5a8abb4b8b74cca764",
+  "engine": "6c63410e85ba4812e3fea40f5ad9764bba292f97",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "diff-review[bot]",
+  "startedAt": "2026-12-29T09:25:34Z",
+  "finishedAt": "2026-12-29T09:32:41.917Z",
+  "openedAt": "2026-12-29T09:25:08Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "moderate",
+      "title": "Kysely's insert and update helpers don't report `null`",
+      "path": ".changeset/fix-2-null-writes.md",
+      "line": 5,
+      "body": "The note says that a `null` is also reported in Kysely's insert and update helpers, but `.values({ name })` and `.set({ name })` give no error, even with `builder: true`. The old entry named only `sql.val(value)` and values inside nested `sql` fragments. For example: \"This also works with `sql({ name })` in Postgres.js, and with `sql.val(name)` and nested `sql` fragments in Kysely.\"",
+      "proof": "```ts\n// plugins: [kysely({ builder: true })], member.name is TEXT NOT NULL\ninvalid: [\n  {\n    options: withConnection(),\n    code: `\n      import { Kysely } from \"kysely\";\n      declare const db: Kysely<any>;\n      export const add = (name: string | null) =>\n        db.insertInto(\"member\").values({ name }).execute();\n    `,\n    errors: [{ messageId: \"invalidQuery\" }], // Should have 1 error but had 0: []\n  },\n],\n```",
+      "rule": "",
+      "commentId": 5084146367
+    },
+    {
+      "number": 2,
+      "severity": "moderate",
+      "title": "Prisma and Slonik still refuse a `string` for a `uuid`",
+      "path": ".changeset/fix-4-strings-for-ids.md",
+      "line": 5,
+      "body": "The note says that a `string` is accepted for a `uuid` column, without an exception. With Prisma and Slonik the same query still gives `operator does not exist: uuid = text`, as the old entry said. Add that sentence back: \"With Prisma and Slonik, a `string` for a `uuid` is still an error.\"",
+      "proof": "```ts\n// targets: [{ tag: \"prisma.+($queryRaw|$executeRaw)\", transform: \"{type}[]\" }]\nexport const find = (id: string) =>\n  prisma.$queryRaw<{ name: string }[]>`SELECT name FROM member WHERE public_id = ${id}`;\n// error  Invalid Query: operator does not exist: uuid = text\n\n// plugins: [slonik()]\nexport const findCustomer = (id: string) =>\n  sql.type(z.object({ name: z.string() }))`SELECT name FROM customer WHERE public_id = ${id}`;\n// error  Invalid Query: operator does not exist: uuid = text\n```",
+      "rule": "",
+      "commentId": 5084146383
+    },
+    {
+      "number": 3,
+      "severity": "nitpick",
+      "title": "The TypeORM example reports nothing without `dataSource`",
+      "path": ".changeset/feature-typeorm.md",
+      "line": 10,
+      "body": "With `plugins: [typeorm()]`, this query builder chain is skipped without a message. It is only checked once `dataSource` names the file that exports the `DataSource`, which the old entry showed. Add the setting to the example: `// typeorm({ dataSource: \"src/data-source.ts\" })`.",
+      "proof": "```ts\nexport const list = () =>\n  dataSource.getRepository(Person).createQueryBuilder(\"m\").where(\"m.age > 18\").getMany();\n// plugins: [typeorm()]                                      -> no error\n// plugins: [typeorm({ dataSource: \"src/data-source.ts\" })]  -> column m.age does not exist\n```",
+      "rule": "",
+      "commentId": 5084146404
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 334,
+    "turns": 30,
+    "cost": 0.7937978000000001,
+    "inputTokens": 1293985,
+    "outputTokens": 19345,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
