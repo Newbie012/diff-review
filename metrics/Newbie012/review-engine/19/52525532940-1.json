@@ -1,0 +1,49 @@
+{
+  "repository": "Newbie012/review-engine",
+  "number": 19,
+  "title": "feat: leave archived repositories out of the dashboard",
+  "sha": "7608adbc174d90691a925a11bc70bacaec82ca37",
+  "engine": "8029281db754bd18243028a6b58c923408e8769f",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-29T12:58:13Z",
+  "finishedAt": "2026-12-29T13:00:23.896Z",
+  "openedAt": "2026-12-29T12:53:55Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 2,
+      "severity": "moderate",
+      "title": "With only archived repositories, the old reviews are hidden",
+      "path": "engine/src/server/insider.ts",
+      "line": 105,
+      "body": "Someone who isn't an admin and can open only archived repositories sees \"You can't open any repository that review-owl reviews. Ask for access on GitHub.\" on the overview and the PR page, instead of their old reviews. The description says that these stay for everyone who could see them before, and the server still sends them. The check in `shell.tsx` takes an empty `repositories` for no access: let it look at whether `roles` is empty.",
+      "proof": "```ts\nit(\"should show the old reviews to someone with only an archived repository\", async ({ driver }) => {\n  const person = driver.createPerson({ login: \"dana\" });\n  driver.createApproval(person);\n  driver.createRepository({ name: \"acme/old\", isArchived: true });\n  driver.setAccess({ person, repository: \"acme/old\", access: \"admin\" });\n  driver.createMetrics({ repository: \"acme/old\", number: 6 });\n\n  await driver.openPage({ person, path: \"/pulls\" });\n  await driver.pressOnPage(\"Closed\"); // There is no \"Closed\" to press. The page says: … You can't open any repository that review-owl reviews.\n\n  expect(driver.listPageItems()).toEqual([expect.stringContaining(\"old#6\")]);\n});\n```",
+      "rule": "",
+      "commentId": 5086057149
+    }
+  ],
+  "resolved": [
+    1
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 64,
+    "turns": 6,
+    "cost": 1.0503958000000002,
+    "inputTokens": 830550,
+    "outputTokens": 8596,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}

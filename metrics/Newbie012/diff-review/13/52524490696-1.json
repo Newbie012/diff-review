@@ -1,0 +1,35 @@
+{
+  "repository": "Newbie012/diff-review",
+  "number": 13,
+  "title": "chore: update the engine, for the people list",
+  "sha": "984d292742acf49e6dfadab81b3f8bf21fc825ba",
+  "engine": "8029281db754bd18243028a6b58c923408e8769f",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "diff-review[bot]",
+  "startedAt": "2026-12-29T12:52:04Z",
+  "finishedAt": "2026-12-29T12:53:51.066Z",
+  "openedAt": "2026-12-29T12:51:29Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 5,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 53,
+    "turns": 11,
+    "cost": 0.48312030000000006,
+    "inputTokens": 278932,
+    "outputTokens": 2736,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}

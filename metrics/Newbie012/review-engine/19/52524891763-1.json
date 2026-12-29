@@ -1,0 +1,47 @@
+{
+  "repository": "Newbie012/review-engine",
+  "number": 19,
+  "title": "feat: leave archived repositories out of the dashboard",
+  "sha": "4a07af414c618f271bada6f94896646ab57c2fef",
+  "engine": "8029281db754bd18243028a6b58c923408e8769f",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "diff-review[bot]",
+  "startedAt": "2026-12-29T12:54:16Z",
+  "finishedAt": "2026-12-29T12:56:50.792Z",
+  "openedAt": "2026-12-29T12:53:55Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "moderate",
+      "title": "People lose rules about themselves when a repository is archived",
+      "path": "engine/src/server/insider.ts",
+      "line": 135,
+      "body": "Someone who isn't an admin no longer sees a rule in their own memory when it names a PR of an archived repository, even one that also names an active repository. The reviewer still follows that rule, and the guide says that everyone can read what it remembers about their own PRs. For example, `- Test empty lists (acme/old#6, acme/shop#2).` disappears once `acme/old` is archived: keep the roles in archived repositories for filtering the memory, and leave those repositories only out of the list.",
+      "proof": "```ts\nit(\"should keep a rule about someone that names an archived repository\", async ({ driver }) => {\n  const person = driver.createPerson({ login: \"dana\" });\n  driver.createApproval(person);\n  driver.createRepository({ name: \"acme/old\", isArchived: true });\n  driver.setAccess({ person, repository: \"acme/old\", access: \"write\" });\n  driver.setAccess({ person, repository: \"acme/shop\", access: \"write\" });\n  const text = \"- Test empty lists (acme/old#6, acme/shop#2).\\n- Other (acme/shop#1).\\n\";\n  driver.createMemory({ about: \"contributors/dana\", text });\n\n  await driver.signIn({ person });\n  const { memories } = await driver.readDashboard();\n\n  expect(memories[\"contributors/dana\"]?.text).toContain(\"Test empty lists\"); // \"- Other (acme/shop#1).\\n\"\n});\n```",
+      "rule": "",
+      "commentId": 5086021899
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 68,
+    "turns": 17,
+    "cost": 0.7970466,
+    "inputTokens": 416282,
+    "outputTokens": 5390,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}

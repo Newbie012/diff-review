@@ -1,0 +1,37 @@
+{
+  "repository": "Newbie012/review-engine",
+  "number": 19,
+  "title": "feat: leave archived repositories out of the dashboard",
+  "sha": "f1051b41904cb0fe7ceb3371a89606f19ce54dc3",
+  "engine": "8029281db754bd18243028a6b58c923408e8769f",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-29T13:05:56Z",
+  "finishedAt": "2026-12-29T13:07:57.136Z",
+  "openedAt": "2026-12-29T12:53:55Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 5,
+  "findings": [],
+  "resolved": [
+    3
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 30,
+    "turns": 4,
+    "cost": 1.4166552000000003,
+    "inputTokens": 1535775,
+    "outputTokens": 13421,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
