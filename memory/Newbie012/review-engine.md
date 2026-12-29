@@ -25,6 +25,8 @@ One rule per line, with the PR it comes from. The reviewer updates this file, an
 - The job in `review-fork.yml` that tries a fork's tests gets the PR's code in its own way, not with `read-pull`. When either changes how it gets code, give both the same repository. When that job gets another file, check the sentence in `AGENTS.md` that lists its files (#12).
 - In a list with suggestions, `items` of Base UI's `Autocomplete` must have every row that is drawn, also an extra one such as "Add … from GitHub", or the arrow keys skip it. Its highlight can outlive a change of `autoHighlight` by one key, so Enter can choose another row than the text says (#13).
 - When a PR adds a "Don't say" word to `GLOSSARY.md`, search its own new files, functions and types for that word. Names of GitHub's own fields may stay (#13).
+- Compare every new name with the "Don't say" column, also the names of steps, jobs and actions in workflows and in the examples of the docs. The steps in `.github/prepare-review/` are "prepare", not "setup", but a step that only installs a tool may be "Set up Go" (#17).
+- The code has no comments, so the name of a workflow step can be the only place with its reason, above all for a step that protects data. When a PR shortens or removes such a name, search the docs for the reason, and report it when it's gone (#17).
 - A step that runs out of time fails, but a job that does is `cancelled`, and `send` in `review.yml` skips after a cancelled job: the PR stays on "Reviewing" and no metrics are saved. When a workflow gets a step that is slow or tries again, add up the `timeout-minutes` of the steps that can run after each other, with some minutes for the rest, and compare that with the job's (#14).
 
 ## How to try things in a review
@@ -40,3 +42,4 @@ One rule per line, with the PR it comes from. The reviewer updates this file, an
 - A review can't build the `Dockerfile`, so follow its steps in a copy of `engine/` (~27, ~34, ~43).
 - The submodule scripts in `actions/read-pull/` run in a review without a real token: make a small repository in `$TMPDIR` with the public `octocat/Hello-World` as a submodule, by HTTPS and by SSH, next to one that doesn't exist, and put a made-up `gh` first in `PATH`. Use a new clone for each try, because after a failed one git can leave a folder empty and report no error (#12).
 - A review can't run a workflow. To see when a step counts as failed and which outputs it leaves, download the action at its pinned commit and `StepsRunner.cs` of `actions/runner`, and read them (#14).
+- To check that a PR changes only names in workflows, load each file of `base/` and `pr/` with Python's `yaml`, drop every `name`, and compare the rest. Then search the code and docs for each old name (#17).
