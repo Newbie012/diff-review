@@ -1,0 +1,37 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 923,
+  "title": "fix(plugin-typeorm): check query builders on an EntitySchema",
+  "sha": "738d3374c11518053c2197a1fafec59799670368",
+  "engine": "a6d191ccf159c77d4f653699e0c85d7a6fdf11b1",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-29T12:10:24Z",
+  "finishedAt": "2026-12-29T12:12:26.626Z",
+  "openedAt": "2026-12-29T11:37:27Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 5,
+  "findings": [],
+  "resolved": [
+    10
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 27,
+    "turns": 5,
+    "cost": 1.4170192,
+    "inputTokens": 2975011,
+    "outputTokens": 46432,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
