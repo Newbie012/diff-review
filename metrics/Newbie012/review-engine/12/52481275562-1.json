@@ -1,0 +1,35 @@
+{
+  "repository": "Newbie012/review-engine",
+  "number": 12,
+  "title": "feat: get the submodules of a repository",
+  "sha": "828e355fe988ade8b60cec66a3129ae6f03f24bc",
+  "engine": "6c63410e85ba4812e3fea40f5ad9764bba292f97",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-29T08:47:47Z",
+  "finishedAt": "2026-12-29T08:49:10.103Z",
+  "openedAt": "2026-12-29T08:18:05Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 5,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 15,
+    "turns": 3,
+    "cost": 0.9740001000000003,
+    "inputTokens": 1795520,
+    "outputTokens": 28835,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
