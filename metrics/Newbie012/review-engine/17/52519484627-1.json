@@ -1,0 +1,58 @@
+{
+  "repository": "Newbie012/review-engine",
+  "number": 17,
+  "title": "chore: use plain step names",
+  "sha": "5103b95e4341458742417393a93a7c12cdc32fe0",
+  "engine": "a6d191ccf159c77d4f653699e0c85d7a6fdf11b1",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "diff-review[bot]",
+  "startedAt": "2026-12-29T12:21:54Z",
+  "finishedAt": "2026-12-29T12:23:56.157Z",
+  "openedAt": "2026-12-29T12:21:30Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 4,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "nitpick",
+      "title": "\"Setup\" is a word the glossary says to avoid",
+      "path": ".github/prepare-review/action.yml",
+      "line": 1,
+      "body": "The glossary calls these steps **Preparation** and lists \"setup\" under \"Don't say\", because setup here means creating the app. The new names use it here, in \"Find setup\" in `review.yml` and in the example in `docs/prepare.md`. For example: \"Preparation\", \"Find preparation\", and \"Prepare PR\" instead of \"Set up PR\".",
+      "proof": "",
+      "rule": "engine/AGENTS.md",
+      "commentId": 5085706565
+    },
+    {
+      "number": 2,
+      "severity": "nitpick",
+      "title": "\"Clean up workspace\" hides that the step protects private data",
+      "path": ".github/workflows/review.yml",
+      "line": 183,
+      "body": "The old name said why `.git` and `settings.json` are deleted before Claude runs: they hold data of other repositories. No doc says this about the step, so it now looks like optional tidying, and the description says only one step had its reason in its name. Keep it short but specific, such as \"Remove data of other repositories\", or add a line to `easy-to-get-wrong.md`.",
+      "proof": "",
+      "rule": "",
+      "commentId": 5085706568
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 57,
+    "turns": 14,
+    "cost": 0.34351499999999996,
+    "inputTokens": 372855,
+    "outputTokens": 6589,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
