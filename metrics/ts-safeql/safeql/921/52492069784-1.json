@@ -1,0 +1,35 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 921,
+  "title": "docs: shorten the release notes of 6.2 and split features from bug fixes",
+  "sha": "af94610aacf2f0ed1d3ca5e1ddb080d09f1b1576",
+  "engine": "6c63410e85ba4812e3fea40f5ad9764bba292f97",
+  "mode": "review",
+  "status": "failed",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-29T09:33:28Z",
+  "finishedAt": "2026-12-29T09:35:04.519Z",
+  "openedAt": "2026-12-29T09:25:08Z",
+  "author": "Newbie012",
+  "failedStep": "review",
+  "score": null,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 0,
+    "turns": 0,
+    "cost": 0.7937978000000001,
+    "inputTokens": 1293985,
+    "outputTokens": 19345,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
