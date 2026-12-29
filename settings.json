@@ -10,7 +10,16 @@
     {
       "login": "Newbie012",
       "id": 10504365
+    },
+    {
+      "login": "diff-review",
+      "id": 374051389
     }
   ],
-  "approved": []
+  "approved": [
+    {
+      "login": "diff-review",
+      "id": 374051389
+    }
+  ]
 }
