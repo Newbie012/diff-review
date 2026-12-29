@@ -23,6 +23,8 @@ One rule per line, with the PR it comes from. The reviewer updates this file, an
 - A picture that a home chooses can have any shape, and the dashboard shows it in a square. Try a wide and a tall PNG in a real browser: an SVG with a `viewBox` keeps its shape and hides the bug (#10).
 - A better title on the PR doesn't always reach the history: a PR with one commit can be squashed under the title of that commit. When you report a title, say that the squashed commit needs the new one too (#11).
 - The job in `review-fork.yml` that tries a fork's tests gets the PR's code in its own way, not with `read-pull`. When either changes how it gets code, give both the same repository. When that job gets another file, check the sentence in `AGENTS.md` that lists its files (#12).
+- In a list with suggestions, `items` of Base UI's `Autocomplete` must have every row that is drawn, also an extra one such as "Add … from GitHub", or the arrow keys skip it. Its highlight can outlive a change of `autoHighlight` by one key, so Enter can choose another row than the text says (#13).
+- When a PR adds a "Don't say" word to `GLOSSARY.md`, search its own new files, functions and types for that word. Names of GitHub's own fields may stay (#13).
 
 ## How to try things in a review
 
@@ -30,6 +32,8 @@ One rule per line, with the PR it comes from. The reviewer updates this file, an
 - `test/server/` runs twice: on Node as `server`, and in Cloudflare's simulator as `cloudflare`. Run both after a change there, the second in a copy in `$TMPDIR`, because the review's sandbox breaks it (~23, ~32).
 - To count requests to GitHub, add a counter to `createGitHubFetch` in a copy of `test/test-driver.ts` (#8).
 - In a test of polling, use `usePolling({ minutesAgo: 1 })` or more. With 0, the event and its run fall in the same second, `hasRun` doesn't find the run in the fake, and a bug stays hidden (#9).
+- `writeOnPage` pastes the whole text at once, which hides bugs between two letters. Try a field with `typeOnPage` too: letter by letter, with a letter more or less after a full match, cleared, and with the arrow keys before and after typing (#13).
+- The fake GitHub finds a person only with the same capitals, and the real one with any. A 404 for `@Xavier` in a test is no bug (#13).
 - For `wrangler dev`, use a copy with a real copy of `node_modules`, not a link to it, and without `build` in `wrangler.jsonc`. With a link it fails on the empty `package.json` of the sandbox (#9).
 - Prove a bug in the dashboard in `test/dashboard/`. For layout or the security policy, build the pages, start `server/node.ts` and open it in `chromium --headless` (~17, ~23, ~42).
 - A review can't build the `Dockerfile`, so follow its steps in a copy of `engine/` (~27, ~34, ~43).
