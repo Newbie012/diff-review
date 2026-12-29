@@ -1,0 +1,80 @@
+{
+  "repository": "Newbie012/review-engine",
+  "number": 13,
+  "title": "feat: add people by name, and turn on automatic reviews for them",
+  "sha": "cced87ed7c6bdd9e54ae40d7e4d731364cf036dc",
+  "engine": "6c63410e85ba4812e3fea40f5ad9764bba292f97",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "diff-review[bot]",
+  "startedAt": "2026-12-29T08:18:28Z",
+  "finishedAt": "2026-12-29T08:24:37.993Z",
+  "openedAt": "2026-12-29T08:18:05Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "moderate",
+      "title": "Enter approves someone other than the typed username",
+      "path": "engine/src/dashboard/components/add-person.tsx",
+      "line": 36,
+      "body": "The first suggestion is highlighted, also when it only contains the typed text. To add `sam`, who isn't in a repository yet, an admin types `sam` and presses Enter, and `samuel` gets the approval and automatic reviews. The old form approved exactly what was typed. Without `autoHighlight`, Enter adds nobody until the admin picks a row.",
+      "proof": "```ts\nit(\"should add the username that was typed\", async ({ driver }) => {\n  driver.createPerson({ login: \"sam\" });\n  const other = driver.createPerson({ login: \"samuel\" });\n  driver.setAccess({ person: other, repository: \"acme/shop\", access: \"write\" });\n  await driver.openPage({ person: driver.admin, path: \"/settings\" });\n\n  await userEvent.setup().type(screen.getByLabelText(\"Add a person\"), \"sam{Enter}\");\n  await act(() => new Promise((resolve) => setTimeout(resolve, 300)));\n\n  const approved = await driver.listApprovals();\n  expect(approved.map(({ login }) => login)).toEqual([\"sam\"]); // [\"samuel\"]\n});\n```",
+      "rule": "",
+      "commentId": 5083556266
+    },
+    {
+      "number": 2,
+      "severity": "moderate",
+      "title": "The page promises automatic reviews that viewers never get",
+      "path": "engine/src/dashboard/components/people-roles.tsx",
+      "line": 46,
+      "body": "The suggestions include people with only read access, and adding one turns their switch on. The text then says that each PR they open gets a review, but a viewer's PR gets none, and a viewer can't start one either. The old text had the condition: \"It works in repositories where you're a developer or more.\" Put it back here.",
+      "proof": "```ts\nit(\"should review each PR of someone with automatic reviews\", async ({ driver }) => {\n  const author = driver.createPerson({ login: \"dana\" });\n  driver.setAccess({ person: author, repository: \"acme/shop\", access: \"read\" });\n  await driver.openPage({ person: driver.admin, path: \"/settings\" });\n  await driver.writeOnPage({ label: \"Add a person\", text: \"dana\" });\n  await driver.chooseOnPage(\"dana\"); // the switch is on now\n\n  const pull = await driver.openPull({ author, isFork: true });\n\n  expect(driver.readPage()).toContain(\"each PR they open gets one\");\n  expect(driver.listLabels({ pull })).toEqual([app.name]); // []\n});\n```",
+      "rule": "",
+      "commentId": 5083556275
+    },
+    {
+      "number": 3,
+      "severity": "nitpick",
+      "title": "No test notices when the new limits are gone",
+      "path": "engine/src/server/filter-data.ts",
+      "line": 24,
+      "body": "Sending `optedIn` to everyone, unlocking the add field or the switches during a save, and enabling the switch of another admin from `app.json` all leave the tests green. That last switch would then change the admin's own reviews. The old test did check that `Approve` was locked. `roles.spec.ts` already checks that `approved` is hidden, so `optedIn` needs one line there, and `listLocks` in the fake browser leaves out switches and read-only fields.",
+      "proof": "```sh\n# filter-data.ts: optedIn: settings.optedIn\nvitest run --project server            # Tests  206 passed (206)\n# people-roles.tsx: isLocked={false} on AddPerson\nvitest run test/dashboard/settings.spec.ts  # Tests  16 passed (16)\n# people-roles.tsx: disabled={isPending} instead of {isPending || !isSelf}\nvitest run test/dashboard/settings.spec.ts  # Tests  16 passed (16)\n```",
+      "rule": "",
+      "commentId": 5083556284
+    },
+    {
+      "number": 4,
+      "severity": "nitpick",
+      "title": "The new code uses a word the glossary forbids",
+      "path": "engine/src/server/list-collaborators.ts",
+      "line": 21,
+      "body": "This PR adds **Candidate** to the glossary with \"collaborator\" under \"Don't say\", but the file and its function are called `list-collaborators.ts` and `listCollaborators`, and return candidates. Names have to follow the glossary too, for example `find-candidates.ts` and `findCandidates`. GitHub's own field in the query can stay.",
+      "proof": "",
+      "rule": "engine/AGENTS.md",
+      "commentId": 5083556290
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 293,
+    "turns": 15,
+    "cost": 0.6060329999999999,
+    "inputTokens": 635590,
+    "outputTokens": 16688,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
