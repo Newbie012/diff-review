@@ -1,0 +1,35 @@
+{
+  "repository": "Newbie012/diff-review",
+  "number": 11,
+  "title": "chore: update the engine, so a broken session doesn't stop reviews",
+  "sha": "8dce25225ae67fd9b9f682be0ba7e3992c039a5e",
+  "engine": "a6d191ccf159c77d4f653699e0c85d7a6fdf11b1",
+  "mode": "learn",
+  "status": "done",
+  "trigger": "learn",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-29T11:53:51Z",
+  "finishedAt": "2026-12-29T11:55:20.150Z",
+  "openedAt": "2026-12-29T11:44:05Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": null,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 1,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 13,
+    "turns": 3,
+    "cost": 0.5222468,
+    "inputTokens": 954826,
+    "outputTokens": 8743,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
