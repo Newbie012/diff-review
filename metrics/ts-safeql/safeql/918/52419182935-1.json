@@ -1,0 +1,37 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 918,
+  "title": "fix(plugin-postgres-js): check queries on a client in a property or with an extended type",
+  "sha": "c68856bbbc986c50832f6d85781961451735fb68",
+  "engine": "6c63410e85ba4812e3fea40f5ad9764bba292f97",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-29T00:43:40Z",
+  "finishedAt": "2026-12-29T00:49:11.711Z",
+  "openedAt": "2026-12-28T13:58:16Z",
+  "author": "abrahamguo",
+  "failedStep": null,
+  "score": 5,
+  "findings": [],
+  "resolved": [
+    1,
+    2
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 105,
+    "turns": 44,
+    "cost": 1.9850531999999999,
+    "inputTokens": 428350,
+    "outputTokens": 12673,
+    "models": [
+      "claude-opus-5-6"
+    ]
+  }
+}
