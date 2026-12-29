@@ -1,0 +1,35 @@
+{
+  "repository": "Newbie012/review-engine",
+  "number": 11,
+  "title": "fix: run a fork's drafted tests from pr/, and say \"Not tested\" when there is no test",
+  "sha": "555169f6928c9ec9402ee60e48ced3cda1a26737",
+  "engine": "6c63410e85ba4812e3fea40f5ad9764bba292f97",
+  "mode": "learn",
+  "status": "done",
+  "trigger": "learn",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-29T08:25:47Z",
+  "finishedAt": "2026-12-29T08:28:03.473Z",
+  "openedAt": "2026-12-29T08:18:05Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": null,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 1,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 62,
+    "turns": 4,
+    "cost": 0.44951399999999997,
+    "inputTokens": 552610,
+    "outputTokens": 12979,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
