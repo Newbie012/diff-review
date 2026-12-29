@@ -25,6 +25,7 @@ One rule per line, with the PR it comes from. The reviewer updates this file, an
 - The job in `review-fork.yml` that tries a fork's tests gets the PR's code in its own way, not with `read-pull`. When either changes how it gets code, give both the same repository. When that job gets another file, check the sentence in `AGENTS.md` that lists its files (#12).
 - In a list with suggestions, `items` of Base UI's `Autocomplete` must have every row that is drawn, also an extra one such as "Add … from GitHub", or the arrow keys skip it. Its highlight can outlive a change of `autoHighlight` by one key, so Enter can choose another row than the text says (#13).
 - When a PR adds a "Don't say" word to `GLOSSARY.md`, search its own new files, functions and types for that word. Names of GitHub's own fields may stay (#13).
+- A step that runs out of time fails, but a job that does is `cancelled`, and `send` in `review.yml` skips after a cancelled job: the PR stays on "Reviewing" and no metrics are saved. When a workflow gets a step that is slow or tries again, add up the `timeout-minutes` of the steps that can run after each other, with some minutes for the rest, and compare that with the job's (#14).
 
 ## How to try things in a review
 
@@ -38,3 +39,4 @@ One rule per line, with the PR it comes from. The reviewer updates this file, an
 - Prove a bug in the dashboard in `test/dashboard/`. For layout or the security policy, build the pages, start `server/node.ts` and open it in `chromium --headless` (~17, ~23, ~42).
 - A review can't build the `Dockerfile`, so follow its steps in a copy of `engine/` (~27, ~34, ~43).
 - The submodule scripts in `actions/read-pull/` run in a review without a real token: make a small repository in `$TMPDIR` with the public `octocat/Hello-World` as a submodule, by HTTPS and by SSH, next to one that doesn't exist, and put a made-up `gh` first in `PATH`. Use a new clone for each try, because after a failed one git can leave a folder empty and report no error (#12).
+- A review can't run a workflow. To see when a step counts as failed and which outputs it leaves, download the action at its pinned commit and `StepsRunner.cs` of `actions/runner`, and read them (#14).
