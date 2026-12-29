@@ -1,0 +1,102 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 923,
+  "title": "fix(plugin-typeorm): check query builders on an EntitySchema",
+  "sha": "968e9b9935939cce48bb51ec60e2783827098325",
+  "engine": "6c63410e85ba4812e3fea40f5ad9764bba292f97",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-29T11:42:23Z",
+  "finishedAt": "2026-12-29T11:50:35.733Z",
+  "openedAt": "2026-12-29T11:37:27Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 2,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "major",
+      "title": "Queries on decorated entities fail in projects that use envalid",
+      "path": "packages/plugins/typeorm/src/query-builder-runtime.ts",
+      "line": 359,
+      "body": "With an empty `entities` list, such as with NestJS's `autoLoadEntities`, this reads `\"@instanceof\"` from every export of every loaded file. An `env` object from `envalid` throws on an unknown key, so each query on an entity now reports `[envalid] Env var not found: @instanceof`. On `main` the same query is checked; `\"@instanceof\" in Object(value)` before the read, or `attempt` around it, avoids the error.",
+      "proof": "```ts\nit(\"should build a query when a loaded file exports an envalid object\", () => {\n  writeFile(\"env.ts\", dedent`\n    import { cleanEnv, str } from \"envalid\";\n    export const env = cleanEnv({ URL: \"postgres://x\" }, { URL: str() });\n  `);\n  writeFile(\"data-source.ts\", dedent`\n    import { DataSource } from \"typeorm\";\n    import { env } from \"./env\";\n    export const dataSource = new DataSource({ type: \"postgres\", url: env.URL, entities: [] });\n  `);\n  writeFile(\"person.ts\", dedent`\n    import { Entity, PrimaryColumn } from \"typeorm\";\n    @Entity() export class Person { @PrimaryColumn(\"int\") id!: number; }\n  `);\n\n  const query = buildSql(dedent`\n    import { Person } from \"${path.join(folder, \"person\")}\";\n    manager.createQueryBuilder(Person, \"p\").getMany()\n  `); // ReferenceError: [envalid] Env var not found: @instanceof\n\n  expect(query).toEqual({ sql: 'SELECT \"p\".\"id\" AS \"p_id\" FROM \"person\" \"p\"' }); // passes on main\n});\n```",
+      "rule": "",
+      "commentId": 5085398376
+    },
+    {
+      "number": 2,
+      "severity": "moderate",
+      "title": "`getRepository(ClubSchema)` is checked against another table",
+      "path": "packages/plugins/typeorm/src/query-builder-reader.ts",
+      "line": 71,
+      "body": "When `team.ts` has `Team` and `TeamSchema`, and `club.ts` has `ClubSchema: EntitySchema<Team>`, a query on `getRepository(ClubSchema)` is checked on `teams`. Valid SQL then gets an error, such as `column c.club_name does not exist`, while `createQueryBuilder(ClubSchema, \"c\")` is right. Read the schema from the argument of `getRepository` when it is visible, also through a `const`.",
+      "proof": "```ts\nit(\"should use the schema that getRepository names\", () => {\n  writeFile(\"club.ts\", dedent`\n    import { EntitySchema } from \"typeorm\";\n    import { TeamSchema, type Team } from \"./team\";\n    export const ClubSchema = new EntitySchema<Team>({\n      ...TeamSchema.options,\n      name: \"Club\",\n      tableName: \"clubs\",\n    });\n  `);\n  writeFile(\n    \"data-source.ts\",\n    DATA_SOURCE.replace(\"TeamSchema]\", \"TeamSchema, ClubSchema]\").concat(\n      '\\nimport { ClubSchema } from \"./club\";',\n    ),\n  );\n\n  const query = buildSql(dedent`\n    import { ClubSchema } from \"${path.join(folder, \"club\")}\";\n    manager.getRepository(ClubSchema).createQueryBuilder(\"c\").getMany()\n  `);\n\n  expect(query).toEqual({ sql: 'SELECT \"c\".\"id\" AS \"c_id\" FROM \"clubs\" \"c\"' }); // FROM \"teams\" \"c\"\n});\n```",
+      "rule": "",
+      "commentId": null
+    },
+    {
+      "number": 3,
+      "severity": "moderate",
+      "title": "Schemas listed as built files are still skipped",
+      "path": "packages/plugins/typeorm/src/query-builder-runtime.ts",
+      "line": 187,
+      "body": "When the data source lists built files, such as `dist/**/*.js`, and the query imports the schema from its source, SafeQL skips the query without a message. The same setup works for a decorated class, because this comparison pairs the two copies, but it leaves schemas out. Pair a built and a source schema by name and table too, or name this limit in the docs.",
+      "proof": "```ts\nit(\"should build a query on the source of a schema that is listed as a built file\", () => {\n  writeFile(\"data-source.ts\", DATA_SOURCE.replace(\"./team\", \"./built-team\"));\n  writeFile(\"built-team.js\", dedent`\n    const { EntitySchema } = require(\"typeorm\");\n    exports.TeamSchema = new EntitySchema({\n      name: \"Team\",\n      tableName: \"teams\",\n      columns: { id: { type: \"int\", primary: true } },\n    });\n  `);\n\n  const query = buildSql('manager.createQueryBuilder(TeamSchema, \"t\").getMany()');\n\n  expect(query).toEqual({ sql: 'SELECT \"t\".\"id\" AS \"t_id\" FROM \"teams\" \"t\"' }); // { skipped: true }\n});\n```",
+      "rule": "",
+      "commentId": 5085398390
+    },
+    {
+      "number": 4,
+      "severity": "moderate",
+      "title": "A schema exported by name and as default is skipped",
+      "path": "packages/plugins/typeorm/src/query-builder-reader.ts",
+      "line": 108,
+      "body": "A file with `export const TeamSchema = ...` and `export default TeamSchema` has one schema, but it counts as two here. Every query on a `Repository<Team>` is then skipped without a message. Count the exports after `resolveAliasedSymbol`, so that both lead to the same schema.",
+      "proof": "```ts\nit(\"should count a schema with a named and a default export once\", () => {\n  writeFile(\"team.ts\", `${TEAM}\\nexport default TeamSchema;`);\n\n  const query = buildSql('teams.createQueryBuilder(\"t\").getMany()');\n\n  expect(query).toEqual({ sql: 'SELECT \"t\".\"id\" AS \"t_id\" FROM \"teams\" \"t\"' }); // { skipped: true }\n});\n```",
+      "rule": "",
+      "commentId": 5085398396
+    },
+    {
+      "number": 5,
+      "severity": "nitpick",
+      "title": "A schema in another file needs a list of entities",
+      "path": "docs/compatibility/typeorm.md",
+      "line": 108,
+      "body": "This is only true when the data source lists the schema. With an empty list, as with NestJS's `autoLoadEntities`, a query on a `Repository<Team>` loads only the file of the class `Team`, so SafeQL skips it. For example: \"If the schema has a `target` class and your data source lists it, it can be in another file.\"",
+      "proof": "```ts\nit(\"should build a query on a class whose schema is in another file, without a list\", () => {\n  writeFile(\"data-source.ts\", dedent`\n    import { DataSource } from \"typeorm\";\n    export const dataSource = new DataSource({ type: \"postgres\", entities: [] });\n  `);\n  writeFile(\"team-class.ts\", \"export class Team { id!: number; }\");\n  writeFile(\n    \"team.ts\",\n    TEAM.replace(\"export type Team = { id: number };\", 'import { Team } from \"./team-class\";')\n      .replace(\"columns:\", \"target: Team,\\n  columns:\")\n      .concat(\"\\nexport type { Team };\"),\n  );\n\n  const query = buildSql('teams.createQueryBuilder(\"t\").getMany()');\n\n  expect(query).toEqual({ sql: 'SELECT \"t\".\"id\" AS \"t_id\" FROM \"teams\" \"t\"' }); // { skipped: true }\n});\n```",
+      "rule": "",
+      "commentId": 5085398404
+    },
+    {
+      "number": 6,
+      "severity": "nitpick",
+      "title": "No test needs the filter on schemas",
+      "path": "packages/plugins/typeorm/src/query-builder-runtime.ts",
+      "line": 219,
+      "body": "Without this `.filter(...)`, the tests of schemas and of project files still pass. It does matter: with an empty list, it keeps one schema with an unknown relation from hiding the others. The test below passes now and fails without the filter, so it can be added as it is.",
+      "proof": "```ts\nit(\"should build a query next to a schema with an unknown relation\", () => {\n  writeFile(\"data-source.ts\", dedent`\n    import { DataSource } from \"typeorm\";\n    export const dataSource = new DataSource({ type: \"postgres\", entities: [] });\n  `);\n  writeFile(\"member.ts\", MEMBER.replace('target: \"Team\"', 'target: \"Club\"'));\n  buildSql('members.createQueryBuilder(\"m\").getMany()');\n\n  const query = buildSql('teams.createQueryBuilder(\"t\").getMany()');\n\n  expect(query).toEqual({ sql: 'SELECT \"t\".\"id\" AS \"t_id\" FROM \"teams\" \"t\"' }); // without the filter: { skipped: true }\n});\n```",
+      "rule": "CONTRIBUTING.md",
+      "commentId": 5085398417
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 399,
+    "turns": 19,
+    "cost": 0.7828473999999999,
+    "inputTokens": 950709,
+    "outputTokens": 26873,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
