@@ -1,0 +1,35 @@
+{
+  "repository": "Newbie012/review-engine",
+  "number": 14,
+  "title": "fix: start a new session when the last one can't go on",
+  "sha": "6a60056c7eab6adbe643bc6f611d44aa41e01889",
+  "engine": "6c63410e85ba4812e3fea40f5ad9764bba292f97",
+  "mode": "learn",
+  "status": "done",
+  "trigger": "learn",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-29T11:43:27Z",
+  "finishedAt": "2026-12-29T11:45:06.798Z",
+  "openedAt": "2026-12-29T11:34:15Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": null,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 1,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 28,
+    "turns": 5,
+    "cost": 0.7263806999999999,
+    "inputTokens": 1147051,
+    "outputTokens": 15304,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
