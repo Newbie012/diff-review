@@ -1,0 +1,58 @@
+{
+  "repository": "Newbie012/review-engine",
+  "number": 18,
+  "title": "feat: show what's being saved, and what each role can do",
+  "sha": "a77308636bb780694dfe867cebf365cc973811ba",
+  "engine": "8029281db754bd18243028a6b58c923408e8769f",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "diff-review[bot]",
+  "startedAt": "2026-12-29T12:38:13Z",
+  "finishedAt": "2026-12-29T12:42:24.607Z",
+  "openedAt": "2026-12-29T12:37:50Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 4,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "nitpick",
+      "title": "Adding someone already listed looks like removing them",
+      "path": "engine/src/dashboard/components/people-roles.tsx",
+      "line": 177,
+      "body": "Type `dana` when dana is already in the list, and choose \"Add dana from GitHub\". The spinner then replaces the bin in dana's row, as if they're being removed, and the search field shows none. Adding and removing are both `part: \"person\"`, so give each its own `part`.",
+      "proof": "```ts\nit(\"should not look like a removal when a listed person is added again\", async ({ driver }) => {\n  driver.createApproval(driver.createPerson({ login: \"dana\" }));\n  await driver.openPage({ person: driver.admin, path: \"/settings\" });\n  driver.blockServer();\n\n  await driver.writeOnPage({ label: \"Add a person\", text: \"dana\" });\n  await driver.chooseOnPage(\"Add dana from GitHub\");\n\n  expect(driver.readPageTable(\"People\").at(-1)).toEqual([\"dana\", \"\", \"Based on GitHub\", \"\"]);\n  // [\"dana\", \"\", \"Based on GitHub\", \"Saving…\"]\n});\n```",
+      "rule": "",
+      "commentId": 5085882271
+    },
+    {
+      "number": 2,
+      "severity": "nitpick",
+      "title": "No test notices when some of the new spinners are gone",
+      "path": "engine/src/dashboard/components/people-roles.tsx",
+      "line": 79,
+      "body": "The settings tests still pass with `wait={null}` here, which removes both \"Loading…\" and \"Saving…\" from the search field. They also pass when `opt-in.tsx` loses its spinner and moves its switch only after the save, and when a role for one repository no longer shows at once. A test with `blockServer()` for each of these would catch it.",
+      "proof": "```sh\nsed -i 's/wait={isAdding.*/wait={null}/' src/dashboard/components/people-roles.tsx\npnpm vitest run --project dashboard test/dashboard/settings.spec.ts\n# Tests  23 passed (23)\n```",
+      "rule": "",
+      "commentId": 5085882277
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 184,
+    "turns": 20,
+    "cost": 1.1589185999999998,
+    "inputTokens": 662416,
+    "outputTokens": 10261,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
