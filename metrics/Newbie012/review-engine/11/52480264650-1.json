@@ -1,0 +1,47 @@
+{
+  "repository": "Newbie012/review-engine",
+  "number": 11,
+  "title": "fix: run a fork's drafted tests when their path starts with pr/",
+  "sha": "555169f6928c9ec9402ee60e48ced3cda1a26737",
+  "engine": "6c63410e85ba4812e3fea40f5ad9764bba292f97",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "diff-review[bot]",
+  "startedAt": "2026-12-29T08:18:50Z",
+  "finishedAt": "2026-12-29T08:21:20.448Z",
+  "openedAt": "2026-12-29T08:18:05Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 4,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "nitpick",
+      "title": "The title leaves out the new wording for every review",
+      "path": "engine/src/review/finding-sender.ts",
+      "line": 103,
+      "body": "\"Not reproduced\" becomes \"Not tested\" in the comments of all reviews, not only those of forks, and it has nothing to do with the paths. The title names only the paths, so the history after a squash hides this change. Move it to its own PR, or name it in the title.",
+      "proof": "",
+      "rule": "engine/AGENTS.md",
+      "commentId": 5083526936
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 77,
+    "turns": 12,
+    "cost": 0.2941878,
+    "inputTokens": 317106,
+    "outputTokens": 4348,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
