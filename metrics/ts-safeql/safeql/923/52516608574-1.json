@@ -1,0 +1,51 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 923,
+  "title": "fix(plugin-typeorm): check query builders on an EntitySchema",
+  "sha": "7c84c44403a3987b0792fbeb0163a14de4eab64d",
+  "engine": "a6d191ccf159c77d4f653699e0c85d7a6fdf11b1",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-29T12:04:30Z",
+  "finishedAt": "2026-12-29T12:08:15.541Z",
+  "openedAt": "2026-12-29T11:37:27Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 10,
+      "severity": "moderate",
+      "title": "A repository assigned in a constructor reads the wrong table",
+      "path": "packages/plugins/typeorm/src/query-builder-reader.ts",
+      "line": 92,
+      "body": "A field without an initializer, such as `this.clubs = manager.getRepository(ClubSchema)` in a constructor, falls back to the type `Team` and is checked on `teams`, so valid SQL on `clubs` can get an error. An object such as `{ clubs: manager.getRepository(ClubSchema) }` does the same. If following each form is too much, say in the docs that a type with schemas in several files is read from the file that declares it.",
+      "proof": "```ts\nit(\"should use the schema of a repository that a constructor assigns\", () => {\n  writeFile(\"club.ts\", CLUB);\n  writeFile(\n    \"data-source.ts\",\n    DATA_SOURCE.replace(\"TeamSchema]\", \"TeamSchema, ClubSchema]\").concat(\n      '\\nimport { ClubSchema } from \"./club\";',\n    ),\n  );\n\n  const query = buildSql(dedent`\n    import { ClubSchema } from \"${path.join(folder, \"club\")}\";\n    class ClubService {\n      private clubs: Repository<Team>;\n      constructor(manager: EntityManager) {\n        this.clubs = manager.getRepository(ClubSchema);\n      }\n      list() {\n        return this.clubs.createQueryBuilder(\"c\").getMany();\n      }\n    }\n  `);\n\n  expect(query).toEqual({ sql: 'SELECT \"c\".\"id\" AS \"c_id\" FROM \"clubs\" \"c\"' }); // FROM \"teams\" \"c\"\n});\n```",
+      "rule": "",
+      "commentId": 5085566148
+    }
+  ],
+  "resolved": [
+    7,
+    8,
+    9
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 151,
+    "turns": 4,
+    "cost": 1.2878611999999998,
+    "inputTokens": 2232700,
+    "outputTokens": 44920,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
