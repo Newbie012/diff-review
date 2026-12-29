@@ -1,0 +1,49 @@
+{
+  "repository": "Newbie012/review-engine",
+  "number": 13,
+  "title": "feat: add people by name, and turn on automatic reviews for them",
+  "sha": "8c30f3ac6bb5bb0f09801a9791c39e2156175507",
+  "engine": "6c63410e85ba4812e3fea40f5ad9764bba292f97",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-29T08:34:45Z",
+  "finishedAt": "2026-12-29T08:38:34.447Z",
+  "openedAt": "2026-12-29T08:18:05Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 5,
+      "severity": "moderate",
+      "title": "The keyboard can't add someone from outside the repositories",
+      "path": "engine/src/dashboard/components/add-person.tsx",
+      "line": 32,
+      "body": "The arrow keys never reach the row \"Add some-one from GitHub\", because `items` has only the suggestions. An admin who types `some-one` and presses the down arrow and Enter adds nobody and sees no message, while the old form added them with Enter alone. With `items={typed === \"\" || isKnown ? found : [...found, typed]}` it works, and the tests in `settings.spec.ts` still pass.",
+      "proof": "```ts\nit(\"should add someone from GitHub with the keyboard\", async ({ driver }) => {\n  const { id } = driver.createPerson({ login: \"some-one\" });\n  await driver.openPage({ person: driver.admin, path: \"/settings\" });\n\n  await driver.writeOnPage({ label: \"Add a person\", text: \"some-one\" });\n  await driver.typeOnPage(\"{ArrowDown}{Enter}\");\n\n  expect(await driver.listApprovals()).toEqual([{ login: \"some-one\", id }]); // []\n});\n```",
+      "rule": "",
+      "commentId": 5083664678
+    }
+  ],
+  "resolved": [
+    1
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 156,
+    "turns": 7,
+    "cost": 1.0174754000000001,
+    "inputTokens": 1997315,
+    "outputTokens": 29695,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
