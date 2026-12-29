@@ -1,0 +1,76 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 923,
+  "title": "fix(plugin-typeorm): check query builders on an EntitySchema",
+  "sha": "c60df1a794360f49c5687fdf0fc653ba3b7a83bd",
+  "engine": "a6d191ccf159c77d4f653699e0c85d7a6fdf11b1",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-29T11:55:38Z",
+  "finishedAt": "2026-12-29T12:01:10.550Z",
+  "openedAt": "2026-12-29T11:37:27Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 7,
+      "severity": "moderate",
+      "title": "A repository in a class field reads the wrong table",
+      "path": "packages/plugins/typeorm/src/query-builder-reader.ts",
+      "line": 85,
+      "body": "Only a variable is followed to its `getRepository(ClubSchema)`. With `private clubs = manager.getRepository(ClubSchema)`, the query `this.clubs.createQueryBuilder(\"c\")` falls back to the type `Team` and is checked on `teams`, so valid SQL on `clubs` can get an error. `getRepository(ClubSchema).extend({})` does the same; follow the initializer of a property and the receiver of `.extend()` too.",
+      "proof": "```ts\nit(\"should use the schema of a repository in a class field\", () => {\n  writeFile(\"club.ts\", CLUB);\n  writeFile(\n    \"data-source.ts\",\n    DATA_SOURCE.replace(\"TeamSchema]\", \"TeamSchema, ClubSchema]\").concat(\n      '\\nimport { ClubSchema } from \"./club\";',\n    ),\n  );\n\n  const query = buildSql(dedent`\n    import { ClubSchema } from \"${path.join(folder, \"club\")}\";\n    class ClubService {\n      private clubs = manager.getRepository(ClubSchema);\n      list() {\n        return this.clubs.createQueryBuilder(\"c\").getMany();\n      }\n    }\n  `);\n\n  expect(query).toEqual({ sql: 'SELECT \"c\".\"id\" AS \"c_id\" FROM \"clubs\" \"c\"' }); // FROM \"teams\" \"c\"\n});\n```",
+      "rule": "",
+      "commentId": 5085496617
+    },
+    {
+      "number": 8,
+      "severity": "nitpick",
+      "title": "A class whose schema is listed as a built file is skipped",
+      "path": "packages/plugins/typeorm/src/query-builder-runtime.ts",
+      "line": 78,
+      "body": "The new match of built and source files only runs when the query leads to a schema. When a `Repository<Team>` leads to the class `Team`, and its schema is in another file and listed as built, the query is skipped without a message, although the docs say that this works. Compare the class with the `target` of each listed schema too, or name this limit in the docs.",
+      "proof": "```ts\nit(\"should build a query on a class whose schema is listed as a built file\", () => {\n  writeFile(\"data-source.ts\", DATA_SOURCE.replace(\"./team\", \"./built-team\"));\n  writeFile(\n    \"built-team.js\",\n    `class Team {}\\nexports.Team = Team;\\n${BUILT_TEAM.replace(\"columns:\", \"target: Team,\\n  columns:\")}`,\n  );\n  writeFile(\"team-class.ts\", \"export class Team { id!: number; }\");\n  writeFile(\n    \"team.ts\",\n    TEAM.replace(\"export type Team = { id: number };\", 'import { Team } from \"./team-class\";')\n      .replace(\"columns:\", \"target: Team,\\n  columns:\")\n      .concat(\"\\nexport type { Team };\"),\n  );\n\n  const query = buildSql('teams.createQueryBuilder(\"t\").getMany()');\n\n  expect(query).toEqual({ sql: 'SELECT \"t\".\"id\" AS \"t_id\" FROM \"teams\" \"t\"' }); // { skipped: true }\n});\n```",
+      "rule": "",
+      "commentId": 5085496631
+    },
+    {
+      "number": 9,
+      "severity": "nitpick",
+      "title": "No test needs the table or name of a copied schema",
+      "path": "packages/plugins/typeorm/src/query-builder-runtime.ts",
+      "line": 198,
+      "body": "When this returns `undefined` for a schema, or when the comparison of names is removed, the tests of schemas and of project files still pass. Both keep SafeQL from taking another schema for the built copy. The test below passes now and fails without the table; the same test with `name: \"Club\"` in `team.ts` guards the name.",
+      "proof": "```ts\nit(\"should leave a schema of another table than a built one with the same name\", () => {\n  writeFile(\"data-source.ts\", DATA_SOURCE.replace(\"./team\", \"./built-team\"));\n  writeFile(\"built-team.js\", BUILT_TEAM);\n  writeFile(\"team.ts\", TEAM.replace(\"teams\", \"clubs\"));\n\n  const query = buildSql('manager.createQueryBuilder(TeamSchema, \"t\").getMany()');\n\n  expect(query).toEqual({ skipped: true }); // without the table: FROM \"teams\" \"t\"\n});\n```",
+      "rule": "CONTRIBUTING.md",
+      "commentId": 5085496651
+    }
+  ],
+  "resolved": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 240,
+    "turns": 8,
+    "cost": 1.1293269999999997,
+    "inputTokens": 1712320,
+    "outputTokens": 39432,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
