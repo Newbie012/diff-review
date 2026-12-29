@@ -1,0 +1,80 @@
+{
+  "repository": "Newbie012/review-engine",
+  "number": 12,
+  "title": "feat: get the submodules of a repository",
+  "sha": "257b4a460d81966aa077afc83b6ff9beb962a3ef",
+  "engine": "6c63410e85ba4812e3fea40f5ad9764bba292f97",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "diff-review[bot]",
+  "startedAt": "2026-12-29T08:18:27Z",
+  "finishedAt": "2026-12-29T08:21:24.965Z",
+  "openedAt": "2026-12-29T08:18:05Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 2,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "major",
+      "title": "One unreadable submodule leaves all the others empty",
+      "path": "engine/actions/read-pull/get-submodules.sh",
+      "line": 17,
+      "body": "When one clone fails, `git submodule update` stops before it checks out any submodule next to it. So a public repository with one public and one private submodule gets neither, although the docs promise the public one, and a PR that adds a private one loses those it had. Update each path in `.gitmodules` with its own command, also at the nested levels, and do the same in `review-fork.yml`.",
+      "proof": "```sh\n# .gitmodules has two submodules:\n#   lib   https://github.com/octocat/Hello-World         (public)\n#   gone  https://github.com/octocat/not-there-private   (can't be read)\nengine/actions/read-pull/get-submodules.sh pr\n# Failed to clone 'gone' a second time, aborting\n# ::warning::Some submodules of pr are missing.\nls pr/lib # prints nothing, expected README\n```",
+      "rule": "",
+      "commentId": 5083527686
+    },
+    {
+      "number": 2,
+      "severity": "moderate",
+      "title": "A submodule missing from `.gitmodules` stops the whole review",
+      "path": "engine/actions/read-pull/list-private-submodules.sh",
+      "line": 13,
+      "body": "In a private repository with a `.gitmodules`, a folder committed as a submodule but not listed there makes `git submodule foreach` exit with 128. With `pipefail` the step fails, so there is no review, while the plain checkout before this PR works. Let a failure here give a warning and an empty list, as `get-submodules.sh` does.",
+      "proof": "```sh\n# base/ has .gitmodules with \"lib\", and a second submodule commit at \"stray\" that isn't in it\nOWNER=octocat TOKEN=t bash --noprofile --norc -eo pipefail -c \\\n  'engine/actions/read-pull/list-private-submodules.sh base >> out'\n# fatal: No url found for submodule path 'stray' in .gitmodules\necho $? # 128, expected 0\n```",
+      "rule": "",
+      "commentId": 5083527709
+    },
+    {
+      "number": 3,
+      "severity": "moderate",
+      "title": "Fork tests miss public submodules with an SSH address",
+      "path": ".github/workflows/review-fork.yml",
+      "line": 158,
+      "body": "With `url = git@github.com:owner/lib.git` in `.gitmodules`, this job tries SSH without a key, so the folder stays empty and the tests that need it fail. `get-submodules.sh` turns such addresses into `https://github.com/`, so the job that reads the PR does get the submodule. Set the same two `insteadOf` rules here.",
+      "proof": "```sh\n# .gitmodules: url = git@github.com:octocat/Hello-World.git, a public repository\ngit -C pr submodule update --init --recursive --depth 1\n# git@github.com: Permission denied (publickey).\n# Failed to clone 'lib' a second time, aborting\n\nengine/actions/read-pull/get-submodules.sh pr # the same code in a fresh clone\n# Submodule path 'lib': checked out '7fd1a60b01f91b314f59955a4e4d4e80d8edf11d'\n```",
+      "rule": "",
+      "commentId": 5083527728
+    },
+    {
+      "number": 4,
+      "severity": "moderate",
+      "title": "A PR that adds the first submodule gets an empty folder",
+      "path": "engine/actions/read-pull/action.yml",
+      "line": 90,
+      "body": "This step only runs when `base/` has a `.gitmodules`. So when a PR adds the repository's first submodule, even a public one, its folder stays empty and the code that needs it doesn't build, while the docs say that only a private one has to wait for the merge. Check `pr/.gitmodules` here instead: without a token, the step only gets public ones.",
+      "proof": "",
+      "rule": "",
+      "commentId": 5083527754
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 113,
+    "turns": 15,
+    "cost": 0.5121911,
+    "inputTokens": 512540,
+    "outputTokens": 12744,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
