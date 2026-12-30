@@ -1,0 +1,47 @@
+{
+  "repository": "Newbie012/review-engine",
+  "number": 25,
+  "title": "feat: ask for less access to issues",
+  "sha": "90ce23dff50c69b86b187d7e78a1bc6cf5268aef",
+  "engine": "6f6d5a60eaa9bf707b4630c6c7b42d8756e6cd6d",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "diff-review[bot]",
+  "startedAt": "2026-12-30T11:53:23Z",
+  "finishedAt": "2026-12-30T11:56:14.571Z",
+  "openedAt": "2026-12-30T11:53:00Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 4,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "nitpick",
+      "title": "No test notices when setup asks for the wrong access",
+      "path": "engine/src/setup/register-app.ts",
+      "line": 70,
+      "body": "The setup tests pass with `issues: \"write\"`, and also without the line. Without it, a new app would get no comments on PRs, so tags and replies would do nothing. Add `default_permissions: { issues: \"read\", pull_requests: \"write\" }` to the manifest that `setup.spec.ts` already compares.",
+      "proof": "```sh\nsed -i '/issues: \"read\"/d' src/setup/register-app.ts\npnpm vitest --run test/node/setup.spec.ts\n# Tests  13 passed (13)\n```",
+      "rule": "",
+      "commentId": 5097712542
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 104,
+    "turns": 21,
+    "cost": 0.8750195000000002,
+    "inputTokens": 545450,
+    "outputTokens": 6749,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
