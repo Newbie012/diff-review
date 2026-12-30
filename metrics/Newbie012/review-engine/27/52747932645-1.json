@@ -1,0 +1,35 @@
+{
+  "repository": "Newbie012/review-engine",
+  "number": 27,
+  "title": "feat: keep the home away from the PR's code",
+  "sha": "0582e98816a7e1030cc527b3ff416cc7013facec",
+  "engine": "9e1e9e9aae584f3f375291f1849b3ea09727c91c",
+  "mode": "learn",
+  "status": "done",
+  "trigger": "learn",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-30T12:15:46Z",
+  "finishedAt": "2026-12-30T12:16:54.520Z",
+  "openedAt": "2026-12-30T12:07:07Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": null,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 1,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 13,
+    "turns": 5,
+    "cost": 0.6163112000000001,
+    "inputTokens": 449663,
+    "outputTokens": 4164,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
