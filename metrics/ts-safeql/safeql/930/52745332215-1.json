@@ -1,0 +1,72 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 930,
+  "title": "fix(plugin-typeorm): check both sides of a choice in a query",
+  "sha": "3c94ff39260735be9d70d72cf7676da52e262e29",
+  "engine": "6f6d5a60eaa9bf707b4630c6c7b42d8756e6cd6d",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-30T11:59:41Z",
+  "finishedAt": "2026-12-30T12:03:16.990Z",
+  "openedAt": "2026-12-30T11:10:15Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 11,
+      "severity": "moderate",
+      "title": "A side that always fails can be missed",
+      "path": "packages/plugins/typeorm/src/query-versions.ts",
+      "line": 23,
+      "body": "A version is described by the answers to its conditions, not by the sides it uses. Below, `isNamed` works when `name` is empty, and `name` works when `isNamed` is false, so the `m.age` side isn't reported although it always fails. The docs say that it is, and the commit before this one reported it: record each `? :` and the side taken instead.",
+      "proof": "```ts\n// invalid\nmembers.createQueryBuilder(\"m\")\n  .where(isNamed ? (name ? \"m.age = 1\" : \"m.id = 1\") : name ? \"m.id = 2\" : \"m.id = 3\")\n  .getMany(); // no error, was: column m.age does not exist\n```",
+      "rule": "",
+      "commentId": 5097772287
+    },
+    {
+      "number": 12,
+      "severity": "moderate",
+      "title": "A wrong result type is missed when a combination fails",
+      "path": "packages/eslint-plugin/src/rules/check-sql.rule.ts",
+      "line": 848,
+      "body": "When a combination that can't happen fails, this return also skips the check of the type annotation, without a message. Here `v` is an `int`, but `{ v: string }` is accepted. Compare the annotation with the versions that work.",
+      "proof": "```ts\n// invalid\ndeclare const kind: \"a\" | \"b\";\nmembers.createQueryBuilder(kind === \"a\" ? \"a\" : \"b\")\n  .where(kind === \"b\" ? \"b.id > 1\" : \"a.id > 1\")\n  .select(\"1\", \"v\")\n  .getRawMany<{ v: string }>(); // no error, was: Type annotation doesn't match the query\n```",
+      "rule": "",
+      "commentId": 5097772308
+    },
+    {
+      "number": 13,
+      "severity": "moderate",
+      "title": "`includes()` on a fixed argument gives a false error",
+      "path": "packages/plugins/typeorm/src/choice-reader.ts",
+      "line": 68,
+      "body": "`columnOf(\"firstName\")` can only return `m.firstName`, but SafeQL can't work out `name.includes(\".\")` and also checks the other side. This valid query had no error before this PR, and the description says that only the side the argument leads to is checked. Skip the query when a condition uses a fixed argument in a way that SafeQL can't work out.",
+      "proof": "```ts\n// valid\nconst columnOf = (name: string) => (name.includes(\".\") ? name : `m.${name}`);\nmembers.createQueryBuilder(\"m\").where(`${columnOf(\"firstName\")} = :name`, { name }).getMany();\n// Invalid Query: column \"firstname\" does not exist\n```",
+      "rule": "",
+      "commentId": 5097772317
+    }
+  ],
+  "resolved": [
+    9,
+    10
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 94,
+    "turns": 8,
+    "cost": 2.8223038999999996,
+    "inputTokens": 2947609,
+    "outputTokens": 39967,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
