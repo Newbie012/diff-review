@@ -1,0 +1,35 @@
+{
+  "repository": "Newbie012/review-engine",
+  "number": 28,
+  "title": "feat: plain words for the settings in app.json",
+  "sha": "c1b7f41d9cf46a5c2bdf71856b3319a894ad5cdf",
+  "engine": "9e1e9e9aae584f3f375291f1849b3ea09727c91c",
+  "mode": "learn",
+  "status": "done",
+  "trigger": "learn",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-30T12:27:20Z",
+  "finishedAt": "2026-12-30T12:29:09.864Z",
+  "openedAt": "2026-12-30T12:15:21Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": null,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 3,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 51,
+    "turns": 5,
+    "cost": 1.6031821000000004,
+    "inputTokens": 1702730,
+    "outputTokens": 17209,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
