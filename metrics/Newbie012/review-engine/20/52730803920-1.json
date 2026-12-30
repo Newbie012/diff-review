@@ -1,0 +1,47 @@
+{
+  "repository": "Newbie012/review-engine",
+  "number": 20,
+  "title": "feat: show the severity as a colored label with rings",
+  "sha": "68a18f2a4e70760ae9cd71eae2a7defdfc7a06c7",
+  "engine": "a1f06241428c51be17d9fed711407ec58bae9de3",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "diff-review[bot]",
+  "startedAt": "2026-12-30T10:27:53Z",
+  "finishedAt": "2026-12-30T10:31:25.851Z",
+  "openedAt": "2026-12-30T10:27:25Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 4,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "nitpick",
+      "title": "\"Label\" now means two things in the glossary",
+      "path": "engine/GLOSSARY.md",
+      "line": 36,
+      "body": "The glossary has one word for each thing, and **Label** is already \"The label with the reviewer's name. A PR that has it gets reviews.\" Here and in `docs/set-up.md`, \"labels\" now also means the severity pictures, and this row still says they are shown \"for a score\". Use another word, such as \"badges\", add it to the glossary, and write \"for a score and a severity\".",
+      "proof": "",
+      "rule": "engine/GLOSSARY.md",
+      "commentId": 5096956862
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 118,
+    "turns": 14,
+    "cost": 0.5565899,
+    "inputTokens": 303754,
+    "outputTokens": 3512,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
