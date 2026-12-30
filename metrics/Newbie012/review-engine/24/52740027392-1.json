@@ -1,0 +1,35 @@
+{
+  "repository": "Newbie012/review-engine",
+  "number": 24,
+  "title": "feat: keep the app's private key away from the PR's code",
+  "sha": "7ee3f39c6b544d39e476e0f0c282553fe8c6e35c",
+  "engine": "58a702a4e3fd1828b7a422ede594a8dcda3b5cfa",
+  "mode": "learn",
+  "status": "done",
+  "trigger": "learn",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-30T11:25:26Z",
+  "finishedAt": "2026-12-30T11:27:09.103Z",
+  "openedAt": "2026-12-30T11:10:25Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": null,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 39,
+    "turns": 5,
+    "cost": 0.9117272000000001,
+    "inputTokens": 801524,
+    "outputTokens": 9280,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
