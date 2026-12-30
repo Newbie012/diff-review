@@ -33,35 +33,36 @@ One rule per line, with its PR. You can edit this file.
 ## Worth checking
 
 - Comparing result types must still apply `transform` and reject one without `[]` (#858).
-- In the PR's benchmark comment, over about 15% is real (#858).
-- Try a nullable column without `strictNullChecks`: TypeScript then hides the null (#867, #901).
+- In the benchmark comment, over 15% is real (#858).
+- Try a nullable column without `strictNullChecks`, which hides the null (#867, #901).
 - What reads `overrides.types` or accepts more must work for a plain type, `jsonb`, an array, an enum and a domain, for values and results, and still refuse what an override forbids (#895, #896).
 - An override's `parameter` is matched with the type of every value. For a new default, try `string`, `string[]` and `string[][]` on a `text[]` column (#896).
-- Compare a list of PostgreSQL types with `pg_type`, also domains, composite and `reg*` types (#896).
+- Compare a list of types with `pg_type`, also domains, composite and `reg*` types (#896).
 - `targets`: try a tag that one names, a plugin's tag that none names (`tx`), and the project's own `sql`, with a right and a wrong type, and none, one and two targets (#897).
 - Shadow database: try `.sql` and a plugin's migrations, `eslint --concurrency 3`, two processes, and `?statement_timeout=1000` in `connectionUrl` (#899).
 - Try each form of a chain with a wrong column too, as an unread one is skipped. In the library, a page with a join reads ids first, `.cache()` reads its own table, and `getRawAndEntities` adds the key (#914).
 - `plugin-typeorm` reads a variable as a placeholder, and a valid write must still pass: an entity alone, in a list and in `update(Entity, row)`, an embedded object two levels deep and with a relation, a relation next to its id column, a generated column, and a spread `Record` (#917).
-- Where a plugin follows a name to its function or value, try an import, an object, a method and a class field, and a `let` or a field without `readonly` that changes later (#927).
-- Arguments of a chain, inline and in a variable: one of two texts, a list that grows or starts empty, `as const`, an optional property, `{}`, a nested object, a spread, and options such as `setFindOptions`. A guess may never decide the columns or `| null` (#914).
+- Where a plugin follows a name, try an import, an object, a method, a class field, and a `let` or field without `readonly` that changes later (#927).
+- Where it fills in a helper's arguments, try a number, `+` on two, a rest parameter, a spread, a default that names another parameter, and a join's condition (#929).
+- Arguments of a chain, inline and in a variable: one of two texts, a list that grows or starts empty, `as const`, an optional property, `{}`, a nested object, and a spread. A guess may never decide the columns or `| null` (#914).
 - Entities a plugin loads: a relation by name, a broken entity next to good ones, a pattern that also matches `.js.map` and `.d.ts`, a built package, a file that throws (#914), one thing exported by name and as default, and, with an empty `entities`, an `envalid` object (#923). While ESLint runs, edit, add and remove one (#916).
 - Try each start of a TypeORM chain as the first query: a manager, a data source, an entity class, `.extend()`, a repository in a class field, a generic base class, one of two repositories, and an entity's name (#916, #923).
 - Which data source checks an entity: try one and two, in one folder and two, a listed source with a built import and the reverse, a file that exports a list, an entity as text, and one name in both. After an edit, lint a file with two queries on each: the test driver hides a wrong second one (#919).
 - A part of a query checked alone: try a joined column without its table, values in the second argument, and parentheses around the chain (#928).
 - With two connections on one folder, a `kind: "text"` query is checked only in the first, and a tag in both (#905).
-- Docs must name what a plugin skips silently. Run a wrong query without `projectService`, with values in a variable, and through the user's own function (#905).
+- Docs must name what a plugin skips silently. Run a wrong query without `projectService` and with values in a variable (#905).
 - Compare each migration with the library's run: `module.exports = class`, an array in `index`, subfolders, an empty folder, only `.sql`, SQL in capitals or outside `up`, an extension, its own `CREATE EXTENSION`, `CREATE INDEX CONCURRENTLY`, and a new enum value used at once (#904).
 - In one process, edit a migration, its JSON, a helper required in `up()` and the paths in `tsconfig.json`: nothing may stay old. Try `paths` and `baseUrl` with `${configDir}` (#912).
-- Load several packages in one run, each with its own `tsconfig.json`, and a shared entity. Time it with many migrations (#915).
+- Load several packages in one run, each with a `tsconfig.json`, and a shared entity. Time many migrations (#915).
 - A `private` package in the `fixed` group of `.changeset/config.json` stops all GitHub releases (#900). A fix in a `minor` changeset is listed under Features (#921).
 - No text may promise that a `null` in Kysely's `.values()` or `.set()` is reported (#921).
-- When a plugin finds calls by a method's name, try every class that has it. Run `tsc` on the autofix (#900, #901).
+- When calls are found by a method's name, try every class with it. Run `tsc` on the autofix (#900, #901).
 - How annotations are read: try a `transform` of a target and a plugin with a named type (`[{type}[], Meta]`), a generic one (`Page<{type}>`) and a rest part, each in place, in an alias, with named parts and in another column order (#901, #903).
 - A placeholder type such as `any` hides a wrong one. A statement without `RETURNING` must stay `unknown`, with and without a `transform` (#901, #903).
 - An override with a `return` wins over a column's JSON Schema, so a plugin's default for `jsonb` must leave it out. One in `overrides.types` must also win after an operator (#902, #907).
 - When an `any` expression gets a type, try `| null` with `t`, `t.*` and a missing row of a `LEFT JOIN` in it (#907).
 - When a result needs a later read, let that fail once: it must not be cached (#910).
-- Dropping `| null`: take out each guard that keeps it, and try a key that only one `CASE` branch has (#909).
+- Dropping `| null`: take out each guard that keeps it, and try a key in only one `CASE` branch (#909).
 - A JSON Schema without `"additionalProperties": false` allows keys that the type doesn't show. In a merge, try it on each side (#907).
 - Check the query that the driver sends. `pg` sends a plain `$1`, so `date_trunc('day', $1)` with a `Date` fails and `SELECT $1` with a `boolean` returns text. Also try a value used twice and a skipped `$1` (#902, #903).
 - A check of values must treat `string | undefined` like `string | null`, look at each member of a union, and know a variable typed `null` (#902, #903).
