@@ -1,0 +1,35 @@
+{
+  "repository": "Newbie012/review-engine",
+  "number": 37,
+  "title": "style: put the check mark of every menu on the left",
+  "sha": "7e78eca674a7602f054b79fbdb121d772b64b75c",
+  "engine": "171cd9e8f8764797432d49b5f3f98d9a3d3200b1",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-30T23:17:49Z",
+  "finishedAt": "2026-12-30T23:19:52.424Z",
+  "openedAt": "2026-12-30T23:08:01Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 5,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 36,
+    "turns": 5,
+    "cost": 0.7028983,
+    "inputTokens": 537163,
+    "outputTokens": 7392,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
