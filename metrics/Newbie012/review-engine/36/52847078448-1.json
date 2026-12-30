@@ -1,0 +1,40 @@
+{
+  "repository": "Newbie012/review-engine",
+  "number": 36,
+  "title": "feat: limit guests per day, and give each a last day",
+  "sha": "e57dcfa97587729d09accf8ad4006cb4cb5c152e",
+  "engine": "171cd9e8f8764797432d49b5f3f98d9a3d3200b1",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-30T21:50:26Z",
+  "finishedAt": "2026-12-30T21:53:02.530Z",
+  "openedAt": "2026-12-30T21:42:39Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 5,
+  "findings": [],
+  "resolved": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 59,
+    "turns": 9,
+    "cost": 1.3760926,
+    "inputTokens": 976632,
+    "outputTokens": 13016,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
