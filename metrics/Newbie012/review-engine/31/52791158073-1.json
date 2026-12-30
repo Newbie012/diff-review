@@ -1,0 +1,35 @@
+{
+  "repository": "Newbie012/review-engine",
+  "number": 31,
+  "title": "perf: load the dashboard's runs in one download",
+  "sha": "517f7d007341d40652f86d04be209a0ceeffcd4d",
+  "engine": "0f37377baa14a4b6efbeae2a597417800c591a1c",
+  "mode": "learn",
+  "status": "done",
+  "trigger": "learn",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-30T16:25:01Z",
+  "finishedAt": "2026-12-30T16:26:54.877Z",
+  "openedAt": "2026-12-30T16:04:40Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": null,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 1,
+    "declined": 0,
+    "missed": 1
+  },
+  "usage": {
+    "seconds": 55,
+    "turns": 5,
+    "cost": 1.3662908999999996,
+    "inputTokens": 1235100,
+    "outputTokens": 19039,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
