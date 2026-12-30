@@ -1,0 +1,35 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 930,
+  "title": "fix(plugin-typeorm): check both sides of a choice in a query",
+  "sha": "2858c0d4e7c579921ee8d9dd102b71f0317d4577",
+  "engine": "9e1e9e9aae584f3f375291f1849b3ea09727c91c",
+  "mode": "learn",
+  "status": "done",
+  "trigger": "learn",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-30T12:27:44Z",
+  "finishedAt": "2026-12-30T12:30:18.192Z",
+  "openedAt": "2026-12-30T11:10:15Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": null,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 19,
+    "declined": 0,
+    "missed": 6
+  },
+  "usage": {
+    "seconds": 87,
+    "turns": 7,
+    "cost": 5.146199099999999,
+    "inputTokens": 7313891,
+    "outputTokens": 74962,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
