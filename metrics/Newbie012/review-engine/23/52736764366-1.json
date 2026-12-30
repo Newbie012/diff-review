@@ -1,0 +1,58 @@
+{
+  "repository": "Newbie012/review-engine",
+  "number": 23,
+  "title": "feat: the reviewer needs no access to change code when the home has its own app",
+  "sha": "9549daa6fda113eda895f3c0d3e796535727ae30",
+  "engine": "58a702a4e3fd1828b7a422ede594a8dcda3b5cfa",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "diff-review[bot]",
+  "startedAt": "2026-12-30T11:05:16Z",
+  "finishedAt": "2026-12-30T11:10:49.209Z",
+  "openedAt": "2026-12-30T11:04:53Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "moderate",
+      "title": "No test notices when the access level is wrong",
+      "path": "engine/src/review/start.ts",
+      "line": 39,
+      "body": "With `read` and `write` swapped here, all 117 review tests still pass. A home with its own app would then ask for write access that its app doesn't have, so the last step of each review fails. A home with one app could no longer close conversations. Check the `code-access` output of the first step in a test, with and without `hasHomeApp`.",
+      "proof": "```sh\nsed -i 's/? \"read\" : \"write\"/? \"write\" : \"read\"/' src/review/start.ts\nfor f in start finish fork learn metrics whole-review; do\n  node_modules/.bin/vitest run test/review/$f.spec.ts\ndone\n# Tests  51 passed, 26 passed, 12 passed, 18 passed, 6 passed, 4 passed\n```",
+      "rule": "",
+      "commentId": 5097303236
+    },
+    {
+      "number": 2,
+      "severity": "nitpick",
+      "title": "Two unchanged sentences are no longer true with two apps",
+      "path": "engine/docs/set-up.md",
+      "line": 95,
+      "body": "`GLOSSARY.md` still says that \"Resolved\" means \"its thread is closed\", but here the conversation stays open. \"Move an app to another server\" on this page says that without `secrets.env`, \"setup creates a new app\", but with `hasHomeApp` it now stops. Add the exception to both.",
+      "proof": "",
+      "rule": "",
+      "commentId": 5097303248
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 245,
+    "turns": 19,
+    "cost": 0.9521797,
+    "inputTokens": 626168,
+    "outputTokens": 7211,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
