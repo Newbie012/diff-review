@@ -1,0 +1,35 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 939,
+  "title": "fix(eslint-plugin): publish files without a hash in their names",
+  "sha": "dff5b261874d390140aca75a8c9c06d9c4b1b88b",
+  "engine": "0f37377baa14a4b6efbeae2a597417800c591a1c",
+  "mode": "learn",
+  "status": "done",
+  "trigger": "learn",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-30T16:23:18Z",
+  "finishedAt": "2026-12-30T16:25:12.839Z",
+  "openedAt": "2026-12-30T15:46:49Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": null,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 2,
+    "declined": 0,
+    "missed": 1
+  },
+  "usage": {
+    "seconds": 49,
+    "turns": 4,
+    "cost": 1.6890314000000008,
+    "inputTokens": 2138830,
+    "outputTokens": 22832,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
