@@ -1,0 +1,58 @@
+{
+  "repository": "Newbie012/review-engine",
+  "number": 22,
+  "title": "feat: a home can have an app of its own",
+  "sha": "fb1842dca37bb3eaee2473eddbccc38735bc4296",
+  "engine": "58a702a4e3fd1828b7a422ede594a8dcda3b5cfa",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "diff-review[bot]",
+  "startedAt": "2026-12-30T11:03:21Z",
+  "finishedAt": "2026-12-30T11:07:21.924Z",
+  "openedAt": "2026-12-30T11:02:55Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "moderate",
+      "title": "The home app's key fails on Cloudflare as GitHub gives it",
+      "path": "engine/docs/set-up.md",
+      "line": 91,
+      "body": "GitHub's `.pem` file starts with `BEGIN RSA PRIVATE KEY`, which Cloudflare can't use, so every request that opens the home fails. This step doesn't say to convert it, and the command under \"Create the app by hand\" writes `APP_PRIVATE_KEY=`, so using it as it is adds a second value for the first app's key. Add that `openssl` command here with `HOME_APP_PRIVATE_KEY=`, and say to deploy again with `--secrets-file` on Cloudflare.",
+      "proof": "```ts\n// vitest --project cloudflare, pkcs1 is a key that starts with BEGIN RSA PRIVATE KEY\nit(\"should sign with the key as downloaded\", async () => {\n  const app = new App({ appId: \"2\", privateKey: pkcs1 });\n  const result = await app.octokit.auth({ type: \"app\" }).then(() => \"ok\", (error) => error.message);\n  expect(result).toBe(\"ok\"); // \"Private Key is in PKCS#1 format, but only PKCS#8 is supported.\"\n});\n```",
+      "rule": "",
+      "commentId": 5097273364
+    },
+    {
+      "number": 2,
+      "severity": "moderate",
+      "title": "No test notices when polling uses the wrong app",
+      "path": "engine/src/server/event-poller.ts",
+      "line": 107,
+      "body": "With `this.homeApp = app` in the constructor, all 211 server tests still pass, but polling then starts no review in a home with its own app. The Node tests also pass when `node.ts` doesn't hand the two new secrets to the poller. `restartServer` in the test driver always uses the `app.json` without `hasHomeApp`: let it use the changed one and the home's secrets, and add a test like this one.",
+      "proof": "```ts\n// with `this.homeApp = app` in EventPoller, and restartServer using the changed app.json\nit(\"should start a review with polling\", async ({ driver }) => {\n  driver.addHomeApp();\n  driver.usePolling({ minutesAgo: 1 }); // keeps hasHomeApp\n  const pull = driver.createPull();\n  await driver.addLabel({ pull, by: driver.admin });\n  await driver.pollEvents();\n  expect(driver.listRuns()).toHaveLength(1); // 0, \"HttpError: Not Found\"\n});\n```",
+      "rule": "",
+      "commentId": 5097273375
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 112,
+    "turns": 20,
+    "cost": 0.9490956999999999,
+    "inputTokens": 624874,
+    "outputTokens": 8729,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
