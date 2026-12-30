@@ -1,6 +1,6 @@
 # What the reviewer learned
 
-One rule per line, with its PR. You can edit this file.
+One rule per line, with its PR.
 
 ## Decided, so don't report
 
@@ -15,7 +15,7 @@ One rule per line, with its PR. You can edit this file.
 - An override that makes a base type a `string` wins over one on a domain of that type (#895). One that makes an array type a `string` doesn't apply inside JSON (#896).
 - Too rare: text that looks like a placeholder (`'$1::text'`), a domain over an array type, an array of a number domain as `string[]` (#895), and `[any]` for a `[...{type}[]]` transform (#901).
 - With Kysely's `PostgresDialect`, an array of a domain or composite type is typed as a list, not text (#896).
-- The `transform` of a plugin's target that only skips a tag applies only to the tags it names. Of several targets for one tag, the first wins (#897).
+- A target's `transform` that only skips a tag applies only to the tags it names. Of several targets for one tag, the first wins (#897).
 - With Slonik, `skipTypeAnnotations` doesn't turn off the Zod schema check of `sql.type` (#897).
 - With a plugin's migrations, two ESLint runs can break each other's shadow database (#899).
 - A text query of a plugin (`kind: "text"`) with several statements isn't checked (#900).
@@ -43,7 +43,7 @@ One rule per line, with its PR. You can edit this file.
 - Try each form of a chain with a wrong column too, as an unread one is skipped. In the library, a page with a join reads ids first, `.cache()` reads its own table, and `getRawAndEntities` adds the key (#914).
 - `plugin-typeorm` reads a variable as a placeholder, and a valid write must still pass: an entity alone, in a list and in `update(Entity, row)`, an embedded object two levels deep and with a relation, a relation next to its id column, a generated column, and a spread `Record` (#917).
 - Where a plugin follows a name, try an import, an object, a method, a class field, and a `let` or field without `readonly` that changes later (#927).
-- Where it fills in a helper's arguments, try a number, `+` on two, a rest parameter, a spread, a default that names another parameter, and a join's condition (#929).
+- Where it fills in a helper's arguments, try a number, `+` on two, a rest parameter, a spread after a known argument, `undefined`, a default that names another parameter, a join's condition, and a subquery with the outer `qb.alias` (#929, #931).
 - Arguments of a chain, inline and in a variable: one of two texts, a list that grows or starts empty, `as const`, an optional property, `{}`, a nested object, and a spread. A guess may never decide the columns or `| null` (#914).
 - Entities a plugin loads: a relation by name, a broken entity next to good ones, a pattern that also matches `.js.map` and `.d.ts`, a built package, a file that throws (#914), one thing exported by name and as default, and, with an empty `entities`, an `envalid` object (#923). While ESLint runs, edit, add and remove one (#916).
 - Try each start of a TypeORM chain as the first query: a manager, a data source, an entity class, `.extend()`, a repository in a class field, a generic base class, one of two repositories, and an entity's name (#916, #923).
@@ -66,10 +66,10 @@ One rule per line, with its PR. You can edit this file.
 - A JSON Schema without `"additionalProperties": false` allows keys that the type doesn't show. In a merge, try it on each side (#907).
 - Check the query that the driver sends. `pg` sends a plain `$1`, so `date_trunc('day', $1)` with a `Date` fails and `SELECT $1` with a `boolean` returns text. Also try a value used twice and a skipped `$1` (#902, #903).
 - A check of values must treat `string | undefined` like `string | null`, look at each member of a union, and know a variable typed `null` (#902, #903).
-- Code that finds `$1` or `:name` in SQL must know nested block comments and strings such as `E'it\'s'` and `'HH24:MI'` (#858, #902, #928).
+- Code that finds `$1` or `:name` in SQL must know nested comments and strings such as `E'it\'s'` and `'HH24:MI'` (#858, #902, #928).
 - For a new conformance case, run `corpus:verify`, and return a filled array for an array column (#906).
 - The same SQL another way: quoted, qualified, aliased, cast (also `::varchar(3)`, #909), in parentheses, in a `const`, or renamed on import.
-- One level deeper: a subquery, a CTE, a `UNION` arm, or an array or fragment in another. Try your own fix there too (#896).
+- One level deeper: a subquery, a CTE, a `UNION` arm, or an array or fragment in another.
 - "Never null" without proof: an outer join, no rows, a missing `ELSE`, a domain, a user-defined cast, or a filter that only some versions have.
 - Lost shape or options: array dimensions, null elements, JSON fields, `transform`, `nullAsOptional`, `nullAsUndefined`, `inferLiterals` and `overrides`.
 - To try a query: `docker compose up -d --wait postgres pg17` in `base/`, ports 55432 and 55417. Only 55417 has `pg_jsonschema` (#907).
