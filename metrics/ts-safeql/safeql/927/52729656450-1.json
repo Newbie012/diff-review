@@ -1,0 +1,37 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 927,
+  "title": "fix(plugin-typeorm): check conditions written as a function",
+  "sha": "bb35f792af3f1e1cae41d4e433abe93de8ca8307",
+  "engine": "a1f06241428c51be17d9fed711407ec58bae9de3",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-30T10:20:39Z",
+  "finishedAt": "2026-12-30T10:22:22.006Z",
+  "openedAt": "2026-12-30T10:06:16Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 5,
+  "findings": [],
+  "resolved": [
+    3
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 11,
+    "turns": 4,
+    "cost": 1.9131651,
+    "inputTokens": 1409838,
+    "outputTokens": 28268,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
