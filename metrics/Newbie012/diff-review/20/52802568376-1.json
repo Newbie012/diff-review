@@ -1,0 +1,35 @@
+{
+  "repository": "Newbie012/diff-review",
+  "number": 20,
+  "title": "chore: update the engine for a faster dashboard",
+  "sha": "ac277bba9fdfc440263b3cc6315360f575473172",
+  "engine": "c0be145abdb756393b991044778791c780b58a97",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "diff-review[bot]",
+  "startedAt": "2026-12-30T17:28:36Z",
+  "finishedAt": "2026-12-30T17:31:23.379Z",
+  "openedAt": "2026-12-30T17:28:04Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 5,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 84,
+    "turns": 11,
+    "cost": 0.49660860000000007,
+    "inputTokens": 279004,
+    "outputTokens": 3436,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
