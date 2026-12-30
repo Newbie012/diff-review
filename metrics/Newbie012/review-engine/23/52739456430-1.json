@@ -1,0 +1,35 @@
+{
+  "repository": "Newbie012/review-engine",
+  "number": 23,
+  "title": "feat: the reviewer needs no access to change code when the home has its own app",
+  "sha": "4fe48207862d17f1351240a5ca29dc38551171e7",
+  "engine": "58a702a4e3fd1828b7a422ede594a8dcda3b5cfa",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-30T11:21:51Z",
+  "finishedAt": "2026-12-30T11:23:58.306Z",
+  "openedAt": "2026-12-30T11:04:53Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 5,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 48,
+    "turns": 5,
+    "cost": 1.4706162999999999,
+    "inputTokens": 1513761,
+    "outputTokens": 10910,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
