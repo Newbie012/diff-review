@@ -1,0 +1,38 @@
+{
+  "repository": "Newbie012/review-engine",
+  "number": 38,
+  "title": "feat: change the limits for all guests in the dashboard",
+  "sha": "35b48612a72c955f3d65713331fee3f6e9578dab",
+  "engine": "171cd9e8f8764797432d49b5f3f98d9a3d3200b1",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-30T23:18:10Z",
+  "finishedAt": "2026-12-30T23:20:36.648Z",
+  "openedAt": "2026-12-30T23:08:03Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 5,
+  "findings": [],
+  "resolved": [
+    1,
+    2
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 64,
+    "turns": 5,
+    "cost": 1.1045299,
+    "inputTokens": 902334,
+    "outputTokens": 10198,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
