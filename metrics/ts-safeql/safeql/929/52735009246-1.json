@@ -1,0 +1,80 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 929,
+  "title": "fix(plugin-typeorm): check conditions with SQL from a helper",
+  "sha": "595b76c29ca3947687be883f18a93f025513f2ac",
+  "engine": "58a702a4e3fd1828b7a422ede594a8dcda3b5cfa",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-30T10:54:20Z",
+  "finishedAt": "2026-12-30T10:58:12.346Z",
+  "openedAt": "2026-12-30T10:53:54Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "moderate",
+      "title": "A helper with a number in its SQL is skipped",
+      "path": "packages/plugins/typeorm/src/sql-reader.ts",
+      "line": 111,
+      "body": "`isOver(\"m\", 18)` is known when linting, but only strings are kept, so the whole query is skipped and `m.age` isn't reported. A `const MIN = 18` used inside the helper has the same result, while `where(`m.age > ${MIN}`)` without a helper is reported. The description says that only arguments known at run time are skipped; a known number in a template can be turned into text.",
+      "proof": "```ts\n// invalid case in condition-functions.spec.ts\n{\n  name: \"should report a wrong column in a helper with a number\",\n  options: withConnection(),\n  code: toSource(dedent`\n    const isOver = (alias: string, age: number) => \\`\\${alias}.age > \\${age}\\`;\n    members.createQueryBuilder(\"m\").where(isOver(\"m\", 18)).getMany();\n  `),\n  errors: [{ messageId: \"invalidQuery\" }], // no error is reported\n}\n```",
+      "rule": "",
+      "commentId": 5097195749
+    },
+    {
+      "number": 2,
+      "severity": "moderate",
+      "title": "A helper in a join condition is still skipped",
+      "path": "packages/plugins/typeorm/src/query-builder-reader.ts",
+      "line": 284,
+      "body": "Helpers are only read in the first argument of a method, and a join has its condition in the third. `leftJoin(\"m.team\", \"t\", isAdult(\"t\"))` skips the whole query, while the same text written in place reports `column t.age does not exist`. Read the third argument of the join methods as SQL too, or name this limit in the docs.",
+      "proof": "```ts\n// invalid case in condition-functions.spec.ts\n{\n  name: \"should report a wrong column in a join condition from a helper\",\n  options: withConnection(),\n  code: toSource(dedent`\n    const isAdult = (alias: string) => \\`\\${alias}.age > 18\\`;\n    members.createQueryBuilder(\"m\").leftJoin(\"m.team\", \"t\", isAdult(\"t\")).getMany();\n  `),\n  errors: [{ messageId: \"invalidQuery\" }], // no error is reported\n}\n```",
+      "rule": "",
+      "commentId": 5097195756
+    },
+    {
+      "number": 3,
+      "severity": "nitpick",
+      "title": "Tests pass without default values and outer arguments",
+      "path": "packages/plugins/typeorm/test/condition-functions.spec.ts",
+      "line": 166,
+      "body": "This case expects no error, so it also passes when the query is skipped. All 15 tests still pass after removing `?? parameter.initializer`, `...called.scope.values` or the `body.steps.length > 0` check. Wrong columns through a default value and through `column(\"m\")(\"age\")`, plus a valid helper that reassigns its parameter, would guard them.",
+      "proof": "```sh\nsed -i 's/ ?? parameter.initializer//' src/sql-reader.ts\nnpx vitest run test/condition-functions.spec.ts\n# Tests  15 passed (15)\n```",
+      "rule": "CONTRIBUTING.md",
+      "commentId": 5097195763
+    },
+    {
+      "number": 4,
+      "severity": "nitpick",
+      "title": "Docs promise more functions than SafeQL reads",
+      "path": "docs/compatibility/typeorm.md",
+      "line": 123,
+      "body": "The old sentence also required that the SQL is written in the function; now \"no `if`\" is the only condition. A function with a loop, or a helper that returns `parts.join(\" AND \")`, has no `if` and is skipped without a message. Say that the function and its helpers may only have `const`s, calls on the builder and a `return` of a string, a template or another such helper.",
+      "proof": "```ts\n// invalid case in condition-functions.spec.ts\n{\n  name: \"should report a wrong column in a helper that joins its parts\",\n  options: withConnection(),\n  code: toSource(dedent`\n    const all = (parts: string[]) => parts.join(\" AND \");\n    members.createQueryBuilder(\"m\").where(all([\"m.age = 1\"])).getMany();\n  `),\n  errors: [{ messageId: \"invalidQuery\" }], // no error is reported\n}\n```",
+      "rule": "",
+      "commentId": 5097195772
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 160,
+    "turns": 15,
+    "cost": 0.9651323,
+    "inputTokens": 507537,
+    "outputTokens": 14424,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
