@@ -1,0 +1,49 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 938,
+  "title": "fix(plugin-utils): let findExpression take any TypeScript node",
+  "sha": "f7ab2967b0326cfacb0c597dcba616d3facf9127",
+  "engine": "0f37377baa14a4b6efbeae2a597417800c591a1c",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-30T15:49:44Z",
+  "finishedAt": "2026-12-30T15:52:37.670Z",
+  "openedAt": "2026-12-30T15:44:00Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 4,
+  "findings": [
+    {
+      "number": 2,
+      "severity": "nitpick",
+      "title": "A parameter comes back as an expression",
+      "path": "packages/plugin-utils/src/typefacts-ts.ts",
+      "line": 164,
+      "body": "Some TypeScript nodes that aren't expressions share an ESTree node with their name. For the parameter in `(id: number) => id`, `findExpression` now returns the `Identifier` `id`, where the docs promise `null`; the `v` in `const [v] = ids` does the same. The previous commit returned `null` here, so keep its `TS.isExpression(node)` next to the new check.",
+      "proof": "```ts\nit(\"should find nothing for a parameter\", () => {\n  const { types, target } = readTarget({\n    \"main.ts\": `export const target = (id: number) => id;`,\n  });\n  const fn = types.getTsNode(target);\n  const [parameter] = TS.isArrowFunction(fn) ? fn.parameters : [];\n\n  expect(types.findExpression(parameter)?.type).toBeUndefined(); // \"Identifier\"\n});\n```",
+      "rule": "",
+      "commentId": 5100085992
+    }
+  ],
+  "resolved": [
+    1
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 89,
+    "turns": 5,
+    "cost": 1.0371188,
+    "inputTokens": 803106,
+    "outputTokens": 11693,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
