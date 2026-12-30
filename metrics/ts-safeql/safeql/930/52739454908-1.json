@@ -1,0 +1,25 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 930,
+  "title": "fix(plugin-typeorm): check both sides of a choice in a query",
+  "sha": "c4fe2ed62348595d30844a949b1633ce6149ce23",
+  "engine": "58a702a4e3fd1828b7a422ede594a8dcda3b5cfa",
+  "mode": "rejected",
+  "status": "rejected",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-30T11:21:52Z",
+  "finishedAt": "2026-12-30T11:22:09.881Z",
+  "openedAt": "2026-12-30T11:10:15Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 1,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": null
+}
