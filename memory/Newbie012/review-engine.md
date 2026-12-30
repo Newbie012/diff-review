@@ -4,7 +4,7 @@ One rule per line, with the PR it comes from. The reviewer updates this file, an
 
 ## Read first
 
-- What is easy to get wrong in this code, and what was decided about it, is in `base/engine/.agents/docs/easy-to-get-wrong.md`. Read "Decided" and the parts about the change in every review, and don't report what "Decided" allows. Here is only what that page leaves out: advice for the reviewer, and what was learned after it (#5).
+- What is easy to get wrong in this code, and what was decided about it, is in `base/engine/.agents/docs/easy-to-get-wrong.md`. Read "Decided" and the parts about the change in every review, and don't report what "Decided" allows. Here is only what that page leaves out (#5).
 - Don't repeat a rule of that page here, because this file wins over it and an old copy would hide a newer text (#5).
 
 ## Decided, so don't report
@@ -18,6 +18,7 @@ One rule per line, with the PR it comes from. The reviewer updates this file, an
 - Read "this repository" and "the copy" in the docs with both kinds of home in mind: one with a copy of the engine, and one that calls the workflows of another repository (#2, #28).
 - A home that calls the workflows of another repository can have no `package.json`, so `pnpm run …` fails there. When a PR changes which files a home needs, or a command in the docs, run each documented command in a folder with only `app.json`, `engine/` and the files that the docs tell the reader to copy (#3).
 - `readDashboard` runs for every page and again every minute or less, and already asks GitHub once or more for each repository. When a PR adds data to it, count the requests with 25 repositories on `base/` and on the PR. What only one page shows belongs in a route of its own, like `preparation` (#8).
+- The dashboard's data grows with every run. `localStorage` holds about 5 million characters, which some 2,000 runs with findings fill. When a PR saves or copies that data, try 2,500 runs. The fake `caches` has no limit, so try that in Chromium (#32).
 - In the dashboard's data, `repositories` has only the active ones, and `roles` also the archived ones, whose old reviews, costs and rules stay visible. Code that asks what someone may see must use `roles`, not an empty or missing name in `repositories`. When a PR leaves something out of either, search every use of both in `server/` and `dashboard/`, and try someone who isn't an admin and has only what is left out (#19).
 - When code takes one error of GitHub for an answer, such as a 404 for "not there", let the fake give another one, such as a 403, and check that a test fails when both count the same (#8).
 - A fake answer can lack what GitHub's has, such as the folders in an archive. Compare it with a real one (#31).
@@ -33,7 +34,7 @@ One rule per line, with the PR it comes from. The reviewer updates this file, an
 - The job in `review-fork.yml` that tries a fork's tests gets the PR's code in its own way, not with `read-pull`. When either changes how it gets code, give both the same repository. When that job gets another file, check the sentence in `AGENTS.md` that lists its files (#12).
 - In a list with suggestions, `items` of Base UI's `Autocomplete` must have every row that is drawn, also an extra one such as "Add … from GitHub", or the arrow keys skip it. Its highlight can outlive a change of `autoHighlight` by one key, so Enter can choose another row than the text says (#13).
 - In the dashboard, what shows while something is saved finds its row by what the change says. Try two actions on the same person that could look the same, such as adding someone who is already listed next to removing them (#18).
-- Compare every new name with the "Don't say" column of `GLOSSARY.md`: files, functions, types, and the steps, jobs and actions in workflows and in the examples of the docs. When a PR adds a word there, search its own code for it. Names of GitHub's own fields may stay. The steps in `.github/prepare-review/` are "prepare", not "setup", but a step that only installs a tool may be "Set up Go" (#13, #17).
+- Compare every new name with the "Don't say" column of `GLOSSARY.md`, also of steps, jobs and actions in workflows and in examples. When a PR adds a word there, search its own code for it. Names of GitHub's own fields may stay. The steps in `.github/prepare-review/` are "prepare", not "setup", but a step that only installs a tool may be "Set up Go" (#13, #17).
 - Compare new words with the first column of `GLOSSARY.md` too: one that already means something else, such as "label" for a picture, needs another word and its own row. Check that the rows next to it still fit (#20, #23).
 - The code has no comments, so the name of a workflow step can be the only place with its reason. When a PR shortens it, search the docs for the reason, and report it when it's gone (#17).
 - A step that runs out of time fails, but a job that does is `cancelled`, and `send` in `review.yml` skips after a cancelled job: the PR stays on "Reviewing" and no metrics are saved. When a workflow gets a step that is slow or tries again, add up the `timeout-minutes` of the steps that can run after each other and compare that with the job's (#14).
@@ -44,10 +45,10 @@ One rule per line, with the PR it comes from. The reviewer updates this file, an
 - `test/` below is in `engine/`, and `server/` in `engine/src/`.
 - `test/server/` runs twice: on Node as `server`, and in Cloudflare's simulator as `cloudflare`. Run both after a change there, the second in a copy in `$TMPDIR`, because the review's sandbox breaks it (~23, ~32). Run `test/dashboard/` too: its pages use the same server, but in jsdom (#31).
 - To count requests to GitHub, add a counter to `createGitHubFetch` in a copy of `test/test-driver.ts` (#8).
-- To find what a change hides in the dashboard, open every page twice in one small test, with and without the new condition, write `readPage()` of each to a file in `$TMPDIR`, and compare them (#19).
+- To find what a change hides in the dashboard, open every page twice in one small test, with and without the new condition, and compare `readPage()` of each (#19).
 - In a test of polling, use `usePolling({ minutesAgo: 1 })` or more. With 0, the event and its run fall in the same second, which hides a bug (#9).
 - `writeOnPage` pastes the whole text at once, which hides bugs between two letters. Try a field with `typeOnPage` too: letter by letter, with a letter more or less after a full match, cleared, and with the arrow keys before and after typing (#13).
-- To see what a page shows while it saves or loads, call `blockServer()` after `openPage`, or `blockCandidates()` before it, and read `listPageStatuses`. Then take out each spinner and each value that shows at once, one at a time, also in `opt-in.tsx` and on the page of one repository, and see that a test fails (#18).
+- To see what a page shows while it saves or loads, call `blockServer()` after `openPage`, or `blockCandidates()` or `blockDashboard()` before it, and read `listPageStatuses`. Then take out each spinner and each value that shows at once, one at a time, and see that a test fails (#18, #32).
 - The fake GitHub finds a person only with the same capitals, and the real one with any. A 404 for `@Xavier` in a test is no bug (#13).
 - For `wrangler dev`, use a copy with a real copy of `node_modules`, because a link to it fails in the sandbox, and without `build` in `wrangler.jsonc` (#9).
 - Prove a bug in the dashboard in `test/dashboard/`. For layout or the security policy, build the pages, start `server/node.ts` and open it in `chromium --headless` (~17, ~23, ~42).
