@@ -1,0 +1,35 @@
+{
+  "repository": "Newbie012/review-engine",
+  "number": 35,
+  "title": "feat: choose guests and their limits through the API",
+  "sha": "9019810c53944d7e85ac7b442f80d62bd7256fca",
+  "engine": "171cd9e8f8764797432d49b5f3f98d9a3d3200b1",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-30T23:08:21Z",
+  "finishedAt": "2026-12-30T23:10:42.764Z",
+  "openedAt": "2026-12-30T19:09:29Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 5,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 68,
+    "turns": 6,
+    "cost": 3.3700457999999998,
+    "inputTokens": 2290876,
+    "outputTokens": 17488,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
