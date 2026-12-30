@@ -1,0 +1,58 @@
+{
+  "repository": "Newbie012/review-engine",
+  "number": 38,
+  "title": "feat: change the limits for all guests in the dashboard",
+  "sha": "2385049819378209a85e6a82a69f6fc1b111cab2",
+  "engine": "171cd9e8f8764797432d49b5f3f98d9a3d3200b1",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "diff-review[bot]",
+  "startedAt": "2026-12-30T23:08:39Z",
+  "finishedAt": "2026-12-30T23:11:37.975Z",
+  "openedAt": "2026-12-30T23:08:03Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "moderate",
+      "title": "A discarded change says \"Saved.\"",
+      "path": "engine/src/dashboard/components/guest-limits.tsx",
+      "line": 26,
+      "body": "Save the limits once, press \"Change limits\" again, type 7 and press \"Discard\": the page says \"Saved. It counts from the next review.\", though nothing of that change was saved. The same happens with an error: after a failed save and \"Discard\", the form opens again with \"Something broke. Try again.\" Calling `reset()` of `useSave` before `setDraft(saved)` fixes both.",
+      "proof": "```ts\nit(\"should not say that a discarded change is saved\", async ({ driver }) => {\n  await driver.openPage({ person: driver.admin, path: \"/settings\" });\n  await driver.pressOnPage(\"Change limits\");\n  await driver.writeOnPage({ label: \"One PR\", text: \"1\" });\n  await driver.pressOnPage(\"Save limits\");\n\n  await driver.pressOnPage(\"Change limits\");\n  await driver.writeOnPage({ label: \"One PR\", text: \"7\" });\n  await driver.pressOnPage(\"Discard\");\n\n  expect(driver.readPage()).not.toContain(\"Saved.\"); // \"… Change limits Saved. It counts from the next review.\"\n});\n```",
+      "rule": "",
+      "commentId": 5104044104
+    },
+    {
+      "number": 2,
+      "severity": "nitpick",
+      "title": "No test notices a broken Discard or a hidden error",
+      "path": "engine/test/dashboard/guests.spec.ts",
+      "line": 167,
+      "body": "Both new tests still pass when \"Discard\" does nothing, when the error of a failed save isn't shown, and when \"Saved.\" never shows. A test that saves, discards a second change and then lets a save fail would cover all three.",
+      "proof": "",
+      "rule": "",
+      "commentId": 5104044107
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 112,
+    "turns": 16,
+    "cost": 0.8385465,
+    "inputTokens": 490021,
+    "outputTokens": 7485,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
