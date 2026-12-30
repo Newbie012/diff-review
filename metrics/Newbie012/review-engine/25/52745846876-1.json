@@ -1,0 +1,35 @@
+{
+  "repository": "Newbie012/review-engine",
+  "number": 25,
+  "title": "feat: ask for less access to issues",
+  "sha": "7455e822a04ffce295fab87e06497a75cabee54a",
+  "engine": "6f6d5a60eaa9bf707b4630c6c7b42d8756e6cd6d",
+  "mode": "learn",
+  "status": "done",
+  "trigger": "learn",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-30T12:02:46Z",
+  "finishedAt": "2026-12-30T12:04:16.983Z",
+  "openedAt": "2026-12-30T11:53:00Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": null,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 1,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 39,
+    "turns": 3,
+    "cost": 1.1836795,
+    "inputTokens": 1062871,
+    "outputTokens": 13710,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
