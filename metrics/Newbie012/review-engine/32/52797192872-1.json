@@ -1,0 +1,51 @@
+{
+  "repository": "Newbie012/review-engine",
+  "number": 32,
+  "title": "perf: show the last dashboard while the new one loads",
+  "sha": "92eaaf1040cc25c844968f84ac5bee71a068af29",
+  "engine": "c0be145abdb756393b991044778791c780b58a97",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-30T16:58:49Z",
+  "finishedAt": "2026-12-30T17:02:40.299Z",
+  "openedAt": "2026-12-30T16:49:37Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 4,
+  "findings": [
+    {
+      "number": 4,
+      "severity": "nitpick",
+      "title": "\"The same goes for tags\" now points at the wrong sentence",
+      "path": "engine/docs/how-it-works.md",
+      "line": 32,
+      "body": "The new sentence sits between \"taking one away works at the next click\" and \"The same goes for tags and replies on GitHub\". So it now reads as if tags, replies and buttons also keep working for a few seconds after someone loses access. Move the new sentence to the end of the paragraph above, after \"deletes it after you sign out\", and name the lost access there.",
+      "proof": "",
+      "rule": "",
+      "commentId": 5100769677
+    }
+  ],
+  "resolved": [
+    1,
+    2,
+    3
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 157,
+    "turns": 9,
+    "cost": 1.5079496999999997,
+    "inputTokens": 1298816,
+    "outputTokens": 16467,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
