@@ -1,0 +1,35 @@
+{
+  "repository": "Newbie012/review-engine",
+  "number": 26,
+  "title": "feat: encrypt the saved sessions of each PR with its own key",
+  "sha": "b044beef9495d36c5a3233af58285f8b7c0ee89b",
+  "engine": "9e1e9e9aae584f3f375291f1849b3ea09727c91c",
+  "mode": "learn",
+  "status": "done",
+  "trigger": "learn",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-30T12:11:08Z",
+  "finishedAt": "2026-12-30T12:12:23.667Z",
+  "openedAt": "2026-12-30T12:04:55Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": null,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 13,
+    "turns": 6,
+    "cost": 0.2912957,
+    "inputTokens": 109389,
+    "outputTokens": 1377,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
