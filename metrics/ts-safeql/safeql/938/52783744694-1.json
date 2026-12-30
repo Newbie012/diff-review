@@ -1,0 +1,47 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 938,
+  "title": "fix(plugin-utils): let findExpression take any TypeScript node",
+  "sha": "9857917a2a54133b6d665b72840d486c57be7f2f",
+  "engine": "0f37377baa14a4b6efbeae2a597417800c591a1c",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-30T15:44:29Z",
+  "finishedAt": "2026-12-30T15:47:18.667Z",
+  "openedAt": "2026-12-30T15:44:00Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "moderate",
+      "title": "A spread still comes back typed as an expression",
+      "path": "packages/plugin-utils/src/typefacts-ts.ts",
+      "line": 125,
+      "body": "`TS.isExpression` is also true for nodes that ESTree doesn't count as expressions. For `join(...ids)`, `findExpression` on the parent of `ids` returns a `SpreadElement` typed as `TSESTree.Expression`, where the docs promise `null`. The pattern in `[x] = row` (`ArrayPattern`) and `implements Foo` (`TSClassImplements`) do the same, so check the type of the ESTree node that was found instead.",
+      "proof": "```ts\nit(\"should find nothing for a spread\", () => {\n  const { types, target } = readTarget({\n    \"main.ts\": `const ids = [1]; export const target = [...ids];`,\n  });\n  const [spread] = listElements(target);\n\n  expect(types.findExpression(types.getTsNode(spread))).toBeNull(); // { type: \"SpreadElement\", … }\n});\n```",
+      "rule": "",
+      "commentId": 5100031802
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 83,
+    "turns": 11,
+    "cost": 0.7396554000000001,
+    "inputTokens": 426402,
+    "outputTokens": 6672,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
