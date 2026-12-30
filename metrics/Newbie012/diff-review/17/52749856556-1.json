@@ -1,0 +1,47 @@
+{
+  "repository": "Newbie012/diff-review",
+  "number": 17,
+  "title": "chore: update the engine",
+  "sha": "7c5cad8425fb02d1f462d095f5fc285b913098f4",
+  "engine": "9e1e9e9aae584f3f375291f1849b3ea09727c91c",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "diff-review[bot]",
+  "startedAt": "2026-12-30T12:27:52Z",
+  "finishedAt": "2026-12-30T12:30:35.566Z",
+  "openedAt": "2026-12-30T12:27:28Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 4,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "nitpick",
+      "title": "Old sessions stay readable by code in other PRs",
+      "path": ".github/workflows/review.yml",
+      "line": 18,
+      "body": "The description says that code in one PR can't read the sessions of another, but the old version saved them without encryption, and this version leaves those in the cache. Code in a PR can still read them, such as the one of `ts-safeql/safeql#930`, until GitHub removes them after 7 days without use. Delete them once after the merge with `gh cache delete --all -R Newbie012/diff-review`, which also clears the build caches, or say so under \"Good to know\".",
+      "proof": "```sh\ngit show 5485799:.github/workflows/review.yml | grep -A2 'actions/cache@'\n#   path: ~/.claude/projects   <- saved as it is, not encrypted\ncurl -s 'https://api.github.com/repos/Newbie012/diff-review/actions/caches?per_page=100' | jq -r '.actions_caches[].key'\n# ts-safeql/safeql-930-52749217177-1   <- one of the old sessions, still there\n```",
+      "rule": "",
+      "commentId": 5098007147
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 106,
+    "turns": 18,
+    "cost": 0.7584234000000001,
+    "inputTokens": 382728,
+    "outputTokens": 7640,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
