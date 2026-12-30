@@ -1,0 +1,47 @@
+{
+  "repository": "Newbie012/review-engine",
+  "number": 37,
+  "title": "style: put the check mark of every menu on the left",
+  "sha": "4336db6caea48de691de06772c038323f0ef1fbd",
+  "engine": "171cd9e8f8764797432d49b5f3f98d9a3d3200b1",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-30T23:56:27Z",
+  "finishedAt": "2026-12-30T23:58:27.056Z",
+  "openedAt": "2026-12-30T23:08:01Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 4,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "nitpick",
+      "title": "`main` already has this change, and now conflicts with it",
+      "path": "engine/src/dashboard/components/choice.tsx",
+      "line": 51,
+      "body": "#36 is merged and brought this check mark along, with a third column for its dates: `grid-cols-[0.875rem_1fr_auto]`. Resolving the conflict with this branch's version would remove that column and the dates in it. Close this PR, or keep the file of `main`, which leaves no change.",
+      "proof": "",
+      "rule": "",
+      "commentId": 5104355075
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 48,
+    "turns": 5,
+    "cost": 0.8890878999999999,
+    "inputTokens": 850344,
+    "outputTokens": 9947,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
