@@ -11,5 +11,6 @@ One rule per line, with the PR it comes from. The reviewer updates this file, an
 
 ## Worth checking
 
+- When the promise is `null`, a test must compare the result itself: `find(x)?.type` gives `undefined` for both `null` and `undefined`, so it hides a wrong one. The same goes for `proof` (ts-safeql/safeql#938).
 - When a guide describes how a tool behaves, compare each sentence with the tool's code. When it gives a limit and a way past it, read them together for each kind of PR, such as one from a fork: it must be clear what to do once the limit is reached (ts-safeql/safeql#933).
 - When a change makes one check run in place of another, the release note and the description must say that the old one stops. "Now also runs" hides it. Try an input that only the old check reported, on both versions (ts-safeql/safeql#937).
