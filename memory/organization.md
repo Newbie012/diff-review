@@ -8,3 +8,7 @@ One rule per line, with the PR it comes from. The reviewer updates this file, an
 - Don't ask for a test of input that is too rare for users to give, such as a column name with `é$1` in it, even when the fix handles it (ts-safeql/safeql#902).
 - When the description says that a missing part comes in the next PR, don't report it. Check it in that PR (ts-safeql/safeql#914).
 - Don't ask for a changeset or release note about a bug that was never released. Check first whether a published version has it (ts-safeql/safeql#931).
+
+## Worth checking
+
+- When a guide describes how a tool behaves, compare each sentence with the tool's code. When it gives a limit and a way past it, read them together for each kind of PR, such as one from a fork: it must be clear what to do once the limit is reached (ts-safeql/safeql#933).
