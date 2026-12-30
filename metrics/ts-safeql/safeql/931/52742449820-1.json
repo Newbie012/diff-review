@@ -1,0 +1,39 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 931,
+  "title": "fix(plugin-typeorm): read a helper's arguments in defaults and subqueries",
+  "sha": "6b6917a6dd648953029f02e912061b8fe66febea",
+  "engine": "6f6d5a60eaa9bf707b4630c6c7b42d8756e6cd6d",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-30T11:41:01Z",
+  "finishedAt": "2026-12-30T11:43:24.479Z",
+  "openedAt": "2026-12-30T11:25:56Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 5,
+  "findings": [],
+  "resolved": [
+    1,
+    2,
+    3
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 66,
+    "turns": 6,
+    "cost": 1.5695424999999998,
+    "inputTokens": 1168986,
+    "outputTokens": 22121,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
