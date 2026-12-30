@@ -15,7 +15,7 @@ permissions:
   contents: write
 jobs:
   review:
-    uses: Newbie012/review-engine/.github/workflows/review.yml@5485799734f7f2b58cee30d6896a1747c9519a21
+    uses: Newbie012/review-engine/.github/workflows/review.yml@255ccc88622f560fcc96205bd48fba541db012de
     with:
       owner: ${{ inputs.owner }}
       repository: ${{ inputs.repository }}
