@@ -1,0 +1,49 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 933,
+  "title": "docs: count diff-review as a review of a pull request",
+  "sha": "b57d8875af3191f0459ca4c08c2d119c031a3b7a",
+  "engine": "e2aa021b795ed9d987b79139bd7f30b4ed3ce200",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-30T13:04:28Z",
+  "finishedAt": "2026-12-30T13:06:17.136Z",
+  "openedAt": "2026-12-30T13:00:09Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 4,
+  "findings": [
+    {
+      "number": 3,
+      "severity": "nitpick",
+      "title": "Adding the label again doesn't restart a paused review",
+      "path": ".agents/skills/create-pr/SKILL.md",
+      "line": 40,
+      "body": "After ten reviews on a PR that isn't from a fork, adding the `diff-review` label again only counts one more unreviewed push, and the PR stays paused. The button in the comment is then called \"Continue\", not \"Review again\". For example: \"To get another diff-review, a maintainer presses the button in its comment (\\\"Review again\\\", or \\\"Continue\\\" when it paused). On a PR from a fork, adding the `diff-review` label again works too.\"",
+      "proof": "",
+      "rule": "",
+      "commentId": 5098339976
+    }
+  ],
+  "resolved": [
+    1
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 17,
+    "turns": 4,
+    "cost": 0.60313,
+    "inputTokens": 486984,
+    "outputTokens": 5244,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
