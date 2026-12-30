@@ -1,0 +1,35 @@
+{
+  "repository": "Newbie012/review-engine",
+  "number": 36,
+  "title": "feat: choose guests, their limits and last days in the dashboard",
+  "sha": "6655187f1f61e03ecd2607c03cc2c433318d4571",
+  "engine": "171cd9e8f8764797432d49b5f3f98d9a3d3200b1",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-30T23:56:48Z",
+  "finishedAt": "2026-12-30T23:58:40.548Z",
+  "openedAt": "2026-12-30T21:42:39Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 5,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 48,
+    "turns": 7,
+    "cost": 3.4524917999999998,
+    "inputTokens": 3159981,
+    "outputTokens": 28297,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
