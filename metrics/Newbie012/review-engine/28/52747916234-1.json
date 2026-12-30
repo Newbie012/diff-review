@@ -1,0 +1,69 @@
+{
+  "repository": "Newbie012/review-engine",
+  "number": 28,
+  "title": "feat: plain words for the settings in app.json",
+  "sha": "88731f84844357a668cec2f2aa344a7d7b11774f",
+  "engine": "9e1e9e9aae584f3f375291f1849b3ea09727c91c",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "diff-review[bot]",
+  "startedAt": "2026-12-30T12:15:44Z",
+  "finishedAt": "2026-12-30T12:19:02.122Z",
+  "openedAt": "2026-12-30T12:15:21Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "moderate",
+      "title": "A typo in `apps` leaves PRs on \"Reviewing\"",
+      "path": "engine/src/review/start.ts",
+      "line": 40,
+      "body": "With `\"apps\": \"splitt\"`, this line throws after the status is already \"pending\" and the comment says \"Reviewing\". The job `send` skips when `start` fails, so the PR stays that way, and the message is only in the log of the run. Call `hasSplitApps(appInfo)` before `findMode()` and the first `setStatus`.",
+      "proof": "```ts\nit(\"should not say Reviewing with an unknown choice of apps\", async ({ driver }) => {\n  driver.updateAppInfo({ apps: \"splitt\" }); // made public for this test\n  const pull = driver.createPull({ labeledBy: driver.admin });\n\n  const { isStarted } = await driver.startRun({ trigger: \"review\", pull });\n\n  expect(isStarted).toBe(false);\n  expect(driver.findStatus({ pull })?.state).not.toBe(\"pending\"); // \"pending\", \"Reviewing\"\n});\n```",
+      "rule": "",
+      "commentId": 5097905885
+    },
+    {
+      "number": 2,
+      "severity": "moderate",
+      "title": "On Cloudflare, a typo in `apps` breaks every request",
+      "path": "engine/src/server/open-app.ts",
+      "line": 21,
+      "body": "`cloudflare.ts` checks `events` while it loads, but `apps` is first read here, during a request. So with `\"apps\": \"splitt\"` the server starts, and then every page and webhook gets a 500 with \"Something broke. Try again.\", without the promised message. Call `hasSplitApps(appInfo)` once in `createServer`, so that it stops at the start as on Node.",
+      "proof": "```ts\nit(\"should not start with an unknown choice of apps\", () => {\n  const create = () => createServer({ ...appInfo, apps: \"splitt\" });\n  expect(create).toThrow('\"apps\" in app.json'); // it doesn't throw\n});\n```",
+      "rule": "",
+      "commentId": 5097905892
+    },
+    {
+      "number": 3,
+      "severity": "nitpick",
+      "title": "\"This repository\" is the wrong one for some homes",
+      "path": "engine/docs/set-up.md",
+      "line": 91,
+      "body": "A home without the code follows this page in the repository that has the engine, so \"Install the second app only on this repository\" names the wrong one. The old text said \"the home\", which fits both kinds of home. Keep \"the home\" here and in the first paragraph of this section.",
+      "proof": "",
+      "rule": "",
+      "commentId": 5097905901
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 127,
+    "turns": 22,
+    "cost": 1.0244797,
+    "inputTokens": 692403,
+    "outputTokens": 8473,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
