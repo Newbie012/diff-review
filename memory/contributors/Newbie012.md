@@ -1,6 +1,6 @@
 # What the PRs of this author often miss
 
-One rule per line, with the PR it comes from. The reviewer updates this file, and you can edit it.
+One rule per line, with its PR.
 
 ## Worth checking
 
@@ -9,7 +9,7 @@ One rule per line, with the PR it comes from. The reviewer updates this file, an
 - When a new person or state can start a thing, follow it to the end, such as from a review to the merge (ts-safeql/pr-reviewer#16).
 - A change or a fix can make a sentence untrue in a file that it didn't touch, also when the review suggested the fix. Search the docs, the descriptions and every `AGENTS.md` for it, and name those sentences when you suggest a fix (ts-safeql/safeql#907, ts-safeql/pr-reviewer#21, ts-safeql/pr-reviewer#40, Newbie012/review-engine#2, Newbie012/review-engine#12).
 - A second change that the title doesn't name, in a later commit or only in the description, is hidden once the PR is squashed. Compare both with the title, and report a small one as a nitpick (ts-safeql/pr-reviewer#45, Newbie012/review-engine#11).
-- A fix for a finding, a new option, or a small change to a shared helper or to what the server answers, can come without a test. Take each new line or condition out and run the tests: when they still pass, report it. Do this also when a fix changes a test: it can pass for another reason, or stop guarding an earlier fix. A test of a failing item needs a second one after it, and one that expects no error also passes when the code is skipped (ts-safeql/safeql#912, ts-safeql/safeql#914, ts-safeql/safeql#915, ts-safeql/safeql#917, ts-safeql/safeql#919, ts-safeql/safeql#923, ts-safeql/pr-reviewer#11, ts-safeql/pr-reviewer#20, Newbie012/diff-review#1, Newbie012/diff-review#3).
+- A fix for a finding, a new option, or a small change to a shared helper or to what the server answers, can come without a test. Take each new line or condition out and run the tests: when they still pass, report it. Also when a fix changes a test: it can pass for another reason, or stop guarding an earlier fix. A test of a failing item needs a second one after it, and one that expects no error also passes when the code is skipped (ts-safeql/safeql#912, ts-safeql/safeql#914, ts-safeql/safeql#915, ts-safeql/safeql#917, ts-safeql/safeql#919, ts-safeql/safeql#923, ts-safeql/safeql#931, ts-safeql/pr-reviewer#11, ts-safeql/pr-reviewer#20, Newbie012/diff-review#1, Newbie012/diff-review#3).
 - The tests of a new page or list can leave out its filters and locks, because all their data passes them. Take each out in turn, and report in one finding those that no test notices. With one person or repository in the data, no test sees that a save also changes others (ts-safeql/pr-reviewer#31, Newbie012/diff-review#2, Newbie012/review-engine#13).
 - A change to a shared picture can fit only one case. Look at every place that shows it, in light and dark (ts-safeql/pr-reviewer#42, ts-safeql/pr-reviewer#51).
 - Text on a new page can be wrong for a small count, such as "Half of 1 pull request". Try none, one and two items (ts-safeql/pr-reviewer#31).
@@ -30,7 +30,7 @@ One rule per line, with the PR it comes from. The reviewer updates this file, an
 - When code for one feature is made to serve two, or a refactor moves work to a library or a new class, an old case or unusual input can get another result. Compare it with `base/`, and report each difference (ts-safeql/safeql#903, ts-safeql/safeql#912, ts-safeql/pr-reviewer#11).
 - A new control that replaces an old one can lose a way to use it, such as Enter, or the keyboard for one kind of row. In the first review, do all that the old one could, with the mouse and with only the keyboard (Newbie012/review-engine#13).
 - When there can be several of what was always one, such as owners or databases, code can still take two for one, such as by a short name. Try two that look the same (ts-safeql/safeql#919, Newbie012/diff-review#3).
-- A new rule that leaves something out can also skip, without a message, what worked before, such as the built copy of a class. Try each old setup that has only one, and again after an edit (ts-safeql/safeql#919).
+- A new rule that leaves something out can also skip, without a message, what worked before, such as the built copy of a class. Try each old setup that has only one, again after an edit, and a call where only a later part is unknown (ts-safeql/safeql#919, ts-safeql/safeql#931).
 - When a fixed list is replaced by one that is looked up while it runs, what the fixed list always had can be missing at the wrong moment. Try an empty list, and a change just after the lookup (ts-safeql/pr-reviewer#19).
 - New tests, or a helper in the test driver, can set more than the docs ask, such as `rings` with every logo, which hides a bug in the shorter config. Try a new option with and without the settings next to it (ts-safeql/safeql#897, Newbie012/review-engine#10).
 - The name of a test can claim more than it runs, such as "threads" in one thread, or "leaves GitHub alone" when it only looks for a line in the log. Make the thing happen that it rules out (ts-safeql/safeql#899, Newbie012/review-engine#9).
