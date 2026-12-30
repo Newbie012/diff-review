@@ -1,0 +1,58 @@
+{
+  "repository": "Newbie012/review-engine",
+  "number": 36,
+  "title": "feat: choose guests, their limits and last days in the dashboard",
+  "sha": "b2183c03a4e93a7ae1a7eaf842f3093eaebbe46d",
+  "engine": "171cd9e8f8764797432d49b5f3f98d9a3d3200b1",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-30T23:08:43Z",
+  "finishedAt": "2026-12-30T23:12:19.821Z",
+  "openedAt": "2026-12-30T21:42:39Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 5,
+      "severity": "moderate",
+      "title": "Adding a guest again silently changes their last day",
+      "path": "engine/src/dashboard/components/guest-settings.tsx",
+      "line": 43,
+      "body": "The field offers \"Add gina from GitHub\" also when gina is a guest already, and always sends a last day 90 days from now. A guest with \"No end\", or with a day next year, then stops getting reviews after 90 days, and no message says so. Don't offer someone who is in the list already, or keep their last day unless it's over.",
+      "proof": "```ts\nit(\"should keep the last day of someone who is a guest already\", async ({ driver }) => {\n  driver.createGuest({ login: \"gina\", limit: { count: 1, unit: \"week\" } });\n  await driver.openPage({ person: driver.admin, path: \"/settings\" });\n  const before = driver.listPageItems();\n\n  await addGuestOnPage(driver, \"gina\");\n\n  expect(driver.listPageItems()).toEqual(before);\n  // before: \"gina 1 a week No end\", after: \"gina 1 a week Until Mar 30, 2027\"\n});\n```",
+      "rule": "",
+      "commentId": 5104048634
+    },
+    {
+      "number": 6,
+      "severity": "nitpick",
+      "title": "No test guards approved people and the first Custom… values",
+      "path": "engine/src/dashboard/components/guest-settings.tsx",
+      "line": 106,
+      "body": "All 10 guest tests in the dashboard still pass without `settings.approved` here, and then the field suggests people whom the server refuses. They also pass when Custom… always starts at 90 days or at the default limit, instead of what the guest has now. One test with an approved author of a fork PR, and one that saves Custom… without a change, would catch these.",
+      "proof": "```sh\n# in guest-settings.tsx, without ...(settings.approved ?? [])\n# in guest-terms.tsx, with first={findDay(90)}, and with first={shared}\npnpm -C engine vitest --run --project dashboard guests\n# each time: Tests  10 passed (10)\n```",
+      "rule": "",
+      "commentId": 5104048650
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 139,
+    "turns": 15,
+    "cost": 2.8896696000000004,
+    "inputTokens": 1719078,
+    "outputTokens": 22538,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
