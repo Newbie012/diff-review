@@ -1,0 +1,35 @@
+{
+  "repository": "Newbie012/review-engine",
+  "number": 22,
+  "title": "feat: a home can have an app of its own",
+  "sha": "82ae81227c19e9847f1cedd7fa4044d34271529a",
+  "engine": "58a702a4e3fd1828b7a422ede594a8dcda3b5cfa",
+  "mode": "review",
+  "status": "failed",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-30T11:09:24Z",
+  "finishedAt": "2026-12-30T11:11:56.531Z",
+  "openedAt": "2026-12-30T11:02:55Z",
+  "author": "Newbie012",
+  "failedStep": "review",
+  "score": null,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 58,
+    "turns": 5,
+    "cost": 1.2299711,
+    "inputTokens": 960171,
+    "outputTokens": 12050,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
