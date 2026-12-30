@@ -1,0 +1,47 @@
+{
+  "repository": "Newbie012/diff-review",
+  "number": 15,
+  "title": "chore: update the engine",
+  "sha": "e37cede0bb55e7736214276628788263f3d00503",
+  "engine": "58a702a4e3fd1828b7a422ede594a8dcda3b5cfa",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "diff-review[bot]",
+  "startedAt": "2026-12-30T11:26:32Z",
+  "finishedAt": "2026-12-30T11:29:37.690Z",
+  "openedAt": "2026-12-30T11:26:09Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 4,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "nitpick",
+      "title": "A fork's review that quotes a key can still get lost",
+      "path": ".github/workflows/review.yml",
+      "line": 18,
+      "body": "The description says that a review that quotes the first line of a private key no longer gets lost. For a PR from a fork, the jobs `read` and `check` in `review-fork.yml` still use `APP_PRIVATE_KEY` and write the review as an output, so GitHub can still drop it, as before. Say so in the description, for example: \"A review that quotes the first line of a private key no longer gets lost, except for a PR from a fork.\"",
+      "proof": "",
+      "rule": "",
+      "commentId": 5097465518
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 125,
+    "turns": 19,
+    "cost": 0.8343630999999999,
+    "inputTokens": 480836,
+    "outputTokens": 5826,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
