@@ -1,0 +1,35 @@
+{
+  "repository": "Newbie012/review-engine",
+  "number": 33,
+  "title": "perf: ask GitHub for the dashboard's data at the same time",
+  "sha": "4950df6e2e7e56f7d25518dcd78630ee80822b34",
+  "engine": "c0be145abdb756393b991044778791c780b58a97",
+  "mode": "learn",
+  "status": "done",
+  "trigger": "learn",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-30T17:27:43Z",
+  "finishedAt": "2026-12-30T17:29:51.203Z",
+  "openedAt": "2026-12-30T17:08:30Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": null,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 1,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 60,
+    "turns": 6,
+    "cost": 1.8180671000000004,
+    "inputTokens": 2038049,
+    "outputTokens": 20298,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
