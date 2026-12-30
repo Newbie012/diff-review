@@ -1,0 +1,51 @@
+{
+  "repository": "Newbie012/review-engine",
+  "number": 34,
+  "title": "feat: review the PRs of guests by themselves",
+  "sha": "1cf16ef35a21034a317e35d5554a9164aa1c2c62",
+  "engine": "171cd9e8f8764797432d49b5f3f98d9a3d3200b1",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-30T19:19:15Z",
+  "finishedAt": "2026-12-30T19:22:10.555Z",
+  "openedAt": "2026-12-30T19:09:26Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 4,
+      "severity": "moderate",
+      "title": "With polling, an admin's label can be lost",
+      "path": "engine/src/review/start.ts",
+      "line": 79,
+      "body": "A guest opens a PR and an admin adds the label before the next poll. The server starts the guest's run, and `hasRun` then takes it for the run of the label, because both have the same title. That only run now skips because of the label, which also stays on and blocks later pushes; before this push, it reviewed the PR. After the wait, let a PR with the label go through `isLabeledByDeveloper()` instead of skipping it.",
+      "proof": "```ts\nit(\"should review a PR that an admin labels right after it opens\", async ({ driver }) => {\n  driver.turnOnGuests();\n  driver.usePolling({ minutesAgo: 1 });\n  const author = driver.createGuest({ login: \"gina\" });\n  const pull = await driver.openPull({ author, isFork: true });\n  await driver.addLabel({ pull, by: driver.admin });\n  await driver.pollEvents();\n  const [run] = driver.listRuns(); // the only one, started by gina\n  const { outputs } = await driver.startRun({ ...run!, pull });\n  expect(outputs.mode).toBe(\"review\"); // \"skip\"\n});\n```",
+      "rule": "",
+      "commentId": 5102135839
+    }
+  ],
+  "resolved": [
+    1,
+    2,
+    3
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 100,
+    "turns": 7,
+    "cost": 1.6708242000000002,
+    "inputTokens": 1248693,
+    "outputTokens": 20812,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
