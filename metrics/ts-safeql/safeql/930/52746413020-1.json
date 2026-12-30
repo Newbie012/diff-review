@@ -1,0 +1,84 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 930,
+  "title": "fix(plugin-typeorm): check both sides of a choice in a query",
+  "sha": "c035cd9c2e340f77aad720b2a6f54908aa3fdd4d",
+  "engine": "9e1e9e9aae584f3f375291f1849b3ea09727c91c",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-30T12:06:18Z",
+  "finishedAt": "2026-12-30T12:08:51.584Z",
+  "openedAt": "2026-12-30T11:10:15Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 2,
+  "findings": [
+    {
+      "number": 14,
+      "severity": "major",
+      "title": "A sort order from a helper turns off the check",
+      "path": "packages/plugins/typeorm/src/choice-reader.ts",
+      "line": 73,
+      "body": "When a condition in a helper uses a fixed argument and can't be worked out, the whole query is skipped. That also happens for `directionOf(\"id\")` and `take(limitOf(50))`, where the wrong column was reported before this PR. In `sort === column`, `sort` isn't known, so both sides can happen: check both there, and skip only when everything in the condition is fixed and the sides are SQL.",
+      "proof": "```ts\n// invalid\ndeclare const sort: string;\nconst directionOf = (column: string) => (sort === column ? \"DESC\" : \"ASC\");\nmembers.createQueryBuilder(\"m\").where(\"m.age = 1\")\n  .orderBy(\"m.id\", directionOf(\"id\"))\n  .getMany(); // no error, was: column m.age does not exist\n```",
+      "rule": "",
+      "commentId": 5097819925
+    },
+    {
+      "number": 15,
+      "severity": "moderate",
+      "title": "A helper with `{ isTeam }` still gives a false error",
+      "path": "packages/plugins/typeorm/src/choice-reader.ts",
+      "line": 82,
+      "body": "A fixed argument is only found through the parameter's own name. With `({ isTeam }) => ...` or `const { isTeam } = options`, and with a list such as `[name]` whose `length` is tested, both sides are checked and the impossible one is reported. These valid queries had no error before this PR: follow the name to the object, and treat a written list like a written object.",
+      "proof": "```ts\n// valid\nconst sortOf = ({ isTeam }: { isTeam: boolean }) => (isTeam ? \"team.id\" : \"m.id\");\nmembers.createQueryBuilder(\"m\").orderBy(sortOf({ isTeam: false })).getMany();\n// Invalid Query: missing FROM-clause entry for table \"team\"\n```",
+      "rule": "",
+      "commentId": 5097819932
+    },
+    {
+      "number": 16,
+      "severity": "moderate",
+      "title": "A helper used twice hides a wrong column",
+      "path": "packages/plugins/typeorm/src/choice-reader.ts",
+      "line": 32,
+      "body": "A side is named by its place in the code, so two calls of one helper share it. Below, `m.name` doesn't exist, but the same side works for `t.name`, so the error is taken for an impossible combination. The commit before this one reported it: add the call to the name of the side.",
+      "proof": "```ts\n// invalid\nconst nameOf = (alias: string, isTeam: boolean) => (isTeam ? `${alias}.name` : `${alias}.id`);\nmembers.createQueryBuilder(\"m\").innerJoin(\"m.team\", \"t\")\n  .where(`${nameOf(\"m\", isNamed)} IS NOT NULL`)\n  .orderBy(nameOf(\"t\", true))\n  .getMany(); // no error, was: column m.name does not exist\n```",
+      "rule": "",
+      "commentId": 5097819941
+    },
+    {
+      "number": 17,
+      "severity": "nitpick",
+      "title": "The docs don't name a new reason to skip a query",
+      "path": "docs/compatibility/typeorm.md",
+      "line": 149,
+      "body": "The description says that a query is skipped when SafeQL can't work out the side for a fixed argument, such as `name.includes(\".\")`. The list of what isn't checked leaves that out, and there is no message. Add a line for it.",
+      "proof": "",
+      "rule": "",
+      "commentId": 5097819950
+    }
+  ],
+  "resolved": [
+    11,
+    12,
+    13
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 74,
+    "turns": 6,
+    "cost": 3.261246699999999,
+    "inputTokens": 3589882,
+    "outputTokens": 47069,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
