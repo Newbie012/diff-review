@@ -1,0 +1,47 @@
+{
+  "repository": "Newbie012/review-engine",
+  "number": 35,
+  "title": "feat: choose guests and their limits in the dashboard",
+  "sha": "263fe7c511103802b920b4e7b60d5c0d6457b736",
+  "engine": "171cd9e8f8764797432d49b5f3f98d9a3d3200b1",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "diff-review[bot]",
+  "startedAt": "2026-12-30T19:10:14Z",
+  "finishedAt": "2026-12-30T19:14:01.296Z",
+  "openedAt": "2026-12-30T19:09:29Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 4,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "nitpick",
+      "title": "Three rules for guests can break without a failing test",
+      "path": "engine/test/server/guest-settings.spec.ts",
+      "line": 68,
+      "body": "The guest tests still pass when the same guest can be added twice, when an admin from `app.json` can be added as a guest, or when the buttons and fields aren't locked while saving. All three work now. Add `gina` twice and expect one row, add `driver.admin` and expect a 400, and check `listPageLocks()` after `blockServer()`.",
+      "proof": "```sh\n# in addGuest: people.filter(({ id }) => id !== guest.id) -> people\n# in api.ts: isAllowedIn(guest, …) -> only look in settings.approved\n# in guest-settings.tsx: take out disabled, readOnly and isLocked while saving\n# each one alone:\npnpm -C engine vitest --run --project server --project dashboard guest\n# Tests  42 passed (42)\n```",
+      "rule": "",
+      "commentId": 5102064333
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 154,
+    "turns": 17,
+    "cost": 1.1041919999999998,
+    "inputTokens": 626431,
+    "outputTokens": 9668,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
