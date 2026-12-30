@@ -1,0 +1,47 @@
+{
+  "repository": "Newbie012/review-engine",
+  "number": 35,
+  "title": "feat: choose guests and their limits through the API",
+  "sha": "143c0919964390f528a3d7f5945844f7d09857e0",
+  "engine": "171cd9e8f8764797432d49b5f3f98d9a3d3200b1",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-30T23:17:36Z",
+  "finishedAt": "2026-12-30T23:19:56.382Z",
+  "openedAt": "2026-12-30T19:09:29Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 4,
+  "findings": [
+    {
+      "number": 2,
+      "severity": "nitpick",
+      "title": "Two quick requests add the same guest twice",
+      "path": "engine/src/server/home-repository.ts",
+      "line": 255,
+      "body": "The check for an existing guest reads `settings.json` before `addGuest` reads it again, and `addGuest` no longer takes out an earlier entry. When two admins add `gina` a few milliseconds apart, both get a 201 and the list has `gina` twice. Look for the `id` inside `change` too, and return `people` as it is when it's there.",
+      "proof": "```ts\nit(\"should have a guest once when two admins add them\", async ({ driver }) => {\n  driver.createPerson({ login: \"gina\" });\n  const one = driver.addGuest({ login: \"gina\" });\n  await new Promise((resolve) => setTimeout(resolve, 5)); // the exact pause depends on the computer\n  await Promise.all([one, driver.addGuest({ login: \"gina\" })]); // 201 and 201\n\n  const { guests } = JSON.parse(driver.readHomeFile(\"settings.json\") ?? \"\");\n  expect(guests.people).toHaveLength(1); // 2\n});\n```",
+      "rule": "",
+      "commentId": 5104097158
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 45,
+    "turns": 6,
+    "cost": 3.7348538,
+    "inputTokens": 3090493,
+    "outputTokens": 20832,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
