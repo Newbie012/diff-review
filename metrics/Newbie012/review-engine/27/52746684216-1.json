@@ -1,0 +1,47 @@
+{
+  "repository": "Newbie012/review-engine",
+  "number": 27,
+  "title": "feat: keep the home away from the PR's code",
+  "sha": "a751ba20f3e18cf33f5a9ff0e6d40c24ff5983f0",
+  "engine": "c39a7a8add9c03dbf3e21b92cfe98863537e9d9d",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-30T12:07:59Z",
+  "finishedAt": "2026-12-30T12:10:55.359Z",
+  "openedAt": "2026-12-30T12:07:07Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 4,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "nitpick",
+      "title": "Docs still say prepare steps can read the home",
+      "path": "engine/docs/prepare.md",
+      "line": 5,
+      "body": "This page says \"The steps run on the machine of the review and can read the home\". Those steps run in the job `review`, which no longer has permissions on the home or a checkout of it. Say what they can still read instead, such as \"can read the settings and memory that this review uses\", and keep the advice about who may merge.",
+      "proof": "",
+      "rule": "engine/.agents/docs/easy-to-get-wrong.md",
+      "commentId": null
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 66,
+    "turns": 14,
+    "cost": 0.6796767,
+    "inputTokens": 324074,
+    "outputTokens": 6723,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
