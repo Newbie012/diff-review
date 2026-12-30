@@ -1,0 +1,37 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 937,
+  "title": "fix(eslint-plugin): let a plugin decide how a call's type is checked",
+  "sha": "dbfa40fdbd979f36e54a78795786e3922844291b",
+  "engine": "e2aa021b795ed9d987b79139bd7f30b4ed3ce200",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-30T15:21:52Z",
+  "finishedAt": "2026-12-30T15:23:12.883Z",
+  "openedAt": "2026-12-30T15:17:49Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 5,
+  "findings": [],
+  "resolved": [
+    1
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 10,
+    "turns": 3,
+    "cost": 1.3011835,
+    "inputTokens": 912279,
+    "outputTokens": 8879,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
