@@ -1,0 +1,75 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 930,
+  "title": "fix(plugin-typeorm): check both sides of a choice in a query",
+  "sha": "70b84efebe1b19a21f608443a02224f47cd0effe",
+  "engine": "6f6d5a60eaa9bf707b4630c6c7b42d8756e6cd6d",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-30T11:44:54Z",
+  "finishedAt": "2026-12-30T11:47:40.640Z",
+  "openedAt": "2026-12-30T11:10:15Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 2,
+  "findings": [
+    {
+      "number": 6,
+      "severity": "major",
+      "title": "An optional `take()` or sort order turns off the check",
+      "path": "packages/plugins/typeorm/src/query-builder-reader.ts",
+      "line": 275,
+      "body": "With `take(isNamed ? 10 : undefined)`, the `undefined` side counts as unknown SQL, so the whole query is skipped without a message. Before this PR, its wrong column was reported. The same happens in `skip()`, `limit()`, the order of `orderBy()` and the parameters of `where()`: read an `undefined` side as an argument that is left out.",
+      "proof": "```ts\n// invalid\nmembers.createQueryBuilder(\"m\").where(\"m.age = 1\")\n  .take(isNamed ? 10 : undefined)\n  .getMany(); // no error, was: column m.age does not exist\nmembers.createQueryBuilder(\"m\").where(\"m.age = 1\")\n  .orderBy(\"m.id\", isNamed ? \"ASC\" : undefined)\n  .getMany(); // no error, was: column m.age does not exist\n```",
+      "rule": "",
+      "commentId": 5097638249
+    },
+    {
+      "number": 7,
+      "severity": "moderate",
+      "title": "`!=`, `==` and `>` still give false errors for fixed arguments",
+      "path": "packages/plugins/typeorm/src/query-versions.ts",
+      "line": 63,
+      "body": "Only `===`, `!==`, `!`, `&&` and `||` are worked out. A helper with `column != null`, `kind == \"team\"` or `n > 1` still has both sides checked when its argument is fixed, although the description says that only one is. `id != null` and `id == null` in one query also contradict each other: handle `==` and `!=` too, and work out `<` and `>` when both values are known.",
+      "proof": "```ts\n// valid\nconst columnOf = (column?: string) => (column != null ? `m.${column}` : \"team.id\");\nmembers.createQueryBuilder(\"m\").orderBy(columnOf(\"visits\")).getMany();\n// Invalid Query: missing FROM-clause entry for table \"team\"\n```",
+      "rule": "",
+      "commentId": 5097638262
+    },
+    {
+      "number": 8,
+      "severity": "moderate",
+      "title": "One value can equal both \"a\" and \"b\" in a version",
+      "path": "packages/plugins/typeorm/src/query-versions.ts",
+      "line": 78,
+      "body": "`kind === \"a\"` and `kind === \"b\"` get separate answers, so both can be true at once, and both false when `kind` can only be one of the two. A valid query then gets an error for a combination that can't happen. When one comparison with a fixed value is true, answer the others on the same expression with false, and use its type to rule out that all are false.",
+      "proof": "```ts\n// valid\ndeclare const kind: \"a\" | \"b\";\nmembers.createQueryBuilder(kind === \"a\" ? \"a\" : \"b\")\n  .where(kind === \"b\" ? \"b.visits > 1\" : \"a.visits > 0\")\n  .getMany();\n// Invalid Query: missing FROM-clause entry for table \"b\"\n// Invalid Query: missing FROM-clause entry for table \"a\"\n```",
+      "rule": "",
+      "commentId": 5097638272
+    }
+  ],
+  "resolved": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 88,
+    "turns": 12,
+    "cost": 1.6995389,
+    "inputTokens": 1130127,
+    "outputTokens": 21982,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
