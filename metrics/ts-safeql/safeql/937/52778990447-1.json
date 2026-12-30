@@ -1,0 +1,47 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 937,
+  "title": "fix(eslint-plugin): let a plugin decide how a call's type is checked",
+  "sha": "5997cac4e8ba11851c859d7e631564ad7174445e",
+  "engine": "e2aa021b795ed9d987b79139bd7f30b4ed3ce200",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-30T15:18:13Z",
+  "finishedAt": "2026-12-30T15:21:12.476Z",
+  "openedAt": "2026-12-30T15:17:49Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 4,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "nitpick",
+      "title": "Release note hides that SafeQL's own check stops",
+      "path": ".changeset/plugin-call-types.md",
+      "line": 14,
+      "body": "\"Now also runs\" reads as an extra check, but on a generic function the plugin's `typeCheck` replaces SafeQL's. With a plugin that only checks fragments, `db.run<{ one: string }>(1)` for `SELECT 1 AS one` was an error before, and now passes without a message. Say it here as the guide does: \"A plugin's own `typeCheck` now also runs when the function is generic, in place of SafeQL's check.\"",
+      "proof": "```ts\n// invalid case, passes with the old rule\n{\n  name: \"should report a wrong row type on a generic function\",\n  options: buildOptions({ plugins: [callTypeCheckPlugin] }),\n  code: dedent`\n    declare const db: { run<T>(fragment: unknown): T };\n\n    db.run<{ one: string }>(1);\n  `,\n  errors: [{ messageId: \"incorrectTypeAnnotations\" }], // no errors\n}\n```",
+      "rule": "",
+      "commentId": 5099778403
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 96,
+    "turns": 15,
+    "cost": 1.1317557,
+    "inputTokens": 652265,
+    "outputTokens": 7841,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
