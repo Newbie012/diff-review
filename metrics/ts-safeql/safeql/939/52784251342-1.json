@@ -1,0 +1,58 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 939,
+  "title": "fix: publish files without a hash in their names",
+  "sha": "2da62e6d2e59e85e446835e9e8917c007410069b",
+  "engine": "0f37377baa14a4b6efbeae2a597417800c591a1c",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-30T15:47:13Z",
+  "finishedAt": "2026-12-30T15:51:59.768Z",
+  "openedAt": "2026-12-30T15:46:49Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 4,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "nitpick",
+      "title": "A new import can still rename a shared file",
+      "path": "packages/eslint-plugin/build.config.ts",
+      "line": 10,
+      "body": "`[name]` is the last module that Rollup puts in the shared file, so it also changes when no source file is moved or renamed. When the worker imports `zConfig` from `RuleOptions.ts`, `shared/sync-call.mjs` becomes `shared/RuleOptions.mjs`, and a patch of it has no file again. Give the shared files fixed names, or name this case in the description, which only mentions moved or renamed code.",
+      "proof": "```sh\n# src/workers/check-sql.worker.ts, with nothing moved or renamed:\n#   import { zConfig } from \"../rules/RuleOptions\";\n#   console.debug(zConfig);\nnpx unbuild && ls dist/shared/*.mjs\n# before: index.mjs  sync-call.mjs\n# after:  index.mjs  RuleOptions.mjs\n```",
+      "rule": "",
+      "commentId": 5100079865
+    },
+    {
+      "number": 2,
+      "severity": "nitpick",
+      "title": "The PR title has no scope",
+      "path": ".changeset/stable-build-file-names.md",
+      "line": 2,
+      "body": "The guide asks for `type(scope): what changes`, and a `fix(...)` title for a bug fix. This title starts with only `fix:`. For example: `fix(eslint-plugin): publish files without a hash in their names`, as in #937, which also changed both packages.",
+      "proof": "",
+      "rule": ".agents/skills/create-pr/SKILL.md",
+      "commentId": 5100079875
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 195,
+    "turns": 18,
+    "cost": 0.8163536000000001,
+    "inputTokens": 541976,
+    "outputTokens": 9070,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
