@@ -1,0 +1,35 @@
+{
+  "repository": "Newbie012/review-engine",
+  "number": 29,
+  "title": "docs: show in the architecture picture what each job can reach",
+  "sha": "31e39fe034d391dbbab5c92e33a553b8b6455877",
+  "engine": "e2aa021b795ed9d987b79139bd7f30b4ed3ce200",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "diff-review[bot]",
+  "startedAt": "2026-12-30T15:12:59Z",
+  "finishedAt": "2026-12-30T15:14:55.843Z",
+  "openedAt": "2026-12-30T15:12:22Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 5,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 47,
+    "turns": 17,
+    "cost": 0.8073729,
+    "inputTokens": 395570,
+    "outputTokens": 3705,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
