@@ -1,0 +1,58 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 927,
+  "title": "fix(plugin-typeorm): check conditions written as a function",
+  "sha": "f18e057fc73f16d53f9a573ad58f9c72d147d560",
+  "engine": "a1f06241428c51be17d9fed711407ec58bae9de3",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-30T10:07:03Z",
+  "finishedAt": "2026-12-30T10:14:24.183Z",
+  "openedAt": "2026-12-30T10:06:16Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "moderate",
+      "title": "Conditions grouped in an object are silently skipped",
+      "path": "packages/plugins/typeorm/src/condition-reader.ts",
+      "line": 167,
+      "body": "With `const conditions = { isOlder: (age: number) => (qb) => ... }`, a wrong column in `where(conditions.isOlder(18))` isn't reported. The same function written as a method, `{ isOlder(age) { ... } }`, is checked, and the docs say SafeQL reads a function when its SQL is written in it, without an `if`. Read the value of a property in a `const` object too, also for the short form `{ isOlder }`, or name this limit in the docs.",
+      "proof": "```ts\n// invalid case of condition-functions.spec.ts\ncode: toSource(dedent`\n  const conditions = {\n    isOlder: (age: number) => (qb: SelectQueryBuilder<Member>) => {\n      qb.setParameters({ age });\n      return \\`\\${qb.alias}.agee > :age\\`;\n    },\n  };\n  members.createQueryBuilder(\"m\").where(conditions.isOlder(18)).getMany();\n`),\nerrors: [{ messageId: \"invalidQuery\" }], // Should have 1 error but had 0: []\n```",
+      "rule": "",
+      "commentId": 5096789152
+    },
+    {
+      "number": 2,
+      "severity": "moderate",
+      "title": "No test covers unlisted entities or imported conditions",
+      "path": "packages/plugins/typeorm/src/query-builder-runtime.ts",
+      "line": 125,
+      "body": "With `return receiver` instead of this `throw`, a valid subquery on an entity that the data source doesn't list gets a false `syntax error at or near \"[\"`, and the condition and query builder tests still pass. They also pass when `findDeclaration` in `condition-reader.ts` no longer calls `resolveAliasedSymbol`, which stops checking every condition imported from another file. Add a case for each: a subquery on `Place` with `members-data-source.ts`, and an imported condition with a wrong column.",
+      "proof": "```ts\n// valid case with members-data-source.ts, which doesn't list Place\ncode: toSource(dedent`\n  import { Place } from \"./entity/place\";\n  members.createQueryBuilder(\"m\").where((qb) => {\n    return \"m.id IN \" + qb.subQuery().select(\"p.id\").from(Place, \"p\").getQuery();\n  }).getMany();\n`), // passes here; with `return receiver`: syntax error at or near \"[\"\n```",
+      "rule": "CONTRIBUTING.md",
+      "commentId": 5096789163
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 319,
+    "turns": 16,
+    "cost": 1.4094569000000001,
+    "inputTokens": 670986,
+    "outputTokens": 21237,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
