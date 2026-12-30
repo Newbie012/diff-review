@@ -1,0 +1,35 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 932,
+  "title": "fix(plugin-postgres-js): check helpers whose value is only known at runtime",
+  "sha": "1803d07c14d22aa6e044fbf47baf2b5e9d4931d6",
+  "engine": "e2aa021b795ed9d987b79139bd7f30b4ed3ce200",
+  "mode": "learn",
+  "status": "done",
+  "trigger": "learn",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-30T13:28:43Z",
+  "finishedAt": "2026-12-30T13:30:51.180Z",
+  "openedAt": "2026-12-30T13:00:04Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": null,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 7,
+    "declined": 0,
+    "missed": 2
+  },
+  "usage": {
+    "seconds": 62,
+    "turns": 4,
+    "cost": 3.0504078000000003,
+    "inputTokens": 3134875,
+    "outputTokens": 48242,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
