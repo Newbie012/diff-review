@@ -1,0 +1,35 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 928,
+  "title": "fix(plugin-typeorm): check condition functions on a query from elsewhere",
+  "sha": "45c3655da24118c9f961cfed57efe66671af493a",
+  "engine": "58a702a4e3fd1828b7a422ede594a8dcda3b5cfa",
+  "mode": "learn",
+  "status": "done",
+  "trigger": "learn",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-30T10:47:12Z",
+  "finishedAt": "2026-12-30T10:49:38.441Z",
+  "openedAt": "2026-12-30T10:31:12Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": null,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 3,
+    "declined": 0,
+    "missed": 2
+  },
+  "usage": {
+    "seconds": 91,
+    "turns": 6,
+    "cost": 1.9922455000000001,
+    "inputTokens": 1761230,
+    "outputTokens": 29930,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
