@@ -1,0 +1,37 @@
+{
+  "repository": "Newbie012/review-engine",
+  "number": 35,
+  "title": "feat: choose guests and their limits in the dashboard",
+  "sha": "596bd353f1c2173815a774e8926ecfdfa972effd",
+  "engine": "171cd9e8f8764797432d49b5f3f98d9a3d3200b1",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-30T19:20:53Z",
+  "finishedAt": "2026-12-30T19:23:29.389Z",
+  "openedAt": "2026-12-30T19:09:29Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 5,
+  "findings": [],
+  "resolved": [
+    1
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 80,
+    "turns": 7,
+    "cost": 1.4219805999999997,
+    "inputTokens": 1145780,
+    "outputTokens": 12025,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
