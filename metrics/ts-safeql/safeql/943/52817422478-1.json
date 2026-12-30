@@ -1,0 +1,58 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 943,
+  "title": "fix(eslint-plugin): report an error in a plugin's SQL at the call",
+  "sha": "9ed56ca4d6f84fe233d9ca2c4d1261069c0c8399",
+  "engine": "171cd9e8f8764797432d49b5f3f98d9a3d3200b1",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-30T18:52:58Z",
+  "finishedAt": "2026-12-30T18:58:59.642Z",
+  "openedAt": "2026-12-30T18:52:35Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 4,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "nitpick",
+      "title": "No test needs three parts of the new code",
+      "path": "packages/eslint-plugin/src/rules/check-sql.reporter.ts",
+      "line": 329,
+      "body": "The tests I ran for the ESLint plugin, Kysely, postgres-js, Slonik and TypeORM still pass without `/^\\w/.test(word)`, without `/\\w$/.test(word)`, and without the `= []` default for `sourcemaps` in `check-sql.rule.ts`. Remove what isn't needed, or add a case for it, such as a plugin that returns no `sourcemaps`.",
+      "proof": "",
+      "rule": "CONTRIBUTING.md",
+      "commentId": 5101922467
+    },
+    {
+      "number": 2,
+      "severity": "nitpick",
+      "title": "Release note leaves out the whole-word match",
+      "path": ".changeset/plugin-sql-error-position.md",
+      "line": 13,
+      "body": "The description says that a name is now matched only as a whole word, but the release note doesn't. Users see this change too: for an unknown alias `m`, `members.createQueryBuilder(\"member\").where(\"m.id = 1\")` is now marked at `m.id` and not inside `members`. One closing sentence is enough.",
+      "proof": "",
+      "rule": ".agents/skills/create-pr/SKILL.md",
+      "commentId": 5101922476
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 283,
+    "turns": 22,
+    "cost": 1.5770554,
+    "inputTokens": 1310182,
+    "outputTokens": 17174,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
