@@ -1,0 +1,69 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 931,
+  "title": "fix(plugin-typeorm): read a helper's arguments in defaults and subqueries",
+  "sha": "18c535f49c83f4b2af3947d781afa83a025eace5",
+  "engine": "58a702a4e3fd1828b7a422ede594a8dcda3b5cfa",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-30T11:29:40Z",
+  "finishedAt": "2026-12-30T11:38:10.456Z",
+  "openedAt": "2026-12-30T11:25:56Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "moderate",
+      "title": "A helper called with a spread list is no longer checked",
+      "path": "packages/plugins/typeorm/src/sql-reader.ts",
+      "line": 120,
+      "body": "Any spread in the call now makes the whole helper unknown, also when the SQL only uses an argument before it. `has(\"m.agee\", ...ids)` was reported on `main` and is now skipped without a message. Only the parameters from the first spread on are unknown, so keep the ones before it.",
+      "proof": "```ts\n// invalid, with errors: [{ messageId: \"invalidQuery\" }]\nconst has = (column: string, ...ids: number[]) => (qb: SelectQueryBuilder<Member>) => {\n  qb.setParameters({ ids });\n  return `${column} = ANY(:ids)`;\n};\nconst ids: number[] = [1];\nmembers.createQueryBuilder(\"m\").where(has(\"m.agee\", ...ids)).getMany(); // main: column m.agee does not exist, this PR: no error\n```",
+      "rule": "",
+      "commentId": 5097541559
+    },
+    {
+      "number": 2,
+      "severity": "nitpick",
+      "title": "No test notices when some of the new code is removed",
+      "path": "packages/plugins/typeorm/src/scope.ts",
+      "line": 64,
+      "body": "The condition function, query builder and entity schema tests still pass without the `this.resolve(argument) === undefined` check, which makes `isOne(\"m\", undefined)` use the default. They also pass when `readList` ignores the arguments, which `select([column])` in a subquery needs. Both work, so add one case for each.",
+      "proof": "",
+      "rule": "CONTRIBUTING.md",
+      "commentId": 5097541572
+    },
+    {
+      "number": 3,
+      "severity": "nitpick",
+      "title": "The release note leaves out the fixed stack error",
+      "path": ".changeset/typeorm-helper-arguments.md",
+      "line": 5,
+      "body": "A constant that uses itself gave \"Maximum call stack size exceeded\" in the editor, and this PR fixes that. Only the description says so, not the title or the changeset, so it is missing from the release notes. Add one closing sentence, such as \"A constant that uses itself no longer gives an error.\"",
+      "proof": "",
+      "rule": ".agents/skills/create-pr/SKILL.md",
+      "commentId": 5097541580
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 313,
+    "turns": 21,
+    "cost": 1.2692177,
+    "inputTokens": 794070,
+    "outputTokens": 17854,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
