@@ -1,0 +1,47 @@
+{
+  "repository": "Newbie012/review-engine",
+  "number": 31,
+  "title": "perf: load the dashboard's runs in one download",
+  "sha": "b82657be1750d1e197f5ecc409793bb5df551a24",
+  "engine": "0f37377baa14a4b6efbeae2a597417800c591a1c",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "diff-review[bot]",
+  "startedAt": "2026-12-30T16:05:07Z",
+  "finishedAt": "2026-12-30T16:08:57.141Z",
+  "openedAt": "2026-12-30T16:04:40Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 4,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "nitpick",
+      "title": "No test notices when folders are read as runs",
+      "path": "engine/test/fakes/github.ts",
+      "line": 739,
+      "body": "GitHub's archive also has an entry for each folder, such as `metrics/`, but this fake packs only files. Without `type === \"file\"` in `readRuns`, all server tests pass, while a real `git archive` fails with `Unexpected end of JSON input`, so the dashboard wouldn't load. Add an entry `{ name: `${top}/metrics/`, size: 0, type: \"directory\" }` to `pack()`: with it, the tests fail without the check and pass with it.",
+      "proof": "```sh\n# In readRuns, without the check:\n#   filter: ({ name }) => name.split(\"/\")[1] === METRICS\npnpm -C engine vitest --run --project server\n# Tests  215 passed (215)\n\n# The same readRuns on the output of `git archive --format=tar.gz`:\n# Unexpected end of JSON input\n```",
+      "rule": "",
+      "commentId": 5100251761
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 157,
+    "turns": 22,
+    "cost": 0.8351698999999999,
+    "inputTokens": 515868,
+    "outputTokens": 8091,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
