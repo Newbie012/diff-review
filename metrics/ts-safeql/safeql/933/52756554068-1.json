@@ -1,0 +1,35 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 933,
+  "title": "docs: count diff-review as a review of a pull request",
+  "sha": "d1656d18af6d068f1dd6e42e5ffff18c1fd8b881",
+  "engine": "e2aa021b795ed9d987b79139bd7f30b4ed3ce200",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-30T13:08:58Z",
+  "finishedAt": "2026-12-30T13:10:44.291Z",
+  "openedAt": "2026-12-30T13:00:09Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 5,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 9,
+    "turns": 3,
+    "cost": 0.7804074000000001,
+    "inputTokens": 783662,
+    "outputTokens": 7309,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
