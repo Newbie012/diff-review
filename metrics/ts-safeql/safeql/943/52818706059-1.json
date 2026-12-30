@@ -1,0 +1,50 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 943,
+  "title": "fix(eslint-plugin): report an error in a plugin's SQL at the call",
+  "sha": "5c665e02d2bccb6203b8254c366ef0c5a4f71dbf",
+  "engine": "171cd9e8f8764797432d49b5f3f98d9a3d3200b1",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-30T19:00:56Z",
+  "finishedAt": "2026-12-30T19:04:06.815Z",
+  "openedAt": "2026-12-30T18:52:35Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 3,
+      "severity": "moderate",
+      "title": "A stray `)` or `,` is marked outside the SQL",
+      "path": "packages/eslint-plugin/src/rules/check-sql.reporter.ts",
+      "line": 331,
+      "body": "For `query(\"SELECT id FROM member WHERE id = 1)\")`, the `)` in the SQL follows a `1`, so it now counts as part of a word and is skipped. The error is then marked at the call's own closing `)`, while `main` and the previous push mark the right one. Finding 1 offered to remove the two `test(word)` checks, but they are needed: put them back, with this case as their test.",
+      "proof": "```ts\n{\n  name: \"should report a stray parenthesis where it is written\",\n  options: withConnection(),\n  code: toSource('queryRunner.query(\"SELECT id FROM member WHERE id = 1)\");'),\n  errors: [{ messageId: \"invalidQuery\", line: 8, column: 54, endLine: 8, endColumn: 55 }], // column: 56\n},\n```",
+      "rule": "",
+      "commentId": 5101968468
+    }
+  ],
+  "resolved": [
+    1,
+    2
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 103,
+    "turns": 7,
+    "cost": 2.0621016,
+    "inputTokens": 1890754,
+    "outputTokens": 24226,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
