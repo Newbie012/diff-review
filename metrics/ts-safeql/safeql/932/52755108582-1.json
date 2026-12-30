@@ -1,0 +1,91 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 932,
+  "title": "fix(plugin-postgres-js): check helpers whose value is only known at runtime",
+  "sha": "fc08c1259159c9c45f81bf8beab60c52ecb863d0",
+  "engine": "e2aa021b795ed9d987b79139bd7f30b4ed3ce200",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-30T13:00:37Z",
+  "finishedAt": "2026-12-30T13:07:47.597Z",
+  "openedAt": "2026-12-30T13:00:04Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "moderate",
+      "title": "`= ANY(${sql(ids)})` is no longer reported",
+      "path": "packages/plugins/postgres-js/src/plugin.ts",
+      "line": 288,
+      "body": "The last `?? false` skips every helper that can't be built, not only runtime names. `= ANY(${sql(ids)})` always fails in Postgres.js (`str.replace is not a function`, the right form is `ANY(${ids})`). `main` reports it, but now nothing is reported, not even the wrong column `idd` next to it. Return `false` only when the type can be a name or an unknown row, and `undefined` for a list of numbers.",
+      "proof": "```ts\nreport(\n  \"a list of values in ANY\",\n  dedent`\n    const find = (ids: number[]) =>\n      sql<{ id: number }[]>\\`SELECT idd FROM person WHERE id = ANY(\\${sql(ids)})\\`;\n  `,\n  // no errors. On main: The type \"Helper<number[], []>\" has no corresponding PostgreSQL type\n  { error: 'column \"idd\" does not exist', at: \"idd FROM\" },\n),\n```",
+      "rule": "",
+      "commentId": 5098353485
+    },
+    {
+      "number": 2,
+      "severity": "moderate",
+      "title": "`UPDATE` with an array of rows is accepted but always fails",
+      "path": "packages/plugins/postgres-js/src/plugin.ts",
+      "line": 301,
+      "body": "`listRowKeys` gives the same names for `Person[]` as for `Person`, so `UPDATE person SET ${sql(people)}` passes. Postgres.js only takes one row there and fails with `column \"0\" of relation \"person\" does not exist`. `main` reports it, also for an array written in the query. Leave arrays out for `update`.",
+      "proof": "```ts\nreport(\n  \"an array of rows in an UPDATE\",\n  dedent`\n    type Person = { id: number; name: string };\n    const update = (people: Person[]) => sql\\`UPDATE person SET \\${sql(people)}\\`;\n  `,\n  // no errors. On main:\n  { error: 'The type \"Helper<Person[], []>\" has no corresponding PostgreSQL type.', at: \"${sql(people)}\" },\n),\n```",
+      "rule": "",
+      "commentId": 5098353495
+    },
+    {
+      "number": 3,
+      "severity": "moderate",
+      "title": "Private fields and getters are reported as missing columns",
+      "path": "packages/plugin-utils/src/typefacts-ts.ts",
+      "line": 254,
+      "body": "A `#cache` field counts as a column, though Postgres.js never sees it. A getter does too once the class goes through `Omit` or `Partial`, because TypeScript then marks it as a plain property. For example, `Omit<Person, \"id\">` of a class with `get label()` gives `column \"label\" of relation \"person\" does not exist`. Look at the property's declarations instead of only its flags, and leave out `#` names.",
+      "proof": "```ts\naccept(\n  \"a class with a private field, and a part of a class with a getter\",\n  dedent`\n    class Cached { id = 1; name = \"a\"; #cache = 1; get size() { return this.#cache; } }\n    class Person { id = 1; name = \"a\"; get label() { return this.name; } }\n    const insert = (row: Cached) => sql\\`INSERT INTO person \\${sql(row)}\\`;\n    // column \"#cache\" of relation \"person\" does not exist\n    const rename = (row: Omit<Person, \"id\">) => sql\\`UPDATE person SET \\${sql(row)}\\`;\n    // column \"label\" of relation \"person\" does not exist\n  `,\n),\n```",
+      "rule": "",
+      "commentId": 5098353503
+    },
+    {
+      "number": 4,
+      "severity": "nitpick",
+      "title": "No test needs either condition of the `IN` check",
+      "path": "packages/plugins/postgres-js/src/plugin.ts",
+      "line": 308,
+      "body": "Take out the array check or `keys?.length === 0`, build, and all tests in `helper-parameters.spec.ts` and `plugin.spec.ts` still pass. Add a case for each, such as `IN ${sql(id)}` with one number and `IN ${sql(people)}` with rows, or remove the condition.",
+      "proof": "",
+      "rule": "CONTRIBUTING.md",
+      "commentId": 5098353510
+    },
+    {
+      "number": 5,
+      "severity": "nitpick",
+      "title": "The docs leave out other helpers that are skipped",
+      "path": "docs/compatibility/postgres.js.md",
+      "line": 79,
+      "body": "The text names two reasons to skip a query, but runtime rows in `VALUES ${sql(rows)}` and `SELECT ${sql(row)}` are skipped too. A wrong column or table elsewhere in such a query then gives no error, while the table above marks `VALUES` as supported. Name these two here.",
+      "proof": "```ts\naccept(\n  \"runtime rows in VALUES, with a column that does not exist\",\n  dedent`\n    const list = (rows: string[][]) =>\n      sql\\`SELECT x.idd FROM (VALUES \\${sql(rows)}) AS x(id)\\`; // passes: \"idd\" isn't reported\n  `,\n),\n```",
+      "rule": "",
+      "commentId": 5098353516
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 348,
+    "turns": 20,
+    "cost": 1.4221485999999997,
+    "inputTokens": 910209,
+    "outputTokens": 22279,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
