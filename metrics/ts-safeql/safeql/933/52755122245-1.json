@@ -1,0 +1,58 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 933,
+  "title": "docs: count diff-review as a review of a pull request",
+  "sha": "c9cb43633b728a7fde7d4021dfd9f6a404e08052",
+  "engine": "e2aa021b795ed9d987b79139bd7f30b4ed3ce200",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-30T13:00:34Z",
+  "finishedAt": "2026-12-30T13:02:55.965Z",
+  "openedAt": "2026-12-30T13:00:09Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 4,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "nitpick",
+      "title": "diff-review doesn't review every push",
+      "path": ".agents/skills/create-pr/SKILL.md",
+      "line": 38,
+      "body": "On a PR from a fork, diff-review removes its label when it starts, so it reviews once and skips later pushes. On other PRs it pauses after a set number of reviews, 10 by default. Someone who follows this line then waits for a review of the latest commit that never comes. Name both cases and the way out: a maintainer adds the `diff-review` label again on a fork's PR, or uses \"Review again\".",
+      "proof": "",
+      "rule": "",
+      "commentId": 5098310868
+    },
+    {
+      "number": 2,
+      "severity": "nitpick",
+      "title": "The guide loses CodeRabbit's hourly review limit",
+      "path": ".agents/skills/create-pr/SKILL.md",
+      "line": 38,
+      "body": "The old line said that CodeRabbit \"allows only a few reviews an hour\", which is why fixes go in one batch. CodeRabbit is still the second review on many contributor PRs, but the reason is gone, and so is the explanation when a push gets no review. Keep it, for example: \"CodeRabbit allows only a few reviews an hour, so push fixes in one batch per review round.\"",
+      "proof": "",
+      "rule": "",
+      "commentId": 5098310876
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 35,
+    "turns": 11,
+    "cost": 0.42115660000000005,
+    "inputTokens": 296607,
+    "outputTokens": 3543,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
