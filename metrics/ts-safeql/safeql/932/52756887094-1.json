@@ -1,0 +1,64 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 932,
+  "title": "fix(plugin-postgres-js): check helpers whose value is only known at runtime",
+  "sha": "019a338afc9b2c459a537713102afbfc4ce0720f",
+  "engine": "e2aa021b795ed9d987b79139bd7f30b4ed3ce200",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-30T13:11:14Z",
+  "finishedAt": "2026-12-30T13:15:23.272Z",
+  "openedAt": "2026-12-30T13:00:04Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 6,
+      "severity": "moderate",
+      "title": "`ANY` and `UPDATE` mistakes are still skipped in other forms",
+      "path": "packages/plugins/postgres-js/src/plugin.ts",
+      "line": 317,
+      "body": "The check compares the type's text with `\"number\"`, so `= ANY(${sql(ids)})` is still skipped for `bigint[]`, `Date[]`, `(number | null)[]` and branded ids. An array written in the call is a tuple, so `ANY(${sql([1, 2])})` and `UPDATE person SET ${sql([a, b])}` are skipped too. All of these fail in Postgres.js and are reported on `main`: treat a tuple like an array, and skip a plain value only when it can be text.",
+      "proof": "```ts\nreport(\n  \"values that can't be names, and rows written in an UPDATE\",\n  dedent`\n    type Person = { id: number; name: string };\n    const find = (ids: bigint[]) => sql\\`SELECT id FROM person WHERE id = ANY(\\${sql(ids)})\\`;\n    const update = (a: Person, b: Person) => sql\\`UPDATE person SET \\${sql([a, b])}\\`;\n  `,\n  { error: describeUnknownType(\"Helper<bigint[], []>\"), at: \"sql(ids)})`\" }, // no error\n  { error: describeUnknownType(\"Helper<[Person, Person], []>\"), at: \"sql([a, b])}`\" }, // no error\n),\n```",
+      "rule": "",
+      "commentId": 5098424428
+    },
+    {
+      "number": 7,
+      "severity": "nitpick",
+      "title": "No test needs the `values`, `as` and `returning` conditions",
+      "path": "packages/plugins/postgres-js/src/plugin.ts",
+      "line": 310,
+      "body": "Take out `helperKind === \"values\"` here, or `as` and `returning` in `isSelectHelper`, build, and all tests in `helper-parameters.spec.ts` and `plugin.spec.ts` still pass. The `VALUES` test uses `number[][]`, which is already skipped because its keys are `null`. Use a `number[]` there, and add a row after `RETURNING` or `AS`, or remove the conditions.",
+      "proof": "",
+      "rule": "CONTRIBUTING.md",
+      "commentId": 5098424441
+    }
+  ],
+  "resolved": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 160,
+    "turns": 5,
+    "cost": 1.8955799999999996,
+    "inputTokens": 1324846,
+    "outputTokens": 29263,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
