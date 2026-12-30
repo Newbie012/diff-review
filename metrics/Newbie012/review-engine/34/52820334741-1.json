@@ -1,0 +1,69 @@
+{
+  "repository": "Newbie012/review-engine",
+  "number": 34,
+  "title": "feat: review the PRs of guests by themselves",
+  "sha": "1cd769b884c0b352d0b898f2866f7e49aff8c4c5",
+  "engine": "171cd9e8f8764797432d49b5f3f98d9a3d3200b1",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "diff-review[bot]",
+  "startedAt": "2026-12-30T19:09:53Z",
+  "finishedAt": "2026-12-30T19:14:24.693Z",
+  "openedAt": "2026-12-30T19:09:26Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "moderate",
+      "title": "No review when a maintainer marks the PR as ready",
+      "path": "engine/src/server/start-guest-review.ts",
+      "line": 92,
+      "body": "The sender must be the author for every action, not only for a push. When a maintainer clicks \"Ready for review\" on a guest's draft, nothing starts and the log says nothing, but `features.md` promises a review when a PR \"stops being a draft\". Compare the sender only for `synchronize`, or say in the docs that the guest has to do it.",
+      "proof": "```ts\nit(\"should get a review when a maintainer marks it as ready\", async ({ driver }) => {\n  driver.turnOnGuests();\n  const author = driver.createGuest({ login: \"gina\" });\n  const pull = driver.createPull({ author, isFork: true, isDraft: true });\n  await driver.markPullReady({ pull, by: driver.createPerson({ login: \"maintainer\" }) });\n  expect(driver.listRuns()).toHaveLength(1); // []\n});\n```",
+      "rule": "",
+      "commentId": 5102067436
+    },
+    {
+      "number": 2,
+      "severity": "moderate",
+      "title": "A PR that is ready again during the wait gets no review",
+      "path": "engine/src/review/start.ts",
+      "line": 142,
+      "body": "The run checks `isReady` before the two minutes, not only after them. A guest opens a PR, turns it into a draft before the run starts, and marks it as ready a minute later: the server counts that as covered, but the run has already skipped. Before the wait, check only who started it and that the PR has no label, and leave the rest to the check after it.",
+      "proof": "```ts\nit(\"should review a PR that is ready again after the wait\", async ({ driver }) => {\n  driver.turnOnGuests();\n  const author = driver.createGuest({ login: \"gina\" });\n  const pull = driver.createPull({ author, isFork: true, isDraft: true });\n  driver.changePullDuringRun({ pull, change: { isDraft: false } });\n  const { outputs } = await driver.startRun({ trigger: \"review\", pull, startedBy: \"gina\" });\n  expect(outputs.mode).toBe(\"review\"); // \"skip\"\n});\n```",
+      "rule": "",
+      "commentId": 5102067449
+    },
+    {
+      "number": 3,
+      "severity": "moderate",
+      "title": "Tests pass without the owner check and with other limits",
+      "path": "engine/src/server/start-guest-review.ts",
+      "line": 22,
+      "body": "Without `isInAccounts` here, a guest's PR in the repository of an owner that isn't listed can start a review, and no test notices. The same goes for the label check in `findPull`, and for the defaults `perPull: 3` and `perHour: 6`, which the docs promise. Add a test with another owner, one with a labeled PR, and one for each of the two defaults.",
+      "proof": "```sh\n# start-guest-review.ts: remove `|| !isInAccounts(owner.login, appInfo)`\n# guests.ts, in a second try: perPull: 9, and in a third: perHour: 60\npnpm -C engine vitest --run --project server guests\n# Tests  27 passed (27), each time\n```",
+      "rule": "",
+      "commentId": 5102067463
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 194,
+    "turns": 16,
+    "cost": 1.3040856,
+    "inputTokens": 560372,
+    "outputTokens": 15927,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
