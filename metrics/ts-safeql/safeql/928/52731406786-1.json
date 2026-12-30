@@ -1,0 +1,69 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 928,
+  "title": "fix(plugin-typeorm): check condition functions on a query from elsewhere",
+  "sha": "fed375c7dd998ffde49f76a858a88cf91e1c69a0",
+  "engine": "a1f06241428c51be17d9fed711407ec58bae9de3",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-30T10:31:37Z",
+  "finishedAt": "2026-12-30T10:35:56.289Z",
+  "openedAt": "2026-12-30T10:31:12Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "moderate",
+      "title": "Valid filters that use a CTE or joined column fail",
+      "path": "packages/eslint-plugin/src/rules/check-sql.rule.ts",
+      "line": 756,
+      "body": "Only a missing `table.column` is skipped. When the rest of the query adds a CTE `recent`, a filter with `IN (SELECT id FROM recent)` now reports `relation \"recent\" does not exist`. A joined column without its table, such as `name = 'a'`, reports `column \"name\" does not exist`. Both are valid in the full query, so skip an unknown relation and an unknown column without a table name too.",
+      "proof": "```ts\nvalid: [\n  {\n    name: \"should leave a function that reads a CTE or a joined column\",\n    options: withConnection(),\n    code: toSource(dedent`\n      query.andWhere((qb) => \\`\\${qb.alias}.id IN (SELECT id FROM recent)\\`);\n      // Invalid Query: relation \"recent\" does not exist\n      query.innerJoin(\"member.team\", \"team\").andWhere(() => \"name = 'a'\");\n      // Invalid Query: column \"name\" does not exist\n    `),\n  },\n],\n```",
+      "rule": "",
+      "commentId": 5096993589
+    },
+    {
+      "number": 2,
+      "severity": "moderate",
+      "title": "Values in the second argument turn the check off",
+      "path": "packages/plugins/typeorm/src/query-builder-reader.ts",
+      "line": 67,
+      "body": "Only the first argument is read, so in `` query.andWhere((qb) => `${qb.alias}.agee > :age`, { age: 18 }) `` the value counts as missing and the wrong column isn't reported. The same call in a whole query is reported. Pass the second argument on to `where` too.",
+      "proof": "```ts\ninvalid: [\n  {\n    name: \"should report a function with its values in the second argument\",\n    options: withConnection(),\n    code: toSource(dedent`\n      query.andWhere((qb) => \\`\\${qb.alias}.agee > :age\\`, { age: 18 });\n    `),\n    errors: [{ messageId: \"invalidQuery\" }], // Should have 1 error but had 0\n  },\n],\n```",
+      "rule": "",
+      "commentId": 5096993600
+    },
+    {
+      "number": 3,
+      "severity": "nitpick",
+      "title": "Three new conditions have no test",
+      "path": "packages/plugins/typeorm/src/query-builders.ts",
+      "line": 95,
+      "body": "All tests pass without this recursive call, and without `(?<!:)` or `(\\.{3})?` in `UNSET_PARAMETER`. Each one matters: without them, a wrong condition before `.orderBy(\"m.id\").getMany()` is reported twice, one with `'18'::int` isn't reported, and an unset `:...ids` gives a syntax error. Add these three cases to the tests.",
+      "proof": "",
+      "rule": "CONTRIBUTING.md",
+      "commentId": 5096993603
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 177,
+    "turns": 22,
+    "cost": 1.1217755000000003,
+    "inputTokens": 682813,
+    "outputTokens": 13929,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
