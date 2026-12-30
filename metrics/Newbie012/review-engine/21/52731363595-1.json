@@ -1,0 +1,47 @@
+{
+  "repository": "Newbie012/review-engine",
+  "number": 21,
+  "title": "fix: keep a visible rim around the knob of a switch",
+  "sha": "adbc128d0a65e48d71ab5fcfd8b97208178b493d",
+  "engine": "a1f06241428c51be17d9fed711407ec58bae9de3",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "diff-review[bot]",
+  "startedAt": "2026-12-30T10:31:20Z",
+  "finishedAt": "2026-12-30T10:34:35.173Z",
+  "openedAt": "2026-12-30T10:30:55Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "moderate",
+      "title": "The rim still disappears on wide windows",
+      "path": "engine/src/dashboard/components/ui/switch.tsx",
+      "line": 23,
+      "body": "The knob's size is in `rem`, and `style.css` makes the root font grow above a 1440px window, but the switch and the new offsets are in pixels. At 1920px, a switch that is on has a 1.08px rim on the right, and at 2560px the knob sticks out of it. Give the knob a size in pixels too: `size-[14px]` for the default and `size-[10px]` for `sm`.",
+      "proof": "```ts\n// Built CSS in headless Chromium, default size, switched on\nconst rim = root.getBoundingClientRect().right - thumb.getBoundingClientRect().right;\n// window 1440px, root font 16px:    2.00\n// window 1920px, root font 17.07px: 1.08\n// window 2560px, root font 18.49px: -0.17\n```",
+      "rule": "",
+      "commentId": 5096982689
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 124,
+    "turns": 11,
+    "cost": 0.4727951,
+    "inputTokens": 253634,
+    "outputTokens": 4973,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
