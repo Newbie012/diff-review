@@ -1,0 +1,80 @@
+{
+  "repository": "Newbie012/review-engine",
+  "number": 36,
+  "title": "feat: limit guests per day, and give each a last day",
+  "sha": "3f424303bfc026f1cec2596c633df98be24a8722",
+  "engine": "171cd9e8f8764797432d49b5f3f98d9a3d3200b1",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "diff-review[bot]",
+  "startedAt": "2026-12-30T21:43:02Z",
+  "finishedAt": "2026-12-30T21:46:55.240Z",
+  "openedAt": "2026-12-30T21:42:39Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "moderate",
+      "title": "No test notices when an empty date stops working",
+      "path": "engine/src/dashboard/components/guest-settings.tsx",
+      "line": 56,
+      "body": "The description says that an empty date means no end, and that a test fails without each rule. Without `|| undefined`, the server refuses the empty date with a 400, so an admin can't add a guest without an end, and all 81 guest tests still pass. The test below guards it. The `readOnly` of the date field has no test either, because `listPageLocks` doesn't look at date fields.",
+      "proof": "```ts\nit(\"should add a guest without a last day\", async ({ driver }) => {\n  driver.turnOnGuests();\n  driver.createPerson({ login: \"gina\" });\n  await driver.openPage({ person: driver.admin, path: \"/settings\" });\n\n  await driver.writeOnPage({ label: \"Last day\", text: \"\" });\n  await driver.writeOnPage({ label: \"Add a guest\", text: \"gina\" });\n  await driver.pressOnPage(\"Add guest\");\n\n  expect(driver.listPageItems()).toEqual([\"gina No last day\"]); // passes now, and no other test covers it\n});\n```",
+      "rule": "",
+      "commentId": 5103398587
+    },
+    {
+      "number": 2,
+      "severity": "nitpick",
+      "title": "The username field is too narrow on a phone",
+      "path": "engine/src/dashboard/components/guest-settings.tsx",
+      "line": 74,
+      "body": "The date field and the button keep their width, so on a screen of 375px only 67px are left for the username, padding included. A name like `octocat-contributor` is mostly hidden while you type it. Let the form wrap on small screens, such as with `flex-wrap` and a full-width username field.",
+      "proof": "```\n# the form with the built CSS in Chromium, at the page's width on a 375px screen (337px)\nusername=67 date=160 button=86\n```",
+      "rule": "",
+      "commentId": 5103398594
+    },
+    {
+      "number": 3,
+      "severity": "nitpick",
+      "title": "A wrong date shows as \"Ended Invalid Date\"",
+      "path": "engine/src/dashboard/components/guest-settings.tsx",
+      "line": 112,
+      "body": "A date in `settings.json` that isn't a date counts as over, but the list still formats it. `soon` shows \"Ended Invalid Date\", and `2027-02-30` shows \"Ended Mar 2, 2027\", a day that is still to come. Show only \"Ended\" when `isDay` says no.",
+      "proof": "```ts\nit(\"should show a wrong date as over\", async ({ driver }) => {\n  driver.turnOnGuests();\n  driver.createGuest({ login: \"gina\", lastDay: \"soon\" });\n  driver.createGuest({ login: \"otto\", lastDay: \"2027-02-30\" });\n\n  await driver.openPage({ person: driver.admin, path: \"/settings\" });\n\n  expect(driver.listPageItems()).toEqual([\"gina Ended\", \"otto Ended\"]);\n  // [\"gina Ended Invalid Date\", \"otto Ended Mar 2, 2027\"]\n});\n```",
+      "rule": "",
+      "commentId": 5103398601
+    },
+    {
+      "number": 4,
+      "severity": "nitpick",
+      "title": "`lastDay` means two different things",
+      "path": "engine/src/server/guest-reviews.ts",
+      "line": 39,
+      "body": "Here `lastDay` is the list of reviews from the last 24 hours, and on a guest it is the date when their reviews end. The glossary asks for one word for each thing. A name such as `last24Hours` keeps them apart.",
+      "proof": "",
+      "rule": "engine/GLOSSARY.md",
+      "commentId": 5103398606
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 161,
+    "turns": 23,
+    "cost": 1.1324682000000001,
+    "inputTokens": 638234,
+    "outputTokens": 9676,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
