@@ -1,0 +1,37 @@
+{
+  "repository": "Newbie012/review-engine",
+  "number": 32,
+  "title": "perf: show the last dashboard while the new one loads",
+  "sha": "bd85440cb63391f25415b94ffb90bf60870b4fbd",
+  "engine": "c0be145abdb756393b991044778791c780b58a97",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-30T17:03:44Z",
+  "finishedAt": "2026-12-30T17:05:52.496Z",
+  "openedAt": "2026-12-30T16:49:37Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 5,
+  "findings": [],
+  "resolved": [
+    4
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 56,
+    "turns": 6,
+    "cost": 1.7221806999999998,
+    "inputTokens": 1720065,
+    "outputTokens": 18547,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
