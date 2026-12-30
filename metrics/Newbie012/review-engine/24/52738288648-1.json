@@ -1,0 +1,58 @@
+{
+  "repository": "Newbie012/review-engine",
+  "number": 24,
+  "title": "feat: keep the app's private key away from the PR's code",
+  "sha": "43748d7e4f02d97d92913736fa763bab431c630e",
+  "engine": "ceed7fe41ffb7fa56c313be48cb07df948095212",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-30T11:14:41Z",
+  "finishedAt": "2026-12-30T11:17:47.337Z",
+  "openedAt": "2026-12-30T11:10:25Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 4,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "nitpick",
+      "title": "\"Re-run failed jobs\" stops working after an hour",
+      "path": ".github/workflows/review.yml",
+      "line": 195,
+      "body": "The token now comes from the job `start`, and GitHub doesn't run that job again for \"Re-run failed jobs\". When `review` failed and someone re-runs it two hours later, it gets the old token and fails at the checkout, while before it made a new one. Say in `easy-to-get-wrong.md`, next to \"The token works for one hour\", that a later try needs \"Re-run all jobs\".",
+      "proof": "",
+      "rule": "",
+      "commentId": 5097362288
+    },
+    {
+      "number": 2,
+      "severity": "nitpick",
+      "title": "`AGENTS.md` still describes only one action",
+      "path": "engine/actions/create-token/action.yml",
+      "line": 2,
+      "body": "The table in `engine/AGENTS.md` says that `engine/actions/` has \"The step of a run that reads the PR\". This action is a second one, and it creates the token. For example: \"The steps of a run that create the read token and read the PR\".",
+      "proof": "",
+      "rule": "",
+      "commentId": 5097362295
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 92,
+    "turns": 14,
+    "cost": 0.8309832,
+    "inputTokens": 435080,
+    "outputTokens": 9974,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
