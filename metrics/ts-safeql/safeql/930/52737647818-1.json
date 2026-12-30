@@ -1,0 +1,91 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 930,
+  "title": "fix(plugin-typeorm): check both sides of a choice in a query",
+  "sha": "cb2cd687614fdf0396dd8cea163aaeefa33302bc",
+  "engine": "58a702a4e3fd1828b7a422ede594a8dcda3b5cfa",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-30T11:10:56Z",
+  "finishedAt": "2026-12-30T11:14:54.039Z",
+  "openedAt": "2026-12-30T11:10:15Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 2,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "major",
+      "title": "A helper with a fixed argument gives a false error",
+      "path": "packages/plugins/typeorm/src/query-versions.ts",
+      "line": 35,
+      "body": "`nameOf(false)` can only return `m.firstName`, but SafeQL also checks the `team.name` side and reports a missing table. The same happens when an optional argument is left out or given, such as `column ? `${alias}.${column}` : alias` with `col(\"m\", \"visits\")`. These valid queries had no error before: use the argument's value when it is known, and only try both sides when it isn't.",
+      "proof": "```ts\n// valid\nconst nameOf = (isTeam: boolean) => (isTeam ? \"team.name\" : \"m.firstName\");\nmembers.createQueryBuilder(\"m\").where(`${nameOf(false)} = :n`, { n: name }).getMany();\n// Invalid Query: missing FROM-clause entry for table \"team\"\n```",
+      "rule": "",
+      "commentId": 5097337730
+    },
+    {
+      "number": 2,
+      "severity": "moderate",
+      "title": "`isNamed` and `!isNamed` get answers that contradict each other",
+      "path": "packages/plugins/typeorm/src/query-versions.ts",
+      "line": 36,
+      "body": "Conditions are compared by their text, so `isNamed` and `!isNamed` can both be true in one version. A valid query then gets an error for a combination that can't happen. Store `!x` as the opposite answer of `x`.",
+      "proof": "```ts\n// valid\nmembers.createQueryBuilder(isNamed ? \"a\" : \"b\")\n  .where(!isNamed ? \"b.visits > 1\" : \"a.visits > 0\")\n  .getMany();\n// Invalid Query: missing FROM-clause entry for table \"b\"\n// Invalid Query: missing FROM-clause entry for table \"a\"\n```",
+      "rule": "",
+      "commentId": 5097337745
+    },
+    {
+      "number": 3,
+      "severity": "moderate",
+      "title": "Seven choices between plain values turn off the check",
+      "path": "packages/plugins/typeorm/src/sql-reader.ts",
+      "line": 83,
+      "body": "A `? :` between two values, such as `setParameter(\"a\", f.a ? 1 : 2)` or a field in `values()`, also doubles the versions, although the SQL stays the same. With seven of them the query passes 64 and is skipped, while its wrong column was reported before this PR. Only split when a side is SQL or a function.",
+      "proof": "```ts\n// invalid\nmembers.createQueryBuilder(\"m\").where(\"m.age = 1\")\n  .setParameter(\"a\", f.a ? 1 : 2).setParameter(\"b\", f.b ? 1 : 2)\n  .setParameter(\"c\", f.c ? 1 : 2).setParameter(\"d\", f.d ? 1 : 2)\n  .setParameter(\"e\", f.e ? 1 : 2).setParameter(\"f\", f.f ? 1 : 2)\n  .setParameter(\"g\", f.g ? 1 : 2)\n  .getMany(); // no error, was: column m.age does not exist\n```",
+      "rule": "",
+      "commentId": 5097337753
+    },
+    {
+      "number": 4,
+      "severity": "moderate",
+      "title": "A choice between two lists or objects is still skipped",
+      "path": "docs/compatibility/typeorm.md",
+      "line": 86,
+      "body": "The docs say that SafeQL checks both sides when the SQL depends on a condition. With `select(isNamed ? [\"m.id\"] : [\"m.age\"])` or `where(isNamed ? { visits: 1 } : { id: 1 })`, it still skips the whole query without a message. Read these too, or add them to the list of what isn't checked.",
+      "proof": "```ts\n// invalid\nmembers.createQueryBuilder(\"m\").select(isNamed ? [\"m.id\"] : [\"m.age\"]).getMany(); // no error\nmembers.createQueryBuilder(\"m\").where(isNamed ? { visits: 1 } : { id: 1 })\n  .andWhere(\"m.age = 1\").getMany(); // no error\n```",
+      "rule": "",
+      "commentId": 5097337762
+    },
+    {
+      "number": 5,
+      "severity": "nitpick",
+      "title": "No test notices when the limit of 64 changes",
+      "path": "packages/plugins/typeorm/src/query-versions.ts",
+      "line": 5,
+      "body": "The query builder and condition function tests pass with a limit of 5 and with one of 6400. The docs promise 64, so add a query with six choices that is reported and one with seven that is skipped.",
+      "proof": "",
+      "rule": "CONTRIBUTING.md",
+      "commentId": 5097337771
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 144,
+    "turns": 17,
+    "cost": 1.0020263,
+    "inputTokens": 464214,
+    "outputTokens": 12698,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
