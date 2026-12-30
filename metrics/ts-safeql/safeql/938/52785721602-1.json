@@ -1,0 +1,37 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 938,
+  "title": "fix(plugin-utils): let findExpression take any TypeScript node",
+  "sha": "56408439368ab7270b7c6aac4df82c98d38330e1",
+  "engine": "0f37377baa14a4b6efbeae2a597417800c591a1c",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-30T15:55:26Z",
+  "finishedAt": "2026-12-30T15:59:30.131Z",
+  "openedAt": "2026-12-30T15:44:00Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 5,
+  "findings": [],
+  "resolved": [
+    2
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 65,
+    "turns": 4,
+    "cost": 1.2284586000000002,
+    "inputTokens": 1119488,
+    "outputTokens": 14282,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
