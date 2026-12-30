@@ -1,0 +1,37 @@
+{
+  "repository": "Newbie012/review-engine",
+  "number": 20,
+  "title": "feat: show the severity as a colored badge with rings",
+  "sha": "ddbe25cc507645f1e909b679d182cdcabd0ce071",
+  "engine": "a1f06241428c51be17d9fed711407ec58bae9de3",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-30T10:32:59Z",
+  "finishedAt": "2026-12-30T10:34:33.221Z",
+  "openedAt": "2026-12-30T10:27:25Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 5,
+  "findings": [],
+  "resolved": [
+    1
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 17,
+    "turns": 6,
+    "cost": 0.7427720999999999,
+    "inputTokens": 539895,
+    "outputTokens": 4841,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
