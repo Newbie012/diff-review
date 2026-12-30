@@ -1,0 +1,47 @@
+{
+  "repository": "Newbie012/review-engine",
+  "number": 33,
+  "title": "perf: ask GitHub for the dashboard's data at the same time",
+  "sha": "e6ae06d26743ae1bc682e5617d184c59709096d7",
+  "engine": "c0be145abdb756393b991044778791c780b58a97",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "diff-review[bot]",
+  "startedAt": "2026-12-30T17:08:56Z",
+  "finishedAt": "2026-12-30T17:12:39.718Z",
+  "openedAt": "2026-12-30T17:08:30Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "moderate",
+      "title": "A failed GitHub request hides that someone lost access",
+      "path": "engine/src/server/insider.ts",
+      "line": 56,
+      "body": "When someone's approval was taken away and the download of the runs, the active runs or the list of installations fails, `Promise.all` throws before the refusal counts. They get a 500 \"Something broke\" instead of the 401 that `main` gives, and the log says \"failed\" instead of \"refused\". The browser deletes its saved dashboard only after a 401, so their next visit shows the old PRs again while it loads: wait for `entering` first and return `null` right away, with a `catch` on the reads that already started so they don't become unhandled rejections.",
+      "proof": "```ts\nit(\"should refuse someone who lost the approval, also when GitHub fails\", async ({ driver }) => {\n  await driver.setEarlierSession(driver.createPerson({ login: \"dana\" }));\n  const ask = globalThis.fetch;\n  globalThis.fetch = async (input, init) =>\n    new Request(input, init).url.includes(\"/tarball/\")\n      ? Response.json({ message: \"Forbidden\" }, { status: 403 })\n      : ask(input, init);\n\n  const response = await driver.sendRequest({ path: \"/api/dashboard\" });\n  expect(response.status).toBe(401); // 500, and 401 on main\n});\n```",
+      "rule": "",
+      "commentId": 5100868030
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 135,
+    "turns": 18,
+    "cost": 1.1271439000000003,
+    "inputTokens": 854819,
+    "outputTokens": 9543,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
