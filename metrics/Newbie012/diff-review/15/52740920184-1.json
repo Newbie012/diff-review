@@ -1,0 +1,37 @@
+{
+  "repository": "Newbie012/diff-review",
+  "number": 15,
+  "title": "chore: update the engine",
+  "sha": "e37cede0bb55e7736214276628788263f3d00503",
+  "engine": "6f6d5a60eaa9bf707b4630c6c7b42d8756e6cd6d",
+  "mode": "learn",
+  "status": "done",
+  "trigger": "learn",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-30T11:31:22Z",
+  "finishedAt": "2026-12-30T11:32:45.883Z",
+  "openedAt": "2026-12-30T11:26:09Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": null,
+  "findings": [],
+  "resolved": [
+    1
+  ],
+  "outcome": {
+    "fixed": 1,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 16,
+    "turns": 3,
+    "cost": 0.9693932999999999,
+    "inputTokens": 681871,
+    "outputTokens": 7868,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
