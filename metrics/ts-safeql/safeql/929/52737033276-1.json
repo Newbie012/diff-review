@@ -1,0 +1,37 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 929,
+  "title": "fix(plugin-typeorm): check conditions with SQL from a helper",
+  "sha": "71cfe51e6cc2dbe6fccfc07cfde9663e5ade7537",
+  "engine": "58a702a4e3fd1828b7a422ede594a8dcda3b5cfa",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-30T11:06:50Z",
+  "finishedAt": "2026-12-30T11:08:43.470Z",
+  "openedAt": "2026-12-30T10:53:54Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 5,
+  "findings": [],
+  "resolved": [
+    5
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 36,
+    "turns": 4,
+    "cost": 1.4983027000000002,
+    "inputTokens": 1248653,
+    "outputTokens": 23673,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
