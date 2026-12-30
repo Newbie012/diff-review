@@ -1,0 +1,52 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 929,
+  "title": "fix(plugin-typeorm): check conditions with SQL from a helper",
+  "sha": "53fac088719c685d9136db40e2b5bc28f0743914",
+  "engine": "58a702a4e3fd1828b7a422ede594a8dcda3b5cfa",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-30T11:00:02Z",
+  "finishedAt": "2026-12-30T11:03:23.383Z",
+  "openedAt": "2026-12-30T10:53:54Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 5,
+      "severity": "moderate",
+      "title": "A helper that adds numbers gives a false error",
+      "path": "packages/plugins/typeorm/src/sql-reader.ts",
+      "line": 157,
+      "body": "Known numbers are now text, so `+` joins them: `${index + 1}` with `index` 1 becomes `11` instead of `2`. A valid `orderBy(nth(1))` is then reported with `ORDER BY position 11 is not in select list`; before the last push, this query was skipped. Join only when one side is a string, and otherwise add the numbers or skip the query.",
+      "proof": "```ts\n// valid case in condition-functions.spec.ts\n{\n  name: \"should accept a helper that adds numbers\",\n  options: withConnection(),\n  code: toSource(dedent`\n    const nth = (index: number) => \\`\\${index + 1}\\`;\n    members.createQueryBuilder(\"m\").select(\"m.nickname\", \"a\").addSelect(\"m.visits\", \"b\")\n      .orderBy(nth(1)).getRawMany<{ a: string | null; b: number }>();\n  `), // Invalid Query: ORDER BY position 11 is not in select list\n}\n```",
+      "rule": "",
+      "commentId": 5097241321
+    }
+  ],
+  "resolved": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 111,
+    "turns": 6,
+    "cost": 1.3076411000000003,
+    "inputTokens": 909121,
+    "outputTokens": 20796,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
