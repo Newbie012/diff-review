@@ -1,0 +1,37 @@
+{
+  "repository": "Newbie012/review-engine",
+  "number": 21,
+  "title": "fix: keep a visible edge around the knob of a switch",
+  "sha": "a537b19126847092efd8d80aa2d4b9bde3f9c71c",
+  "engine": "a1f06241428c51be17d9fed711407ec58bae9de3",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-30T10:37:32Z",
+  "finishedAt": "2026-12-30T10:40:09.293Z",
+  "openedAt": "2026-12-30T10:30:55Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 5,
+  "findings": [],
+  "resolved": [
+    1
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 47,
+    "turns": 5,
+    "cost": 0.6623883000000002,
+    "inputTokens": 512277,
+    "outputTokens": 7852,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
