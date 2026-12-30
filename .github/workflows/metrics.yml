@@ -7,4 +7,4 @@ permissions:
   contents: write
 jobs:
   report:
-    uses: Newbie012/review-engine/.github/workflows/metrics.yml@255ccc88622f560fcc96205bd48fba541db012de
+    uses: Newbie012/review-engine/.github/workflows/metrics.yml@b486bd75fa318f9ea4496c2bdbdcca76a512aa86
