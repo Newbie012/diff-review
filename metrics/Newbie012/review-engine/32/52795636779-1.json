@@ -1,0 +1,69 @@
+{
+  "repository": "Newbie012/review-engine",
+  "number": 32,
+  "title": "perf: show the last dashboard while the new one loads",
+  "sha": "499cb192a4751cec4eb28566aee37e8b39cab0a5",
+  "engine": "c0be145abdb756393b991044778791c780b58a97",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "diff-review[bot]",
+  "startedAt": "2026-12-30T16:50:00Z",
+  "finishedAt": "2026-12-30T16:55:03.137Z",
+  "openedAt": "2026-12-30T16:49:37Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "moderate",
+      "title": "With many runs, every visit is as slow as before",
+      "path": "engine/src/dashboard/lib/last-dashboard.ts",
+      "line": 12,
+      "body": "The browser allows about 5 million characters here, and this saves every run with the full text and proof of its findings. With 2,100 runs of two findings each, saving fails, the `catch` deletes the last dashboard without a word, and each visit shows \"Loading…\" again. Save only what the first view needs, such as the runs of the longest period, or use IndexedDB, which has room for all of it.",
+      "proof": "```ts\nit(\"should be there after many runs\", async ({ driver }) => {\n  const { admin } = driver;\n  const finding = generateFindingTestModel({ body: \"b\".repeat(350), proof: \"p\".repeat(600) });\n  driver.createPull({ title: \"Add a cart\" });\n  for (let number = 1; number <= 2500; number += 1) {\n    driver.createMetrics({ number, findings: [finding, finding] });\n  }\n  await driver.openPage({ person: admin, path: \"/pulls\" });\n  driver.blockDashboard();\n  await driver.openPage({ person: admin, path: \"/pulls\" });\n  expect(driver.readPage()).toContain(\"Add a cart\"); // \"Loading…\"\n});\n```",
+      "rule": "",
+      "commentId": 5100697139
+    },
+    {
+      "number": 2,
+      "severity": "nitpick",
+      "title": "Lost access no longer works at the next click",
+      "path": "engine/docs/how-it-works.md",
+      "line": 30,
+      "body": "The next paragraph still says that taking access away \"works at the next click\". Someone who lost access to a repository now sees its old PRs and findings on their next visit, until the new data arrives. Say here that the old data can show for those seconds.",
+      "proof": "```ts\nit(\"should not show a repository after losing access\", async ({ driver }) => {\n  const person = driver.createPerson({ login: \"dana\" });\n  driver.createApproval(person);\n  const { repository } = driver.createPull({ title: \"Add a cart\" });\n  driver.setAccess({ person, repository, access: \"read\" });\n  await driver.openPage({ person, path: \"/pulls\" });\n  driver.setAccess({ person, repository, access: \"none\" });\n  driver.blockDashboard();\n  await driver.openPage({ person, path: \"/pulls\" });\n  expect(driver.readPage()).not.toContain(\"Add a cart\"); // \"… Updating… shop#7 Add a cart …\"\n});\n```",
+      "rule": "",
+      "commentId": 5100697151
+    },
+    {
+      "number": 3,
+      "severity": "nitpick",
+      "title": "No test notices when old versions' data is kept",
+      "path": "engine/src/dashboard/lib/last-dashboard.ts",
+      "line": 27,
+      "body": "Without `last.build !== BUILD`, all 8 new tests still pass, though the description says that a test failed for each part taken out. This check keeps data in an old shape from breaking the page after an update. Add a test that opens the page with data saved by another build.",
+      "proof": "```sh\nsed -i 's/last.build !== BUILD || //' src/dashboard/lib/last-dashboard.ts\npnpm vitest run --project dashboard test/dashboard/last-dashboard.spec.ts\n# Tests  8 passed (8)\n```",
+      "rule": "",
+      "commentId": 5100697165
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 240,
+    "turns": 19,
+    "cost": 1.1067147,
+    "inputTokens": 666373,
+    "outputTokens": 11459,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
