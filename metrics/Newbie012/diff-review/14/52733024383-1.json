@@ -1,0 +1,35 @@
+{
+  "repository": "Newbie012/diff-review",
+  "number": 14,
+  "title": "chore: update the engine, for the severity badges",
+  "sha": "470762053de95ae42131b8e49e253c43a5930eca",
+  "engine": "a1f06241428c51be17d9fed711407ec58bae9de3",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "diff-review[bot]",
+  "startedAt": "2026-12-30T10:41:42Z",
+  "finishedAt": "2026-12-30T10:43:46.352Z",
+  "openedAt": "2026-12-30T10:41:20Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 5,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 49,
+    "turns": 11,
+    "cost": 0.5201441000000001,
+    "inputTokens": 282948,
+    "outputTokens": 3705,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
