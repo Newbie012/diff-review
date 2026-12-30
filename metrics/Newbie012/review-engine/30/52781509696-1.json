@@ -1,0 +1,35 @@
+{
+  "repository": "Newbie012/review-engine",
+  "number": 30,
+  "title": "fix: a visit that breaks off no longer breaks the dashboard",
+  "sha": "3b53a612c5ebc9deefeed0b3cff62fb1acc2c004",
+  "engine": "e2aa021b795ed9d987b79139bd7f30b4ed3ce200",
+  "mode": "learn",
+  "status": "done",
+  "trigger": "learn",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-30T15:31:55Z",
+  "finishedAt": "2026-12-30T15:33:42.046Z",
+  "openedAt": "2026-12-30T15:26:34Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": null,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 10,
+    "turns": 3,
+    "cost": 1.0388867,
+    "inputTokens": 871240,
+    "outputTokens": 8381,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
