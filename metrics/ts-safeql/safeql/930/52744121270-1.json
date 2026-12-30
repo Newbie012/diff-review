@@ -1,0 +1,62 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 930,
+  "title": "fix(plugin-typeorm): check both sides of a choice in a query",
+  "sha": "2e33814bc65dc76ce3c28a55400c9a40ec8bd42c",
+  "engine": "6f6d5a60eaa9bf707b4630c6c7b42d8756e6cd6d",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-30T11:51:44Z",
+  "finishedAt": "2026-12-30T11:54:52.785Z",
+  "openedAt": "2026-12-30T11:10:15Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 9,
+      "severity": "moderate",
+      "title": "Conditions on a string or object can still contradict each other",
+      "path": "packages/plugins/typeorm/src/choice-reader.ts",
+      "line": 104,
+      "body": "When the type doesn't name every value, only a true `===` or `==` is remembered. So `status` can be empty and equal to `\"all\"` in one version, and `team` and `team !== undefined`, or `n > 1` and `n <= 1`, can disagree. Keep `null`, `undefined` and \"something else\" as possible values for these types, and let a false `status` rule out `\"all\"`.",
+      "proof": "```ts\n// valid\ndeclare const status: string | undefined;\nmembers.createQueryBuilder(\"m\").innerJoin(\"m.team\", status ? \"t\" : \"u\")\n  .where(status === \"all\" ? \"t.id > 0\" : status ? \"t.id = 1\" : \"u.id = 1\")\n  .getMany();\n// Invalid Query: missing FROM-clause entry for table \"t\"\n```",
+      "rule": "",
+      "commentId": 5097700981
+    },
+    {
+      "number": 10,
+      "severity": "moderate",
+      "title": "Without `strictNullChecks`, a wrong column is missed",
+      "path": "packages/plugins/typeorm/src/choice-reader.ts",
+      "line": 126,
+      "body": "TypeScript then hides `null` and `undefined`, so `kind` seems to be always `\"a\"` or `\"b\"`, and the side for a missing value is never checked. The commit before this one reported it. The same happens in strict mode for `kinds[0]`, which can be `undefined` too: add `null` and `undefined` to the values when the type can hide them.",
+      "proof": "```ts\n// invalid, with \"strict\": false\ndeclare const kind: \"a\" | \"b\" | undefined;\nmembers.createQueryBuilder(\"m\")\n  .where(kind ? \"m.id = 1\" : \"m.age = 1\")\n  .getMany(); // no error, with \"strict\": true: column m.age does not exist\n```",
+      "rule": "",
+      "commentId": 5097700992
+    }
+  ],
+  "resolved": [
+    6,
+    7,
+    8
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 88,
+    "turns": 9,
+    "cost": 2.2718197,
+    "inputTokens": 1974198,
+    "outputTokens": 30985,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
