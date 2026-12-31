@@ -1,0 +1,35 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 952,
+  "title": "fix(engine): type a JSON key that the schema forbids as null instead of any",
+  "sha": "e21abc0fb5272019e41eaa95b0e66881541b605f",
+  "engine": "71fa1ee313d25b510925be298187b725901fc3d6",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-31T15:52:46Z",
+  "finishedAt": "2026-12-31T15:54:51.314Z",
+  "openedAt": "2026-12-31T15:35:13Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 5,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 54,
+    "turns": 4,
+    "cost": 2.9539524999999998,
+    "inputTokens": 3245820,
+    "outputTokens": 34830,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
