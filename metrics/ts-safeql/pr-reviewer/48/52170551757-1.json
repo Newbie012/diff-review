@@ -7,7 +7,7 @@
   "mode": "review",
   "status": "done",
   "trigger": "review",
-  "startedBy": "codenanny[bot]",
+  "startedBy": "diff-review[bot]",
   "startedAt": "2026-12-27T20:59:03Z",
   "finishedAt": "2026-12-27T21:03:33.067Z",
   "openedAt": "2026-12-27T20:58:40Z",
@@ -32,7 +32,7 @@
       "title": "Open PRs lose their findings and can turn green",
       "path": "app.json",
       "line": 3,
-      "body": "The main comment of an open PR starts with `<!-- codenanny `, so the next review doesn't find it and starts from nothing in a second comment. A PR at 3/5 with an open finding then gets 5/5, and the old comment keeps a `Review again` link that answers 404 after the deploy. Before those PRs are reviewed again, change the start of their main comments to `<!-- diff-review `, or let `MainComment` accept any name there, since it already checks the author.",
+      "body": "The main comment of an open PR starts with the app's old name, so the next review doesn't find it and starts from nothing in a second comment. A PR at 3/5 with an open finding then gets 5/5, and the old comment keeps a `Review again` link that answers 404 after the deploy. Before those PRs are reviewed again, change the start of their main comments to `<!-- diff-review `, or let `MainComment` accept any name there, since it already checks the author.",
       "proof": "```ts\nit(\"should keep an open finding after the app was renamed\", async ({ driver }) => {\n  const pull = driver.createPull({ labeledBy: driver.admin });\n  await driver.reviewPull({ pull, findings: [generateFindingTestModel()] }); // 3/5\n  const [comment] = driver.listComments({ pull });\n  comment.text = comment.text.replace(\"<!-- review-owl \", \"<!-- old-owl \");\n\n  await driver.runWorkflow({ trigger: \"review\", pull });\n\n  expect(driver.findStatus({ pull })).toMatchObject({ description: \"3/5\" }); // \"5/5\"\n});\n```",
       "rule": "",
       "commentId": 5068464100
@@ -43,7 +43,7 @@
       "title": "Saved metrics no longer match what was posted",
       "path": "metrics/ts-safeql/pr-reviewer/16/52100158650-1.json",
       "line": 18,
-      "body": "The guidelines say that only the reviewer writes `metrics/`, and this PR edits 17 of its files by hand. Five of them change the text of old findings, so the dashboard shows a proof with `@diff-review` where the comment on GitHub has `@codenanny`. Leave these files out, or add the exception for a rename to the guidelines.",
+      "body": "The guidelines say that only the reviewer writes `metrics/`, and this PR edits 17 of its files by hand. Five of them change the text of old findings, so the dashboard shows a proof with `@diff-review` where the comment on GitHub has the old name. Leave these files out, or add the exception for a rename to the guidelines.",
       "proof": "",
       "rule": "engine/AGENTS.md",
       "commentId": 5068464105
