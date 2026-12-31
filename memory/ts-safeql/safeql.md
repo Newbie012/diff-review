@@ -4,7 +4,7 @@ One rule per line, with its PR.
 
 ## Decided, so don't report
 
-- Above `maxQueryVersions`, an error from two fragments together can be missed (#858).
+- Above `maxQueryVersions`, an error from two fragments can be missed (#858).
 - Versions of a query give a union, and a looser type replaces a narrower one (#849).
 - `int[]` is typed with one dimension (#817).
 - Two conditions with the same text count as one (#846).
@@ -26,14 +26,14 @@ One rule per line, with its PR.
 - In `plugin-typeorm`, a built and a source class or `EntitySchema` with the same name and table count as one (#923). Too rare: a renamed built class, a `.js` file that re-exports source, and a JSON file that two data sources share (#919).
 - Two `EntitySchema`s that share a type can be mixed up. Too rare: a relation from one to a decorated class, a reassigned or destructured repository, and a class with `@Entity` and a schema, or with a built schema in another file (#923).
 - A `WITH` query from elsewhere in a TypeORM condition function is reported as a missing table, on purpose (#928).
-- In `plugin-typeorm`, a mistake in a combination of `? :` choices isn't reported. A query with over 64 versions is skipped, and so is a helper's side that can't be worked out (#930).
+- In `plugin-typeorm`, a mistake in a combination of `? :` choices isn't reported. A query with over 64 versions and a helper's side that can't be worked out are skipped (#930).
 - A type that a plugin's `transform` function names isn't recognized in an alias (#903).
 - A system view's column keeps `| null` unless its definition proves it non-null (#910).
-- An error in a plugin's `resolveQuery` is shown on its call. In another hook, it stops ESLint (#911).
+- An error in a plugin's `resolveQuery` is shown on its call, and in another hook stops ESLint (#911).
 
 ## Worth checking
 
-- Try a nullable column without `strictNullChecks`, which hides the null (#867, #901).
+- Try a nullable column without `strictNullChecks` (#867, #901).
 - What reads `overrides.types` or accepts more must work for a plain type, `jsonb`, an array, an enum and a domain, for values and results, and still refuse what an override forbids (#895, #896).
 - An override's `parameter` is matched with the type of every value. For a new default, try `string`, `string[]` and `string[][]` on a `text[]` column (#896).
 - `targets`: a tag that one names, a plugin's tag that none names (`tx`), and the project's own `sql`, with a right and a wrong type, and none, one and two targets (#897).
@@ -52,8 +52,7 @@ One rule per line, with its PR.
 - Docs must name what a plugin skips. Run a wrong query without `projectService` and with values in a variable (#905, #932).
 - Compare a migration with the library's run: `module.exports = class`, an array in `index`, subfolders, SQL in capitals or outside `up`, `CREATE EXTENSION`, `CREATE INDEX CONCURRENTLY`, and a new enum value used at once (#904).
 - In one process, edit a migration, its JSON, a helper required in `up()` and the paths in `tsconfig.json`: nothing may stay old. Try `paths` and `baseUrl` with `${configDir}` (#912).
-- A `private` package in the `fixed` group of changesets stops all GitHub releases (#900). A fix in a `minor` changeset is listed under Features (#921).
-- A PR title needs a scope, also when it changes two packages (#939).
+- A `private` package in the `fixed` group of changesets stops all GitHub releases (#900).
 - Shared `dist` files have fixed names. Add an import, a second `index.ts` and a type of both entries: the list in `package.spec.ts` must catch a new file (#939).
 - No text may promise that a `null` in Kysely's `.values()` or `.set()` is reported (#921).
 - `postgres-js` helpers: a `#private` field, a symbol, a getter through `Omit`, a function field and rows of different shapes. In `IN`, `ANY` and `UPDATE`, try `bigint[]`, `Date[]`, branded ids and an inline array: what always fails must be reported (#932).
@@ -61,6 +60,7 @@ One rule per line, with its PR.
 - Where an error is marked: a name in a longer word or after `\n` or `\x0a`, a stray `)`, SQL that ends too early, and a call that ends the file (#943).
 - From a TypeScript node to an ESTree one: `ts.isExpression` is also true for a spread and `implements Foo`, and a parameter, a destructured name and a computed key share their name's node (#938).
 - Calls found by a method's name: try every class with it. Run `tsc` on the autofix (#900, #901).
+- A type in a message must match the autofix: try a long `(A & B)[]`, `(() => A) | B`, `[rows: {type}[], n: number]` and a key with `\n` (#948).
 - Annotations: a `transform` of a target and a plugin with a named type (`[{type}[], Meta]`), a generic one (`Page<{type}>`) and a rest part, each in place, in an alias, with named parts and reordered (#901, #903).
 - A statement without `RETURNING` must stay `unknown`, with and without a `transform` (#901, #903).
 - An override with a `return` wins over a column's JSON Schema, so a plugin's default for `jsonb` must leave it out. One in `overrides.types` must also win after an operator (#902, #907).
