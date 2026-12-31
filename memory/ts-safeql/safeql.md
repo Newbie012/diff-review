@@ -32,16 +32,17 @@ One rule per line, with its PR.
 - An error in a plugin's `resolveQuery` is shown on its call, and in another hook stops ESLint (#911).
 - A JSON key that the schema forbids is `null`, also with an override of `jsonb` (#952).
 - Playground, too rare: a tag in parentheses (#951) and thousands of pasted problems (#955).
-- Playground: the schema runs as a superuser, also with `isRestricted`, as PGlite always logs in as one (#958).
+- Playground: the schema runs as a superuser, also with `isRestricted`, as PGlite always logs in as one (#958). The network of its locked process is blocked only as best effort (#959).
 
 ## Worth checking
 
-- The process that runs restricted playground checks must contain the schema: try `pg_read_file`, `COPY` to a file and an endless query (#958).
+- Playground's locked process: try `pg_read_file`, an endless query with the server killed, a big table or `COPY` to a file (no V8 limit counts PGlite's files), and a replaced `pg_get_viewdef` that raises a long error (#958, #959).
+- PGlite gives no error for a statement that breaks it, such as endless recursion: the next one gets no rows (#959).
 - Playground: `check()` must not throw. Try a schema with `BEGIN;` or an empty `search_path`, overlapping checks, and a comment that turns the rule off or sets another tag (#951).
 - Playground marks: only ESLint counts U+2028 as a line break. A wrong ESLint comment is `fatal` with columns from 1, a parser error from 0. `severity` 1 is a warning (#955).
 - Try a nullable column without `strictNullChecks` (#867, #901).
 - `overrides.types`: try a plain type, `jsonb`, an array, an enum and a domain, for values and results, and what an override forbids (#895, #896).
-- For a new default of an override's `parameter`, try `string`, `string[]` and `string[][]` on a `text[]` column (#896).
+- A new default of an override's `parameter`: try `string` to `string[][]` on `text[]` (#896).
 - `targets`: a tag that one names, a plugin's tag that none names (`tx`), and the project's own `sql`, each right and wrong (#897).
 - Shadow database: `.sql` and a plugin's migrations, `eslint --concurrency 3`, and `?statement_timeout=1000` in `connectionUrl` (#899).
 - Try each form of a chain with a wrong column too. A page with a join reads ids first, `.cache()` its own table, and `getRawAndEntities` adds the key (#914).
@@ -53,16 +54,15 @@ One rule per line, with its PR.
 - Arguments of a chain, inline and in a variable: one of two texts, a list that grows or starts empty, `as const`, an optional property, `{}`, and a spread. A guess may never decide the columns or `| null` (#914).
 - Entities a plugin loads: a relation by name, a broken one next to good ones, a pattern that matches `.js.map` and `.d.ts`, a built package, a file that throws (#914), one export by name and default, and an `envalid` object with empty `entities` (#923). Edit, add and remove one while ESLint runs (#916).
 - Starts of a TypeORM chain: a manager, data source or entity class, `.extend()`, a repository in a class field, a generic base class, and an entity's name (#916, #923).
-- Which data source checks an entity: one and two, in one folder and two, source and built, an exported list, and one name in both. Edit, then lint two queries (#919).
+- Which data source checks an entity: one and two, in one folder and two, source and built, an exported list, and one name in both (#919).
 - A part of a query checked alone: a joined column without its table, and values in the second argument (#928).
-- With two connections on one folder, a `kind: "text"` query is checked only in the first, and a tag in both (#905).
-- Docs must name what a plugin skips. Run a wrong query without `projectService` and with values in a variable (#905, #932).
-- Compare a migration with a real run: `module.exports = class`, an array in `index`, subfolders, capitals, SQL outside `up`, `CREATE EXTENSION`, `CREATE INDEX CONCURRENTLY`, and a new enum value used at once (#904).
+- Docs must name what a plugin skips, such as without `projectService` (#905, #932).
+- Migration against a real run: `module.exports = class`, an array in `index`, subfolders, capitals, SQL outside `up`, `CREATE EXTENSION`, `CREATE INDEX CONCURRENTLY`, and a new enum value used at once (#904).
 - Nothing may stay old: edit a migration, its JSON, a helper required in `up()`, and `paths` and `baseUrl` with `${configDir}` (#912). A read that fails once must not be cached (#910).
 - A `private` package in the `fixed` group of changesets stops all GitHub releases (#900).
 - No text may promise that a `null` in Kysely's `.values()` or `.set()` is reported (#921).
 - `postgres-js` helpers: a `#private` field, a symbol, a getter through `Omit`, and rows of different shapes. In `IN`, `ANY` and `UPDATE`, try `bigint[]`, `Date[]`, branded ids and an inline array (#932).
-- Where an error is marked: a name in a longer word or after `\n`, a stray `)`, a call that ends the file (#943), a condition in a function, one cut off before `AND` or `LIMIT`, and a Kysely query with one `sql` part (#949).
+- Where an error is marked: a name in a longer word or after `\n`, a stray `)`, a call that ends the file (#943), and a Kysely query with one `sql` part (#949).
 - TypeScript to ESTree nodes: `ts.isExpression` is also true for a spread and `implements Foo`, and a parameter, a destructured name and a computed key share their name's node (#938).
 - Calls found by name: try every class with it. Run `tsc` on the autofix (#900, #901).
 - A type in a message must match the autofix: try a long `(A & B)[]`, `(() => A) | B`, `[rows: {type}[], n: number]` and a key with `\n` (#948).
@@ -75,5 +75,4 @@ One rule per line, with its PR.
 - A check of values: try `string | undefined` like `string | null`, each member of a union, and a variable typed `null` (#902, #903).
 - Code that finds `$1` or `:name` in SQL must know nested comments and strings such as `E'it\'s'` and `'HH24:MI'` (#858, #902, #928).
 - New conformance case: run `corpus:verify`, and fill array columns (#906).
-- Lost options: null elements, JSON fields, `transform`, `nullAsOptional`, `nullAsUndefined`, `inferLiterals` and `overrides`.
 - Rule tests load a plugin's `dist`, so rebuild it (#932).
