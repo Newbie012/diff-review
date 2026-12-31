@@ -1,0 +1,51 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 948,
+  "title": "fix(eslint-plugin): list one column per line when a type annotation is missing",
+  "sha": "58777a244d896911c71a89f55a2a718834d16530",
+  "engine": "71fa1ee313d25b510925be298187b725901fc3d6",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-31T12:53:21Z",
+  "finishedAt": "2026-12-31T12:55:36.589Z",
+  "openedAt": "2026-12-31T12:30:59Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 4,
+  "findings": [
+    {
+      "number": 4,
+      "severity": "nitpick",
+      "title": "Names of tuple parts are missing from the message",
+      "path": "packages/engine/src/render/type-printer.ts",
+      "line": 33,
+      "body": "With the transform `[rows: {type}[], meta: Meta]`, the message for a long row shows `[{ … }[], Meta]`, while the autofix inserts `rows:` and `meta:`. The old message showed the names too. The parser drops them, so keep the original text for a tuple with names, or store the names when it is parsed.",
+      "proof": "```ts\nit(\"should keep the names of the parts of a long tuple\", () => {\n  const printed = printType(\n    \"[rows: { id: number; name: string; bio: string | null; joined_at: Date }[], meta: Meta]\",\n  );\n  expect(printed).toContain(\"meta: Meta\"); // \"}[], Meta]\"\n});\n```",
+      "rule": "",
+      "commentId": 5109296266
+    }
+  ],
+  "resolved": [
+    1,
+    2,
+    3
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 60,
+    "turns": 6,
+    "cost": 1.1346666,
+    "inputTokens": 815891,
+    "outputTokens": 13585,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
