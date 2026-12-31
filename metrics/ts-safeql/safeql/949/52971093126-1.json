@@ -1,0 +1,35 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 949,
+  "title": "fix(eslint-plugin, plugin-typeorm): underline an error in a query builder where it is",
+  "sha": "07113b4c4111cc4e8f419e021e0c614a79436aa5",
+  "engine": "71fa1ee313d25b510925be298187b725901fc3d6",
+  "mode": "learn",
+  "status": "done",
+  "trigger": "learn",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-31T13:14:19Z",
+  "finishedAt": "2026-12-31T13:16:43.979Z",
+  "openedAt": "2026-12-31T12:31:07Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": null,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 4,
+    "declined": 0,
+    "missed": 2
+  },
+  "usage": {
+    "seconds": 84,
+    "turns": 11,
+    "cost": 0.6911623,
+    "inputTokens": 235546,
+    "outputTokens": 12550,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
