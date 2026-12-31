@@ -1,0 +1,35 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 951,
+  "title": "feat(playground): run a SafeQL check in the browser",
+  "sha": "ac044bb2c63796200e809a6f18a7000b5a345ad2",
+  "engine": "71fa1ee313d25b510925be298187b725901fc3d6",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-31T16:23:49Z",
+  "finishedAt": "2026-12-31T16:26:42.294Z",
+  "openedAt": "2026-12-31T13:32:54Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 5,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 80,
+    "turns": 7,
+    "cost": 3.7159804,
+    "inputTokens": 4297332,
+    "outputTokens": 35300,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
