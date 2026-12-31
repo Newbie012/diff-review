@@ -1,0 +1,35 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 948,
+  "title": "fix(eslint-plugin): list one column per line when a type annotation is missing",
+  "sha": "9e036a42ef507b938f85de16bae9bec746d4ef3c",
+  "engine": "71fa1ee313d25b510925be298187b725901fc3d6",
+  "mode": "learn",
+  "status": "done",
+  "trigger": "learn",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-31T13:11:17Z",
+  "finishedAt": "2026-12-31T13:13:17.074Z",
+  "openedAt": "2026-12-31T12:30:59Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": null,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 4,
+    "declined": 0,
+    "missed": 1
+  },
+  "usage": {
+    "seconds": 58,
+    "turns": 4,
+    "cost": 1.5978118000000001,
+    "inputTokens": 1505952,
+    "outputTokens": 23450,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
