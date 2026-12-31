@@ -1,0 +1,35 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 961,
+  "title": "feat(playground): add an endpoint that checks a file against a schema",
+  "sha": "a6abcd5c3c65fd766b137c09f335b19cbd108e41",
+  "engine": "71fa1ee313d25b510925be298187b725901fc3d6",
+  "mode": "learn",
+  "status": "done",
+  "trigger": "learn",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-31T21:41:03Z",
+  "finishedAt": "2026-12-31T21:42:25.338Z",
+  "openedAt": "2026-12-31T21:24:42Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": null,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 2,
+    "declined": 0,
+    "missed": 1
+  },
+  "usage": {
+    "seconds": 29,
+    "turns": 5,
+    "cost": 1.5768449999999998,
+    "inputTokens": 1485869,
+    "outputTokens": 17615,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
