@@ -1,0 +1,58 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 958,
+  "title": "feat(playground): add a restricted check for input from a stranger",
+  "sha": "c5ccd011bfc5dc83cff3f55459150041357934cf",
+  "engine": "71fa1ee313d25b510925be298187b725901fc3d6",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "diff-review[bot]",
+  "startedAt": "2026-12-31T18:28:42Z",
+  "finishedAt": "2026-12-31T18:34:02.142Z",
+  "openedAt": "2026-12-31T18:28:16Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 2,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "major",
+      "title": "A schema can make itself superuser again",
+      "path": "apps/playground/src/checker/checker.ts",
+      "line": 41,
+      "body": "A restricted schema that starts with `SET SESSION AUTHORIZATION postgres;` is a superuser again, so `pg_read_file` works. PostgreSQL allows this because the session was opened as a superuser, and `set_config('session_authorization', 'postgres', false)` does the same. PGlite's `username` option doesn't help: it only runs `SET ROLE`, and the same statement gets past it.",
+      "proof": "```ts\nit(\"should not let the schema become a superuser again\", async () => {\n  const checker = new PlaygroundChecker({ isRestricted: true });\n  const schema = \"SET SESSION AUTHORIZATION postgres; SELECT pg_read_file('PG_VERSION');\";\n\n  const result = await checker.check({ schema, code: \"\" });\n\n  expect(result).toMatchObject({ kind: \"schema-error\" }); // kind: \"checked\"\n});\n```",
+      "rule": "",
+      "commentId": 5111763980
+    },
+    {
+      "number": 2,
+      "severity": "moderate",
+      "title": "Schemas from pg_dump fail in a restricted check",
+      "path": "apps/playground/src/checker/checker.ts",
+      "line": 40,
+      "body": "By default `pg_dump` writes `ALTER TABLE … OWNER TO …` for each table. With `postgres` as the owner, the page accepts it and a restricted check stops with `must be able to SET ROLE \"postgres\"`, though the description promises the same answer for a normal schema. `DROP SCHEMA public CASCADE; CREATE SCHEMA public;` also fails only here, with `must be owner of schema public`; making `author` the owner of `public` should solve that one.",
+      "proof": "```ts\nit(\"should accept a schema from pg_dump\", async () => {\n  const checker = new PlaygroundChecker({ isRestricted: true });\n  const schema = \"CREATE TABLE public.person (id int); ALTER TABLE public.person OWNER TO postgres;\";\n\n  const result = await checker.check({ schema, code: \"\" });\n\n  expect(result).toMatchObject({ kind: \"checked\" }); // kind: \"schema-error\"\n});\n```",
+      "rule": "",
+      "commentId": 5111763991
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 243,
+    "turns": 15,
+    "cost": 0.8733949999999999,
+    "inputTokens": 631810,
+    "outputTokens": 11154,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
