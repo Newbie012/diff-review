@@ -1,0 +1,58 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 954,
+  "title": "feat(playground): add a page that checks queries while you type",
+  "sha": "7fef2c691253265e196bb79d2c6491dd98987810",
+  "engine": "71fa1ee313d25b510925be298187b725901fc3d6",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-31T16:47:23Z",
+  "finishedAt": "2026-12-31T16:55:28.317Z",
+  "openedAt": "2026-12-31T16:41:35Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "moderate",
+      "title": "After the checker stops, typing shows \"Checking…\" forever",
+      "path": "apps/playground/src/main.ts",
+      "line": 37,
+      "body": "When the worker fails to load, for example on a bad connection, the page says \"The checker stopped: undefined\", because a load failure has no `message`. The next key replaces that with \"Checking…\", which never ends, so the advice to reload is gone. Remember that the worker stopped, keep the message in `checkSoon`, and leave out the reason when there is none.",
+      "proof": "```sh\nrm dist/assets/checker.worker-*.js && pnpm vite preview\n# Open the page in Chrome and read #status:\n# \"The checker stopped: undefined. Reload the page to start it again.\"\n# Type in \"Queries\", wait 4 seconds and read #status again:\n# \"Checking…\"\n```",
+      "rule": "",
+      "commentId": 5111060771
+    },
+    {
+      "number": 2,
+      "severity": "moderate",
+      "title": "No test covers the page or its worker",
+      "path": "apps/playground/src/checker.worker.ts",
+      "line": 23,
+      "body": "The guidelines ask for a test with each change in behavior, and for no code that no test needs. The tests only import the checker, its helpers and the examples, so they still pass if the worker stops skipping to the latest text or the page shows a reply for old text. Test at least those two: send three texts at once and expect replies for the first and the last only, then send a reply for old text and expect it to be ignored.",
+      "proof": "```sh\ngrep -rlE 'checker\\.worker|src/main|src/editor' apps/playground/test\n# no output, exit code 1\n```",
+      "rule": "CONTRIBUTING.md",
+      "commentId": 5111060780
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 412,
+    "turns": 27,
+    "cost": 1.2213107,
+    "inputTokens": 1046457,
+    "outputTokens": 13130,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
