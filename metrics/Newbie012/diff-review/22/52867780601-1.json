@@ -1,0 +1,35 @@
+{
+  "repository": "Newbie012/diff-review",
+  "number": 22,
+  "title": "docs: say that guests get no answers",
+  "sha": "b2b22cdb8bf733a7f8595d2c71523016df22e003",
+  "engine": "51a3a3b1a3910979ebcc2ea68d648f7f69ee5015",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "diff-review[bot]",
+  "startedAt": "2026-12-31T00:08:27Z",
+  "finishedAt": "2026-12-31T00:09:49.802Z",
+  "openedAt": "2026-12-31T00:07:56Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 5,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 23,
+    "turns": 11,
+    "cost": 0.42383599999999994,
+    "inputTokens": 218769,
+    "outputTokens": 2261,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
