@@ -1,0 +1,47 @@
+{
+  "repository": "Newbie012/diff-review",
+  "number": 21,
+  "title": "feat: update the engine, and turn on guests",
+  "sha": "763c3a9b2e76e388e20b5d188a2cc52d7e973f6e",
+  "engine": "171cd9e8f8764797432d49b5f3f98d9a3d3200b1",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "diff-review[bot]",
+  "startedAt": "2026-12-30T23:59:02Z",
+  "finishedAt": "2026-12-31T00:01:47.600Z",
+  "openedAt": "2026-12-30T23:58:40Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 4,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "nitpick",
+      "title": "README says every review needs write access",
+      "path": "README.md",
+      "line": 9,
+      "body": "\"You need a yes from an admin, and write access to the repository\" stops being true once an admin adds a guest: their PRs from forks get reviews without write access. One more sentence fixes it, such as \"An admin can also choose guests, whose PRs from forks get reviews without it\", with a link to the engine's `features.md`. The lists of files here and in `AGENTS.md` also miss `guest-reviews.json`, which the server adds at the first review of a guest.",
+      "proof": "",
+      "rule": "",
+      "commentId": null
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 102,
+    "turns": 18,
+    "cost": 0.7533854,
+    "inputTokens": 433279,
+    "outputTokens": 6267,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
