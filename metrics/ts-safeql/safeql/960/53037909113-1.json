@@ -1,0 +1,47 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 960,
+  "title": "feat(playground): block requests to other sites and serve the page's own fonts",
+  "sha": "9693bd1a3fe1b98f7ffc167a630d3d7f906326f1",
+  "engine": "71fa1ee313d25b510925be298187b725901fc3d6",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "diff-review[bot]",
+  "startedAt": "2026-12-31T21:03:32Z",
+  "finishedAt": "2026-12-31T21:07:50.929Z",
+  "openedAt": "2026-12-31T21:03:08Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 4,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "nitpick",
+      "title": "Test passes with a policy that breaks the playground",
+      "path": "apps/playground/test/content-security-policy.spec.ts",
+      "line": 34,
+      "body": "Without `'unsafe-eval'` in `vercel.json`, the built page stays on \"Checking…\" forever, but this test still passes. It also passes when another site is allowed without `https://`, such as `default-src 'self' fonts.googleapis.com`. Expect `script-src 'self' 'unsafe-eval'`, and reject every source except the quoted keywords and `data:`.",
+      "proof": "```sh\nsed -i \"s/ 'unsafe-eval'//\" vercel.json\npnpm vitest run test/content-security-policy.spec.ts\n# Tests  2 passed (2)\n# In Chrome: \"CompileError: WebAssembly.instantiateStreaming(): ... 'unsafe-eval' is not an allowed source\"\n\ngit checkout vercel.json\nsed -i \"s/default-src 'self'/default-src 'self' fonts.googleapis.com/\" vercel.json\npnpm vitest run test/content-security-policy.spec.ts\n# Tests  2 passed (2)\n```",
+      "rule": "",
+      "commentId": 5112756385
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 185,
+    "turns": 13,
+    "cost": 0.8496211000000001,
+    "inputTokens": 495043,
+    "outputTokens": 10677,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
