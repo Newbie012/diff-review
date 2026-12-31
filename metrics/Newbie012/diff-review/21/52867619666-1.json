@@ -1,0 +1,35 @@
+{
+  "repository": "Newbie012/diff-review",
+  "number": 21,
+  "title": "feat: update the engine, and turn on guests",
+  "sha": "20674893b787eb1fb1439f50cb14cb4adda68892",
+  "engine": "51a3a3b1a3910979ebcc2ea68d648f7f69ee5015",
+  "mode": "learn",
+  "status": "done",
+  "trigger": "learn",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-31T00:07:12Z",
+  "finishedAt": "2026-12-31T00:08:28.755Z",
+  "openedAt": "2026-12-30T23:58:40Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": null,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 1,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 19,
+    "turns": 3,
+    "cost": 1.0983628,
+    "inputTokens": 996697,
+    "outputTokens": 11586,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
