@@ -1,0 +1,47 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 946,
+  "title": "refactor(eslint-plugin): keep the rule and the engine free of Node.js built-ins",
+  "sha": "b629ea255e36331ef300a91cf011ff7f72938674",
+  "engine": "71fa1ee313d25b510925be298187b725901fc3d6",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "diff-review[bot]",
+  "startedAt": "2026-12-31T12:31:11Z",
+  "finishedAt": "2026-12-31T12:33:54.036Z",
+  "openedAt": "2026-12-31T12:30:47Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 4,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "nitpick",
+      "title": "The rule still can't load without Node.js",
+      "path": "packages/eslint-plugin/src/rules/check-sql.rule.ts",
+      "line": 62,
+      "body": "The title says the rule is free of Node.js built-ins, but it still imports `./check-sql.config`, which imports `module` and `path`. `@ts-safeql/shared` and `@ts-safeql/plugin-utils` also bring in `path` and `module`, so a browser bundle of this file fails. Pass the config loader in through `CheckSqlPlatform` and move those imports out too, or say in the title and description that only the worker and the project folder lookup moved.",
+      "proof": "```sh\n# in packages/eslint-plugin\nesbuild src/rules/check-sql.rule.ts --bundle --platform=browser --format=esm --outfile=out.js \\\n  --external:typescript --external:@typescript-eslint/* --external:postgres\n# [ERROR] Could not resolve \"module\"  src/rules/check-sql.config.ts:1:30\n# [ERROR] Could not resolve \"path\"    src/rules/check-sql.config.ts:2:17\n# [ERROR] Could not resolve \"path\"    ../shared/dist/index.mjs:1:17\n# [ERROR] Could not resolve \"module\"  ../plugin-utils/dist/shared/plugin-utils.mjs:1:30\n```",
+      "rule": "",
+      "commentId": 5109152099
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 87,
+    "turns": 19,
+    "cost": 0.9683892,
+    "inputTokens": 514097,
+    "outputTokens": 6676,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
