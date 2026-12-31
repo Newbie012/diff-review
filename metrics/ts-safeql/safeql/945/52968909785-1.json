@@ -1,0 +1,61 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 945,
+  "title": "fix(plugin-typeorm): check the conditions in Brackets",
+  "sha": "bb27221d9151f362a902cd061c7292a6b5e19bfd",
+  "engine": "71fa1ee313d25b510925be298187b725901fc3d6",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-31T12:59:22Z",
+  "finishedAt": "2026-12-31T13:03:42.231Z",
+  "openedAt": "2026-12-31T12:30:23Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 4,
+  "findings": [
+    {
+      "number": 3,
+      "severity": "nitpick",
+      "title": "No test has a helper's brackets inside another helper's",
+      "path": "packages/plugins/typeorm/src/query-builder-reader.ts",
+      "line": 391,
+      "body": "Without `...(scope.brackets ?? [])` here, all tests in `condition-functions.spec.ts` still pass, but the error below is no longer underlined at `isOld()`. The same goes for `\"subQuery\"` in `READS` in `sql-reader.ts`: without it, a condition function with `` const teams = `(${qb.subQuery()….getQuery()})` `` is skipped. Add both cases.",
+      "proof": "```ts\n{\n  name: \"should report an error in nested brackets from helpers where they are added\",\n  options: withConnection(),\n  code: toSource(dedent`\n    const isAged = () => new Brackets((qb) => qb.where(\"m.age = 1\"));\n    const isOld = () => new Brackets((qb) => qb.where(isAged()));\n    members.createQueryBuilder(\"m\").where(isOld()).getMany();\n  `),\n  // passes now, fails with `const brackets = [argument]`, which the 23 existing tests accept\n  errors: [{ messageId: \"invalidQuery\", line: 15, column: 39 }],\n},\n```",
+      "rule": "CONTRIBUTING.md",
+      "commentId": 5109353856
+    },
+    {
+      "number": 4,
+      "severity": "nitpick",
+      "title": "The release note leaves out the fixed false error",
+      "path": ".changeset/typeorm-brackets.md",
+      "line": 20,
+      "body": "The description says that a constant such as `const added = qb.setParameter(\"age\", 18)` now counts in a condition function, where SafeQL could report an error in a valid query. That is a separate fix that users notice, and 6.2.3 has the bug, but neither the changeset nor the title names it. Add a sentence such as \"A condition function that sets a value in a `const` no longer gets a false error.\"",
+      "proof": "",
+      "rule": ".agents/skills/create-pr/SKILL.md",
+      "commentId": 5109353860
+    }
+  ],
+  "resolved": [
+    1,
+    2
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 171,
+    "turns": 11,
+    "cost": 1.6231298,
+    "inputTokens": 1228808,
+    "outputTokens": 21587,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
