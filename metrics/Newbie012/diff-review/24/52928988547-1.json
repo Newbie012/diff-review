@@ -1,0 +1,35 @@
+{
+  "repository": "Newbie012/diff-review",
+  "number": 24,
+  "title": "chore: remove the old address",
+  "sha": "a917ccb91e2b5936f2039ca0c6dd80fb178ef511",
+  "engine": "71fa1ee313d25b510925be298187b725901fc3d6",
+  "mode": "learn",
+  "status": "done",
+  "trigger": "learn",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-31T08:10:22Z",
+  "finishedAt": "2026-12-31T08:11:37.717Z",
+  "openedAt": "2026-12-31T08:02:34Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": null,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 1,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 17,
+    "turns": 3,
+    "cost": 0.7199432,
+    "inputTokens": 556291,
+    "outputTokens": 6329,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
