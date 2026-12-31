@@ -1,0 +1,35 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 957,
+  "title": "feat(playground): share what you wrote with a link",
+  "sha": "3e88e67d5b64b309b4aacd8e10c7703c7bf0fe46",
+  "engine": "71fa1ee313d25b510925be298187b725901fc3d6",
+  "mode": "learn",
+  "status": "done",
+  "trigger": "learn",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-31T18:08:55Z",
+  "finishedAt": "2026-12-31T18:10:46.116Z",
+  "openedAt": "2026-12-31T17:51:28Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": null,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 1,
+    "declined": 0,
+    "missed": 1
+  },
+  "usage": {
+    "seconds": 49,
+    "turns": 3,
+    "cost": 1.3296666,
+    "inputTokens": 1022515,
+    "outputTokens": 19943,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
