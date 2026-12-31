@@ -1,0 +1,47 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 956,
+  "title": "feat(playground): give the page SafeQL's look and a phone layout",
+  "sha": "08e57c8fe633b579d0e110ecb125056327b22470",
+  "engine": "71fa1ee313d25b510925be298187b725901fc3d6",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-31T17:39:55Z",
+  "finishedAt": "2026-12-31T17:42:39.375Z",
+  "openedAt": "2026-12-31T17:35:23Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 4,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "nitpick",
+      "title": "A long name is cut off in the tooltip on a phone",
+      "path": "apps/playground/src/editor-theme.ts",
+      "line": 31,
+      "body": "On a screen of 375 pixels, the tooltip for `SELECT total_number_of_active_team_members_last_month FROM person` runs past the right edge, so the end of the name can't be read there. The list of problems breaks the same name correctly. Add `overflowWrap: \"anywhere\"` to `.cm-diagnostic`, as `li pre` has.",
+      "proof": "```js\n// In Chrome at 375 x 740, with the pointer on the marked column\nconst message = document.querySelector(\".cm-tooltip .cm-diagnostic\");\nmessage.clientWidth; // 332\nmessage.scrollWidth; // 386, so the text is wider than the tooltip\n```",
+      "rule": "",
+      "commentId": 5111402536
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 74,
+    "turns": 7,
+    "cost": 1.3786144999999999,
+    "inputTokens": 1401884,
+    "outputTokens": 16168,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
