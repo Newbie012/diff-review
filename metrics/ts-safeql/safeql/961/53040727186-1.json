@@ -1,0 +1,58 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 961,
+  "title": "feat(playground): add an endpoint that checks a file against a schema",
+  "sha": "1daafa469150a2ba8f6fcee4e72db8f779fa0176",
+  "engine": "71fa1ee313d25b510925be298187b725901fc3d6",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "diff-review[bot]",
+  "startedAt": "2026-12-31T21:25:30Z",
+  "finishedAt": "2026-12-31T21:31:47.772Z",
+  "openedAt": "2026-12-31T21:24:42Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "moderate",
+      "title": "A file with a byte order mark gets \"No problems found\"",
+      "path": "apps/playground/src/api/endpoint.ts",
+      "line": 62,
+      "body": "Some Windows editors save UTF-8 files with a byte order mark, and `curl --data-urlencode code@query.ts` sends it along. The answer is then \"No problems found\" without any types, even for a column that doesn't exist, and a schema with the mark fails with `syntax error at or near \"CREATE\"`. Remove a leading `\\uFEFF` from both fields here.",
+      "proof": "```ts\nit(\"should check a file that starts with a byte order mark\", async () => {\n  const code = \"\\uFEFFsql`SELECT xyz FROM person`;\";\n  const response = await answer(post(new URLSearchParams({ schema, code })));\n  expect(await response.text()).toContain('column \"xyz\" does not exist'); // \"No problems found\\n\\nOpen in the playground: …\"\n});\n```",
+      "rule": "",
+      "commentId": 5112878111
+    },
+    {
+      "number": 2,
+      "severity": "nitpick",
+      "title": "Files uploaded with `curl -F` are refused",
+      "path": "apps/playground/src/api/endpoint.ts",
+      "line": 60,
+      "body": "`curl -F schema=@schema.sql -F code=@query.ts` is a usual way to send files as form fields, but it gets a 400 that says to send them \"as form fields\". Each field is then a `File` and not a string. Read it with `await field.text()`, or say in the error and the guide that uploads don't work.",
+      "proof": "```ts\nit(\"should take uploaded files\", async () => {\n  const body = new FormData();\n  body.append(\"schema\", new File([schema], \"schema.sql\"));\n  body.append(\"code\", new File([code], \"query.ts\"));\n  const response = await answer(post(body));\n  expect(response.status).toBe(200); // 400\n});\n```",
+      "rule": "",
+      "commentId": 5112878118
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 268,
+    "turns": 20,
+    "cost": 1.0758663999999998,
+    "inputTokens": 874510,
+    "outputTokens": 10442,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
