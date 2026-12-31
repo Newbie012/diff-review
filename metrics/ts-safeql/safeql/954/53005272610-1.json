@@ -1,0 +1,35 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 954,
+  "title": "feat(playground): add a page that checks queries while you type",
+  "sha": "65758d552af330a85ee75bb631408f2043af8744",
+  "engine": "71fa1ee313d25b510925be298187b725901fc3d6",
+  "mode": "learn",
+  "status": "done",
+  "trigger": "learn",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-31T17:06:51Z",
+  "finishedAt": "2026-12-31T17:08:13.641Z",
+  "openedAt": "2026-12-31T16:41:35Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": null,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 2,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 23,
+    "turns": 4,
+    "cost": 1.7635429,
+    "inputTokens": 1957854,
+    "outputTokens": 21476,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
