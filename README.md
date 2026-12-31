@@ -13,6 +13,8 @@ You need a yes from an admin, and write access to the repository. An admin can a
 
 After that, it reviews every push, with [a few exceptions](https://github.com/Newbie012/review-engine/blob/main/engine/docs/guide.md#start-a-review).
 
+Are you from outside? An admin can add you as [a guest](https://github.com/Newbie012/review-engine/blob/main/engine/docs/features.md#guests). Then your PRs from forks get reviews by themselves, without any of this.
+
 Do you disagree, or have a question? Reply to the finding, or write `@diff-review` in a comment.
 
 ## What's here

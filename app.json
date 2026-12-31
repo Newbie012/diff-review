@@ -4,5 +4,6 @@
   "site": "https://diff-review.eliya.app",
   "admins": ["Newbie012"],
   "accounts": ["ts-safeql"],
-  "look": "rings"
+  "look": "rings",
+  "features": ["guests"]
 }
