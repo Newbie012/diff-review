@@ -31,12 +31,13 @@ One rule per line, with its PR.
 - A system view's column keeps `| null` unless its definition proves it non-null (#910).
 - An error in a plugin's `resolveQuery` is shown on its call, and in another hook stops ESLint (#911).
 - A JSON key that the schema forbids is `null`, also with an override of `jsonb` (#952).
-- Playground: a tag in parentheses is too rare, and a shared link needs no size limit (#951).
+- Playground: a tag in parentheses is too rare, a shared link needs no size limit (#951), and nobody pastes thousands of problems (#955).
 
 ## Worth checking
 
 - Playground: `check()` must not throw. Try a schema with `BEGIN;` or an empty `search_path`, overlapping checks, and a comment that turns the rule off or sets another tag (#951).
-- Playground tests always use `pg19` (port 55419), like PGlite. When a test needs another server, check `AGENTS.md`, CI and `prepare-review` (#953).
+- Playground marks: only ESLint counts U+2028 as a line break. A wrong ESLint comment is `fatal` with columns from 1, a parser error from 0. `severity` 1 is a warning (#955).
+- When a test needs another server, check `AGENTS.md`, CI and `prepare-review` (#953).
 - A new package's tests need `vitest.shared.ts`, or stop after 5 seconds (#951).
 - Try a nullable column without `strictNullChecks` (#867, #901).
 - `overrides.types`: try a plain type, `jsonb`, an array, an enum and a domain, for values and results, and what an override forbids (#895, #896).
@@ -51,15 +52,14 @@ One rule per line, with its PR.
 - `? :` in a chain, valid and wrong: a nested one, an `undefined` side, two conditions on one value, a name in two files, and a helper called twice, with a `{ isTeam }` or `? :` argument, or that tests each value of a union (#930).
 - Arguments of a chain, inline and in a variable: one of two texts, a list that grows or starts empty, `as const`, an optional property, `{}`, and a spread. A guess may never decide the columns or `| null` (#914).
 - Entities a plugin loads: a relation by name, a broken one next to good ones, a pattern that matches `.js.map` and `.d.ts`, a built package, a file that throws (#914), one export by name and default, and an `envalid` object with empty `entities` (#923). Edit, add and remove one while ESLint runs (#916).
-- Starts of a TypeORM chain: a manager, a data source, an entity class, `.extend()`, a repository in a class field, a generic base class, and an entity's name (#916, #923).
-- Which data source checks an entity: one and two, in one folder and two, source and built, an exported list, and one name in both. Edit, then lint two queries on each (#919).
+- Starts of a TypeORM chain: a manager, data source or entity class, `.extend()`, a repository in a class field, a generic base class, and an entity's name (#916, #923).
+- Which data source checks an entity: one and two, in one folder and two, source and built, an exported list, and one name in both. Edit, then lint two queries (#919).
 - A part of a query checked alone: a joined column without its table, and values in the second argument (#928).
 - With two connections on one folder, a `kind: "text"` query is checked only in the first, and a tag in both (#905).
 - Docs must name what a plugin skips. Run a wrong query without `projectService` and with values in a variable (#905, #932).
 - Compare a migration with a real run: `module.exports = class`, an array in `index`, subfolders, capitals, SQL outside `up`, `CREATE EXTENSION`, `CREATE INDEX CONCURRENTLY`, and a new enum value used at once (#904).
 - Nothing may stay old: edit a migration, its JSON, a helper required in `up()`, and `paths` and `baseUrl` with `${configDir}` (#912).
 - A `private` package in the `fixed` group of changesets stops all GitHub releases (#900).
-- Shared `dist` files have fixed names: `package.spec.ts` must catch a new one (#939).
 - No text may promise that a `null` in Kysely's `.values()` or `.set()` is reported (#921).
 - `postgres-js` helpers: a `#private` field, a symbol, a getter through `Omit`, and rows of different shapes. In `IN`, `ANY` and `UPDATE`, try `bigint[]`, `Date[]`, branded ids and an inline array (#932).
 - Where an error is marked: a name in a longer word or after `\n`, a stray `)`, a call that ends the file (#943), a condition in a function, one cut off before `AND` or `LIMIT`, and a Kysely query with one `sql` part (#949).
@@ -77,4 +77,4 @@ One rule per line, with its PR.
 - Code that finds `$1` or `:name` in SQL must know nested comments and strings such as `E'it\'s'` and `'HH24:MI'` (#858, #902, #928).
 - New conformance case: run `corpus:verify`, and fill array columns (#906).
 - Lost options: null elements, JSON fields, `transform`, `nullAsOptional`, `nullAsUndefined`, `inferLiterals` and `overrides`.
-- Rule tests load a plugin's `dist`, so rebuild it (#932). To try a query: port 55432, or 55417 (`pg17`) with `pg_jsonschema` (#907).
+- Rule tests load a plugin's `dist`, so rebuild it (#932).
