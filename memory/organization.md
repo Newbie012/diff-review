@@ -11,6 +11,9 @@ One rule per line, with the PR it comes from. The reviewer updates this file, an
 
 ## Worth checking
 
+- When a page or guide shows a command next to its answer, paste it into an empty folder, without making files for it first: it must give that answer. A command that reads files whose content is never shown is worth a finding: another reviewer reported it and it was fixed (ts-safeql/safeql#962).
+- When a feature depends on a build flag or mode, take the flag out of the script: tests that set the mode themselves still pass. This is worth a nitpick: it was fixed with a test that runs the real build script (ts-safeql/safeql#962).
+- When a test runs a build, check that every file it reads comes from that build, not from an earlier one or another folder. Let the script skip a step: the test must fail. This is worth a nitpick: another reviewer reported it and it was fixed (ts-safeql/safeql#962).
 - When an endpoint takes files or text, send them in every usual way: `curl --data-urlencode`, `curl -F` with an uploaded file, and JSON, each also with a byte order mark at the start of the file. A false "no problems" or a refused upload is worth a finding: both were fixed (ts-safeql/safeql#961).
 - When code compares a header such as `Content-Type` or `Accept`, try it in other capitals (`Application/JSON`), as media types ignore case. This is worth a finding even though it is rare: another reviewer reported it and it was fixed (ts-safeql/safeql#961).
 - When code takes rights away or sets a limit for input from a stranger, try to undo it from inside that input, in each form: `SET SESSION AUTHORIZATION postgres` and `set_config` gave superuser rights back where `RESET` and `SET ROLE` didn't. Also give normal input to both modes. Taking the limit out and saying plainly what isn't contained is a full fix (ts-safeql/safeql#958).
