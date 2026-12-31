@@ -31,14 +31,14 @@ One rule per line, with its PR.
 - A system view's column keeps `| null` unless its definition proves it non-null (#910).
 - An error in a plugin's `resolveQuery` is shown on its call, and in another hook stops ESLint (#911).
 - A JSON key that the schema forbids is `null`, also with an override of `jsonb` (#952).
-- Playground, too rare: a tag in parentheses (#951), thousands of pasted problems (#955), and a click while 5 MB is being copied (#957).
+- Playground, too rare: a tag in parentheses (#951) and thousands of pasted problems (#955).
+- Playground: the schema runs as a superuser, also with `isRestricted`, as PGlite always logs in as one (#958).
 
 ## Worth checking
 
+- The process that runs restricted playground checks must contain the schema: try `pg_read_file`, `COPY` to a file and an endless query (#958).
 - Playground: `check()` must not throw. Try a schema with `BEGIN;` or an empty `search_path`, overlapping checks, and a comment that turns the rule off or sets another tag (#951).
 - Playground marks: only ESLint counts U+2028 as a line break. A wrong ESLint comment is `fatal` with columns from 1, a parser error from 0. `severity` 1 is a warning (#955).
-- When a test needs another server, check `AGENTS.md`, CI and `prepare-review` (#953).
-- A new package's tests need `vitest.shared.ts`, or stop after 5 seconds (#951).
 - Try a nullable column without `strictNullChecks` (#867, #901).
 - `overrides.types`: try a plain type, `jsonb`, an array, an enum and a domain, for values and results, and what an override forbids (#895, #896).
 - For a new default of an override's `parameter`, try `string`, `string[]` and `string[][]` on a `text[]` column (#896).
@@ -58,7 +58,7 @@ One rule per line, with its PR.
 - With two connections on one folder, a `kind: "text"` query is checked only in the first, and a tag in both (#905).
 - Docs must name what a plugin skips. Run a wrong query without `projectService` and with values in a variable (#905, #932).
 - Compare a migration with a real run: `module.exports = class`, an array in `index`, subfolders, capitals, SQL outside `up`, `CREATE EXTENSION`, `CREATE INDEX CONCURRENTLY`, and a new enum value used at once (#904).
-- Nothing may stay old: edit a migration, its JSON, a helper required in `up()`, and `paths` and `baseUrl` with `${configDir}` (#912).
+- Nothing may stay old: edit a migration, its JSON, a helper required in `up()`, and `paths` and `baseUrl` with `${configDir}` (#912). A read that fails once must not be cached (#910).
 - A `private` package in the `fixed` group of changesets stops all GitHub releases (#900).
 - No text may promise that a `null` in Kysely's `.values()` or `.set()` is reported (#921).
 - `postgres-js` helpers: a `#private` field, a symbol, a getter through `Omit`, and rows of different shapes. In `IN`, `ANY` and `UPDATE`, try `bigint[]`, `Date[]`, branded ids and an inline array (#932).
@@ -68,7 +68,6 @@ One rule per line, with its PR.
 - A type in a message must match the autofix: try a long `(A & B)[]`, `(() => A) | B`, `[rows: {type}[], n: number]` and a key with `\n` (#948).
 - Annotations: a `transform` of a target and a plugin with a named type (`[{type}[], Meta]`), a generic one (`Page<{type}>`) and a rest part, in place, in an alias, named and reordered. Without `RETURNING`, all stay `unknown` (#901, #903).
 - An override with a `return` wins over a column's JSON Schema, so a plugin's default for `jsonb` must leave it out. One in `overrides.types` must also win after an operator (#902, #907).
-- A read that fails once must not be cached (#910).
 - Dropping `| null`: take out each guard, try an outer join, no rows, a domain, and a key in only one `CASE` branch (#909).
 - A JSON Schema without `"additionalProperties": false`, or with `patternProperties`, allows keys that the type doesn't show, and docs must name both. In a merge, try each side (#907, #952).
 - When `any` gets a type, try `| null` with `t`, `t.*` and a missing row of a `LEFT JOIN` in it (#907), then `COALESCE` with a fallback, `CASE`, `VALUES` and `UNION`, also with a `jsonb` override. `COALESCE` skips an SQL `NULL`, not a JSON `null`. A false `| null` or a lost type counts, even when rare (#952).
