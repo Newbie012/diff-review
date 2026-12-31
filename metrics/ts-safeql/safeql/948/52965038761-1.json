@@ -1,0 +1,69 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 948,
+  "title": "fix(eslint-plugin): list one column per line when a type annotation is missing",
+  "sha": "9bfd5057b241969485117227e83dbafea87097d5",
+  "engine": "71fa1ee313d25b510925be298187b725901fc3d6",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "diff-review[bot]",
+  "startedAt": "2026-12-31T12:31:31Z",
+  "finishedAt": "2026-12-31T12:34:52.593Z",
+  "openedAt": "2026-12-31T12:30:59Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "moderate",
+      "title": "Array of a long branded type loses its parentheses",
+      "path": "packages/engine/src/render/type-printer.ts",
+      "line": 31,
+      "body": "With an override such as `uuid: \"string & { readonly __brand: 'OrganizationMemberId'; readonly __type?: string }\"`, a `uuid[]` column is shown as `string & { … }[]`. That is another type than the `(string & { … })[]` that the autofix inserts, so copying the message gives a wrong annotation. Only a union gets parentheses here; when the element is plain text, `formatOperand` already adds them.",
+      "proof": "```ts\nit(\"should keep the parentheses of a long branded type in an array\", () => {\n  const ids = \"(string & { readonly __brand: 'OrganizationMemberId'; readonly __type?: string })[]\";\n  const printed = printType(`{ id: number; member_ids: ${ids} }`);\n  expect(printed).toContain(`member_ids: ${ids};`); // \"member_ids: string & { readonly __brand: 'OrganizationMemberId'; readonly __type?: string }[];\"\n});\n```",
+      "rule": "",
+      "commentId": 5109158291
+    },
+    {
+      "number": 2,
+      "severity": "moderate",
+      "title": "A long row inside a tuple stays on one line",
+      "path": "packages/engine/src/render/type-printer.ts",
+      "line": 35,
+      "body": "A result such as `[{type}[], number]`, which the TypeORM plugin uses for `UPDATE` and `DELETE`, is never broken up, so its columns stay on one wide line. The changeset says that a long type now has one column per line. Break the elements of a tuple the way the members of a union are.",
+      "proof": "```ts\nit(\"should give each column of a long row in a tuple its own line\", () => {\n  const printed = printType(\n    \"[{ id: number; name: string; bio: string | null; joined_at: Date }[], number]\",\n  );\n  expect(printed).toContain(\"\\n\"); // \"[{ id: number; name: string; bio: string | null; joined_at: Date }[], number]\"\n});\n```",
+      "rule": "",
+      "commentId": 5109158303
+    },
+    {
+      "number": 3,
+      "severity": "nitpick",
+      "title": "No test needs the parentheses around a union",
+      "path": "packages/engine/src/render/type-printer.ts",
+      "line": 31,
+      "body": "With this line changed to always return `${element}[]`, all tests of the printer still pass. The parentheses are needed: without them, a long `({ … } | null)[]` would be shown as `{ … } | null[]`. Add that one case.",
+      "proof": "",
+      "rule": "CONTRIBUTING.md",
+      "commentId": 5109158307
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 107,
+    "turns": 13,
+    "cost": 0.8568830000000001,
+    "inputTokens": 523490,
+    "outputTokens": 9788,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
