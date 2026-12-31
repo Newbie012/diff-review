@@ -1,0 +1,58 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 945,
+  "title": "fix(plugin-typeorm): check the conditions in Brackets",
+  "sha": "bd57e0c80fac57dc2b49b319374982b8461e7151",
+  "engine": "71fa1ee313d25b510925be298187b725901fc3d6",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "diff-review[bot]",
+  "startedAt": "2026-12-31T12:31:07Z",
+  "finishedAt": "2026-12-31T12:35:16.607Z",
+  "openedAt": "2026-12-31T12:30:23Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "moderate",
+      "title": "Brackets from a helper still skip the whole query",
+      "path": "packages/plugins/typeorm/src/query-builder-reader.ts",
+      "line": 372,
+      "body": "With `const byName = (name: string) => new Brackets((qb) => { … })`, `where(byName(name))` reports nothing for a wrong column. The same goes for a method, an object property and a `readonly` class field, while a condition function returned by the same kind of helper is checked. Follow these as `findFunction` does, or add them to the list of skipped cases in `docs/compatibility/typeorm.md` and to the changeset, which name only an `if` and a loop.",
+      "proof": "```ts\n{\n  name: \"should report a wrong column in brackets from a helper\",\n  options: withConnection(),\n  code: toSource(dedent`\n    const byName = (name: string) => new Brackets((qb) => {\n      qb.where(\"m.nmae = :name\", { name });\n    });\n    members.createQueryBuilder(\"m\").where(byName(name)).getMany();\n  `),\n  errors: [{ messageId: \"invalidQuery\" }], // no error is reported\n},\n```",
+      "rule": "",
+      "commentId": 5109160864
+    },
+    {
+      "number": 2,
+      "severity": "nitpick",
+      "title": "No test has a constant inside brackets",
+      "path": "packages/plugins/typeorm/src/sql-reader.ts",
+      "line": 247,
+      "body": "When the filter for constants is removed, all tests in `condition-functions.spec.ts` still pass. The filter is needed: without it, brackets such as `(qb) => { const column = \"m.age\"; qb.where(`${column} = 1`); }` are skipped, and the wrong column isn't reported. Add that case to the test for errors in brackets.",
+      "proof": "```sh\n# listSteps: const statements = body.statements;\nnpx vitest run test/condition-functions.spec.ts\n# Tests  20 passed (20)\n```",
+      "rule": "CONTRIBUTING.md",
+      "commentId": 5109160872
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 141,
+    "turns": 14,
+    "cost": 1.005389,
+    "inputTokens": 488381,
+    "outputTokens": 12221,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
