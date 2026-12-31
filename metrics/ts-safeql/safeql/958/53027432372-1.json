@@ -1,0 +1,38 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 958,
+  "title": "feat(playground): add a restricted check for code from a stranger",
+  "sha": "e2f751a31b8e18051fb338a95f7a753985cbb4ef",
+  "engine": "71fa1ee313d25b510925be298187b725901fc3d6",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-31T19:43:38Z",
+  "finishedAt": "2026-12-31T19:46:03.828Z",
+  "openedAt": "2026-12-31T18:28:16Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 5,
+  "findings": [],
+  "resolved": [
+    1,
+    2
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 53,
+    "turns": 4,
+    "cost": 1.758159,
+    "inputTokens": 918960,
+    "outputTokens": 13206,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
