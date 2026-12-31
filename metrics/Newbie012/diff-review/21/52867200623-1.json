@@ -1,0 +1,49 @@
+{
+  "repository": "Newbie012/diff-review",
+  "number": 21,
+  "title": "feat: update the engine, and turn on guests",
+  "sha": "20674893b787eb1fb1439f50cb14cb4adda68892",
+  "engine": "171cd9e8f8764797432d49b5f3f98d9a3d3200b1",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-31T00:04:30Z",
+  "finishedAt": "2026-12-31T00:06:04.505Z",
+  "openedAt": "2026-12-30T23:58:40Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 4,
+  "findings": [
+    {
+      "number": 2,
+      "severity": "nitpick",
+      "title": "README invites guests to reply, but they get no answer",
+      "path": "README.md",
+      "line": 16,
+      "body": "Right after the text for guests comes \"Do you disagree, or have a question? Reply to the finding, or write `@diff-review`\". A guest who does that gets no answer: the server refuses the comment and only writes it in its log, and the engine's `features.md` says that guests can't talk to the reviewer. Move the paragraph about guests below that line, and end it with \"You can't talk to the reviewer, so ask a maintainer.\"",
+      "proof": "",
+      "rule": "",
+      "commentId": 5104402452
+    }
+  ],
+  "resolved": [
+    1
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 35,
+    "turns": 5,
+    "cost": 0.9506332000000001,
+    "inputTokens": 798379,
+    "outputTokens": 9087,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
