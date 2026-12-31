@@ -1,0 +1,38 @@
+{
+  "repository": "Newbie012/review-engine",
+  "number": 39,
+  "title": "feat: suggest guests who contributed before",
+  "sha": "89199a7f057d1c8297507a0322ef5e858c3ad4e5",
+  "engine": "51a3a3b1a3910979ebcc2ea68d648f7f69ee5015",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-31T00:24:37Z",
+  "finishedAt": "2026-12-31T00:27:58.262Z",
+  "openedAt": "2026-12-31T00:17:28Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 5,
+  "findings": [],
+  "resolved": [
+    1,
+    2
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 86,
+    "turns": 4,
+    "cost": 1.0413009,
+    "inputTokens": 766606,
+    "outputTokens": 9306,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
