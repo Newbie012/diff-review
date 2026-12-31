@@ -1,0 +1,51 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 959,
+  "title": "feat(playground): run each check from a stranger in a locked process",
+  "sha": "d286730e65461c91f8c1bbd6f0dac5428546afa8",
+  "engine": "71fa1ee313d25b510925be298187b725901fc3d6",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-31T20:14:47Z",
+  "finishedAt": "2026-12-31T20:20:00.830Z",
+  "openedAt": "2026-12-31T19:59:55Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 4,
+  "findings": [
+    {
+      "number": 4,
+      "severity": "nitpick",
+      "title": "Running out of memory can show an internal JavaScript error",
+      "path": "apps/playground/src/api/locked-process.ts",
+      "line": 9,
+      "body": "When a big table reaches the new limit, PGlite doesn't always crash: the schema seems to succeed, and the next read of the database gets no rows. The person then sees `undefined is not iterable (cannot read property Symbol(Symbol.iterator))` instead of \"The check stopped before it was done.\" The test for too much memory only covers a schema that ends the process.",
+      "proof": "```ts\nit(\"should say so when a big table uses too much memory\", async () => {\n  const schema =\n    \"CREATE TABLE big AS SELECT i, md5(i::text) AS a FROM generate_series(1, 20000000) i;\";\n  const reply = await runner.run({ schema, code: \"sql`SELECT i FROM big`\" });\n  expect(reply).toEqual({ failure: \"The check stopped before it was done.\" });\n  // { failure: \"undefined is not iterable (cannot read property Symbol(Symbol.iterator))\" }\n});\n```",
+      "rule": "",
+      "commentId": 5112470416
+    }
+  ],
+  "resolved": [
+    1,
+    2,
+    3
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 234,
+    "turns": 13,
+    "cost": 1.3664026000000002,
+    "inputTokens": 1296268,
+    "outputTokens": 18070,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
