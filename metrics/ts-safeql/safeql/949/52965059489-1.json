@@ -1,0 +1,80 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 949,
+  "title": "fix(plugin-typeorm): report an error in a condition at that condition",
+  "sha": "1f2a157a56a4e0034eb71bff8d5ac31752da3143",
+  "engine": "71fa1ee313d25b510925be298187b725901fc3d6",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "diff-review[bot]",
+  "startedAt": "2026-12-31T12:31:34Z",
+  "finishedAt": "2026-12-31T12:38:12.081Z",
+  "openedAt": "2026-12-31T12:31:07Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "moderate",
+      "title": "Error in a condition function is underlined at `getMany`",
+      "path": "packages/plugins/typeorm/src/query-builder-reader.ts",
+      "line": 271,
+      "body": "Only a condition that is text gets marked, so `.andWhere((qb) => qb.alias + \".visits = 'two'\")` is underlined at `getMany`. The changeset says that only an error outside the conditions goes there, and the TypeORM guide recommends such functions for sharing conditions. Mark the text that the function returns too.",
+      "proof": "```ts\n{\n  name: \"should report an error in a condition function at that condition\",\n  options: withConnection(),\n  code: toSource(dedent`\n    members\n      .createQueryBuilder(\"m\")\n      .where(\"m.firstName = :name\", { name })\n      .andWhere((qb) => qb.alias + \".visits = 'two'\")\n      .getMany();\n  `),\n  errors: [{ messageId: \"invalidQuery\", line: 31 }], // Error line should be 31: 32 !== 31\n},\n```",
+      "rule": "",
+      "commentId": 5109179236
+    },
+    {
+      "number": 2,
+      "severity": "nitpick",
+      "title": "No test needs two of the new lines",
+      "path": "packages/plugins/typeorm/src/query-builders.ts",
+      "line": 63,
+      "body": "All query builder and condition function tests pass without this filter, and also when `source` is always `tsNode`. Both matter: without the filter, ESLint can crash with \"Index out of range\" on a function from another file that has a wrong `where` in a subquery. Without the other, `qb.andWhere((q) => …)` in a helper is underlined as a whole. Add a case for each.",
+      "proof": "```sh\n# without .filter(({ node }) => isInside(node, tsNode))\nvitest run test/query-builder.spec.ts test/condition-functions.spec.ts\n# Tests  56 passed (56)\n```",
+      "rule": "CONTRIBUTING.md",
+      "commentId": 5109179245
+    },
+    {
+      "number": 3,
+      "severity": "nitpick",
+      "title": "Unfinished condition before another one is underlined at `getMany`",
+      "path": "packages/plugins/typeorm/src/condition-marks.ts",
+      "line": 50,
+      "body": "An unfinished condition is only underlined itself when it ends the query. In `.where(\"m.id =\").andWhere(\"m.visits = 1\")`, PostgreSQL reports the `AND` after it, so the error is underlined at `getMany`. The same happens when `.limit(3)` follows.",
+      "proof": "```ts\n{\n  name: \"should report a condition that ends too early before another one\",\n  options: withConnection(),\n  code: toSource('members.createQueryBuilder(\"m\").where(\"m.id =\").andWhere(\"m.visits = 1\").getMany();'),\n  errors: [{ messageId: \"invalidQuery\", column: 39 }], // Error column should be 39: 74 !== 39\n},\n```",
+      "rule": "",
+      "commentId": 5109179254
+    },
+    {
+      "number": 4,
+      "severity": "nitpick",
+      "title": "The title leaves out the change for Kysely",
+      "path": "packages/eslint-plugin/src/rules/check-sql.reporter.ts",
+      "line": 347,
+      "body": "This also moves errors in Kysely queries, and in any plugin that maps a whole chain, to the last method. The title names only TypeORM conditions, so the squashed commit hides it. Name both, for example `fix(eslint-plugin, plugin-typeorm): underline an error in a query builder where it is`.",
+      "proof": "",
+      "rule": ".agents/skills/create-pr/SKILL.md",
+      "commentId": 5109179262
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 301,
+    "turns": 33,
+    "cost": 1.5874973000000001,
+    "inputTokens": 1647223,
+    "outputTokens": 19462,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
