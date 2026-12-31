@@ -36,14 +36,15 @@ One rule per line, with its PR.
 ## Worth checking
 
 - Playground: `check()` must not throw. Try a schema with `BEGIN;` or an empty `search_path`, overlapping checks, and a comment that turns the rule off or sets another tag (#951).
-- A new package's tests need `vitest.shared.ts`, or they stop after 5 seconds (#951).
+- Playground tests always use `pg19` (port 55419), like PGlite. When a test needs another server, check `AGENTS.md`, CI and `prepare-review` (#953).
+- A new package's tests need `vitest.shared.ts`, or stop after 5 seconds (#951).
 - Try a nullable column without `strictNullChecks` (#867, #901).
 - `overrides.types`: try a plain type, `jsonb`, an array, an enum and a domain, for values and results, and what an override forbids (#895, #896).
 - For a new default of an override's `parameter`, try `string`, `string[]` and `string[][]` on a `text[]` column (#896).
-- `targets`: a tag that one names, a plugin's tag that none names (`tx`), and the project's own `sql`, each with a right and a wrong type (#897).
+- `targets`: a tag that one names, a plugin's tag that none names (`tx`), and the project's own `sql`, each right and wrong (#897).
 - Shadow database: `.sql` and a plugin's migrations, `eslint --concurrency 3`, and `?statement_timeout=1000` in `connectionUrl` (#899).
-- Try each form of a chain with a wrong column too, as an unread one is skipped. A page with a join reads ids first, `.cache()` its own table, and `getRawAndEntities` adds the key (#914).
-- `plugin-typeorm` reads a variable as a placeholder. Valid writes must pass: an entity alone, in a list and in `update(Entity, row)`, an embedded object two levels deep, a relation next to its id, a generated column, and a spread `Record` (#917).
+- Try each form of a chain with a wrong column too. A page with a join reads ids first, `.cache()` its own table, and `getRawAndEntities` adds the key (#914).
+- `plugin-typeorm` reads a variable as a placeholder. Valid writes must pass: an entity, a list, `update(Entity, row)`, an embedded object two levels deep, a relation next to its id, a generated column, and a spread `Record` (#917).
 - Where a plugin follows a name, try an import, an object, a method, a class field, and a `let` or non-`readonly` field that changes (#927).
 - In a function that `plugin-typeorm` reads: a `const` that changes `qb` or doesn't, a subquery in a template, and code after `return`. A false error counts, even when rare (#945).
 - A helper's arguments: a number, `+` on two, a rest parameter, a spread, `undefined`, a default that names another parameter, a join's condition, and a subquery with the outer alias (#929, #931).
@@ -55,7 +56,7 @@ One rule per line, with its PR.
 - A part of a query checked alone: a joined column without its table, and values in the second argument (#928).
 - With two connections on one folder, a `kind: "text"` query is checked only in the first, and a tag in both (#905).
 - Docs must name what a plugin skips. Run a wrong query without `projectService` and with values in a variable (#905, #932).
-- Compare a migration with the library's run: `module.exports = class`, an array in `index`, subfolders, capitals, SQL outside `up`, `CREATE EXTENSION`, `CREATE INDEX CONCURRENTLY`, and a new enum value used at once (#904).
+- Compare a migration with a real run: `module.exports = class`, an array in `index`, subfolders, capitals, SQL outside `up`, `CREATE EXTENSION`, `CREATE INDEX CONCURRENTLY`, and a new enum value used at once (#904).
 - Nothing may stay old: edit a migration, its JSON, a helper required in `up()`, and `paths` and `baseUrl` with `${configDir}` (#912).
 - A `private` package in the `fixed` group of changesets stops all GitHub releases (#900).
 - Shared `dist` files have fixed names: `package.spec.ts` must catch a new one (#939).
@@ -70,10 +71,10 @@ One rule per line, with its PR.
 - A read that fails once must not be cached (#910).
 - Dropping `| null`: take out each guard, try an outer join, no rows, a domain, and a key in only one `CASE` branch (#909).
 - A JSON Schema without `"additionalProperties": false`, or with `patternProperties`, allows keys that the type doesn't show, and docs must name both. In a merge, try each side (#907, #952).
-- When an `any` expression gets a type, try `| null` with `t`, `t.*` and a missing row of a `LEFT JOIN` in it (#907), then `COALESCE` with a fallback, `CASE`, `VALUES` and `UNION`, also with a `jsonb` override. `COALESCE` skips an SQL `NULL`, not a JSON `null`. A false `| null` or a lost type counts, even when rare (#952).
+- When `any` gets a type, try `| null` with `t`, `t.*` and a missing row of a `LEFT JOIN` in it (#907), then `COALESCE` with a fallback, `CASE`, `VALUES` and `UNION`, also with a `jsonb` override. `COALESCE` skips an SQL `NULL`, not a JSON `null`. A false `| null` or a lost type counts, even when rare (#952).
 - `pg` sends a plain `$1`, so `date_trunc('day', $1)` with a `Date` fails and `SELECT $1` with a `boolean` returns text (#902, #903).
 - A check of values: try `string | undefined` like `string | null`, each member of a union, and a variable typed `null` (#902, #903).
 - Code that finds `$1` or `:name` in SQL must know nested comments and strings such as `E'it\'s'` and `'HH24:MI'` (#858, #902, #928).
 - New conformance case: run `corpus:verify`, and fill array columns (#906).
 - Lost options: null elements, JSON fields, `transform`, `nullAsOptional`, `nullAsUndefined`, `inferLiterals` and `overrides`.
-- Rule tests load a plugin's `dist`, so rebuild it (#932). To try a query: `docker compose up -d --wait postgres pg17` in `base/`: port 55432, and 55417 with `pg_jsonschema` (#907).
+- Rule tests load a plugin's `dist`, so rebuild it (#932). To try a query: port 55432, or 55417 (`pg17`) with `pg_jsonschema` (#907).
