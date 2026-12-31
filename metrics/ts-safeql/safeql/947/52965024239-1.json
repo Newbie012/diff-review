@@ -1,0 +1,35 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 947,
+  "title": "refactor(plugin-utils): move the loading of plugin packages to its own file",
+  "sha": "9591ffe55e4702ea4bbbdda62d8d4b9a5ac7cf4b",
+  "engine": "71fa1ee313d25b510925be298187b725901fc3d6",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "diff-review[bot]",
+  "startedAt": "2026-12-31T12:31:20Z",
+  "finishedAt": "2026-12-31T12:33:16.576Z",
+  "openedAt": "2026-12-31T12:30:53Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 5,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 44,
+    "turns": 10,
+    "cost": 0.4528803,
+    "inputTokens": 270583,
+    "outputTokens": 2911,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
