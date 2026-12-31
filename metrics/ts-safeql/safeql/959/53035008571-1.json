@@ -1,0 +1,50 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 959,
+  "title": "feat(playground): run a stranger's check in a locked process, and say when a schema breaks the database",
+  "sha": "4a6a3bb06f4bd3ae8688286db749ed82683dd0b3",
+  "engine": "71fa1ee313d25b510925be298187b725901fc3d6",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-31T20:40:54Z",
+  "finishedAt": "2026-12-31T20:48:05.776Z",
+  "openedAt": "2026-12-31T19:59:55Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 4,
+  "findings": [
+    {
+      "number": 7,
+      "severity": "nitpick",
+      "title": "No test notices when only one process is kept ready",
+      "path": "apps/playground/src/api/check-runner.ts",
+      "line": 99,
+      "body": "This line starts the second and third process. Without it, the runner keeps a single one, so one endless check holds up everyone else, and all tests still pass. The old test with three endless checks at once was replaced by one with `processes: 1`; a test that waits until a default runner has started three processes would guard it.",
+      "proof": "```sh\n# without `this.startProcess()` in the \"message\" handler\npnpm vitest run test/check-runner.spec.ts\n# Tests  20 passed (20)\n```",
+      "rule": "",
+      "commentId": 5112640029
+    }
+  ],
+  "resolved": [
+    5,
+    6
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 333,
+    "turns": 6,
+    "cost": 1.9263532000000003,
+    "inputTokens": 2433035,
+    "outputTokens": 25884,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
