@@ -1,0 +1,35 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 945,
+  "title": "fix(plugin-typeorm): check the conditions in Brackets",
+  "sha": "a3e49b0269d0d3d2069fd8d80cd30055b33f410a",
+  "engine": "71fa1ee313d25b510925be298187b725901fc3d6",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-31T13:25:03Z",
+  "finishedAt": "2026-12-31T13:27:19.893Z",
+  "openedAt": "2026-12-31T12:30:23Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 5,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 61,
+    "turns": 5,
+    "cost": 2.40313,
+    "inputTokens": 3222362,
+    "outputTokens": 29521,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
