@@ -1,0 +1,50 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 951,
+  "title": "feat(playground): run a SafeQL check in the browser",
+  "sha": "7156379b0d215a54959202da326475f5268d048b",
+  "engine": "71fa1ee313d25b510925be298187b725901fc3d6",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-31T16:01:37Z",
+  "finishedAt": "2026-12-31T16:05:06.317Z",
+  "openedAt": "2026-12-31T13:32:54Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 3,
+      "severity": "moderate",
+      "title": "Turning the rule off in a comment makes the check throw",
+      "path": "apps/playground/src/checker/linter.ts",
+      "line": 95,
+      "body": "With `/* eslint @ts-safeql/check-sql: \"off\" */` in the code, the first run obeys the comment and asks the database nothing. The run that collects the types ignores the comment, finds no answers and throws, where the commit before this push returned an empty result. The first run should ignore these comments too, and only the run that gives `messages` should follow them.",
+      "proof": "```ts\nit(\"should check code that turns the rule off\", async () => {\n  const checker = new PlaygroundChecker();\n  const off = '/* eslint @ts-safeql/check-sql: \"off\" */ sql<{ id: string }>`SELECT id FROM person`;';\n\n  const result = await checker.check({ schema, code: off }); // throws: Cannot read properties of undefined (reading 'kind')\n\n  expect(result).toMatchObject({ kind: \"checked\", messages: [] });\n});\n```",
+      "rule": "",
+      "commentId": 5110684581
+    }
+  ],
+  "resolved": [
+    1,
+    2
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 121,
+    "turns": 8,
+    "cost": 2.7225642,
+    "inputTokens": 1728121,
+    "outputTokens": 24314,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
