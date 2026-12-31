@@ -1,0 +1,47 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 962,
+  "title": "feat(playground): show how to use the API, and serve its guide at /llms.txt",
+  "sha": "13a9c9b319e8fc33726672202ca112cb8ba56aa9",
+  "engine": "71fa1ee313d25b510925be298187b725901fc3d6",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "diff-review[bot]",
+  "startedAt": "2026-12-31T21:45:13Z",
+  "finishedAt": "2026-12-31T21:55:45.104Z",
+  "openedAt": "2026-12-31T21:44:55Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 4,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "nitpick",
+      "title": "No test notices when the deployed page loses the API button",
+      "path": "apps/playground/package.json",
+      "line": 10,
+      "body": "The button only shows because of `--mode vercel` in this script, but the drawer tests set the mode themselves. Without the flag, the deployed page has no button and `?api` does nothing, yet the tests pass; they also pass when the drawer's guide link points to `/nowhere`. Build the page with this script's mode in the Vercel build tests and look for the button's code, and compare the link's address with `/llms.txt`.",
+      "proof": "```sh\nsed -i 's/ --mode vercel//' package.json\nsed -i 's#href=\"/llms.txt\"#href=\"/nowhere\"#' index.html\npnpm vitest run test/api-drawer.spec.ts            # Tests  7 passed (7)\npnpm vitest run test/endpoint.spec.ts -t \"Vercel build\"  # Tests  3 passed | 18 skipped (21)\n```",
+      "rule": "",
+      "commentId": 5113041536
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 538,
+    "turns": 20,
+    "cost": 0.9092353,
+    "inputTokens": 644291,
+    "outputTokens": 9741,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
