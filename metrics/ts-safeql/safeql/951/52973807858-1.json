@@ -1,0 +1,25 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 951,
+  "title": "feat(playground): try SafeQL in the browser",
+  "sha": "ae2f797b07ed459b14ac57fd584e85dd2586a739",
+  "engine": "71fa1ee313d25b510925be298187b725901fc3d6",
+  "mode": "rejected",
+  "status": "rejected",
+  "trigger": "review",
+  "startedBy": "diff-review[bot]",
+  "startedAt": "2026-12-31T13:33:39Z",
+  "finishedAt": "2026-12-31T13:34:10.471Z",
+  "openedAt": "2026-12-31T13:32:54Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 1,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": null
+}
