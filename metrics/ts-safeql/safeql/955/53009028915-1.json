@@ -1,0 +1,35 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 955,
+  "title": "feat(playground): add examples, fixes and marks in the editors",
+  "sha": "d2a7773c36ffb626c1d0c521be631cf7689a6865",
+  "engine": "71fa1ee313d25b510925be298187b725901fc3d6",
+  "mode": "learn",
+  "status": "done",
+  "trigger": "learn",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-31T17:32:23Z",
+  "finishedAt": "2026-12-31T17:34:45.314Z",
+  "openedAt": "2026-12-31T17:10:46Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": null,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 2,
+    "declined": 0,
+    "missed": 2
+  },
+  "usage": {
+    "seconds": 75,
+    "turns": 5,
+    "cost": 1.9395390000000003,
+    "inputTokens": 1797307,
+    "outputTokens": 28007,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
