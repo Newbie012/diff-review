@@ -1,0 +1,49 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 952,
+  "title": "fix(engine): type a JSON key that the schema forbids as null instead of any",
+  "sha": "8406d28c5b51752e0a58360bc73ec7e98d073d54",
+  "engine": "71fa1ee313d25b510925be298187b725901fc3d6",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-31T15:42:55Z",
+  "finishedAt": "2026-12-31T15:45:52.073Z",
+  "openedAt": "2026-12-31T15:35:13Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 2,
+      "severity": "moderate",
+      "title": "A jsonb override is lost after a forbidden key",
+      "path": "packages/engine/src/core/json.ts",
+      "line": 884,
+      "body": "With `overrides.types: { jsonb: \"string\" }`, for a driver that returns `jsonb` as text, `coalesce(detail -> 'colour', to_jsonb(1))` is now typed `number`. The value is the text `\"1\"`, and both `main` and the previous push give `string`. The empty union has no member to hold the `jsonb` source, so `isJsonStored` no longer sees that the value comes from a column; keep that source on the missing value.",
+      "proof": "```sql\n--# options {\"overrides\":{\"types\":{\"jsonb\":\"string\"}}}\n\n--# then the override wins in a coalesce with a forbidden key\nSELECT coalesce(detail -> 'colour', to_jsonb(1)) AS value FROM item\n--> { value: string }  -- { value: number }\n```",
+      "rule": "",
+      "commentId": 5110540476
+    }
+  ],
+  "resolved": [
+    1
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 87,
+    "turns": 7,
+    "cost": 2.3190199000000002,
+    "inputTokens": 2097685,
+    "outputTokens": 25799,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
