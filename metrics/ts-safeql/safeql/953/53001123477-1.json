@@ -1,0 +1,35 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 953,
+  "title": "feat(playground): add examples that give the same errors as in Node.js",
+  "sha": "351ece4dcb471455d5e4b41866733d35e9fd8f2b",
+  "engine": "71fa1ee313d25b510925be298187b725901fc3d6",
+  "mode": "learn",
+  "status": "done",
+  "trigger": "learn",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-31T16:38:27Z",
+  "finishedAt": "2026-12-31T16:40:20.605Z",
+  "openedAt": "2026-12-31T16:29:54Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": null,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 1,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 51,
+    "turns": 4,
+    "cost": 1.3108333,
+    "inputTokens": 1067694,
+    "outputTokens": 16371,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
