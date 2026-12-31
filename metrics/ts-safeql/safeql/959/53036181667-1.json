@@ -1,0 +1,37 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 959,
+  "title": "feat(playground): run a stranger's check in a locked process, and say when a schema breaks the database",
+  "sha": "e6b40fdf6409a10ddb6a6259a68d11c735f7dde6",
+  "engine": "71fa1ee313d25b510925be298187b725901fc3d6",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-31T20:50:02Z",
+  "finishedAt": "2026-12-31T20:53:47.653Z",
+  "openedAt": "2026-12-31T19:59:55Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 5,
+  "findings": [],
+  "resolved": [
+    7
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 139,
+    "turns": 4,
+    "cost": 2.0759670000000003,
+    "inputTokens": 2852317,
+    "outputTokens": 27335,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
