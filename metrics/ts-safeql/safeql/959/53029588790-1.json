@@ -1,0 +1,69 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 959,
+  "title": "feat(playground): run each check from a stranger in a locked process",
+  "sha": "e041935aad65c7822042773effc8a9bb480535d4",
+  "engine": "71fa1ee313d25b510925be298187b725901fc3d6",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "diff-review[bot]",
+  "startedAt": "2026-12-31T20:00:19Z",
+  "finishedAt": "2026-12-31T20:06:02.484Z",
+  "openedAt": "2026-12-31T19:59:55Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "moderate",
+      "title": "A schema can use far more memory than the limits",
+      "path": "apps/playground/src/api/locked-process.ts",
+      "line": 4,
+      "body": "PGlite keeps its files in JavaScript buffers, which neither `--max-old-space-size` nor `--wasm-max-mem-pages` counts. A schema that fills a table or runs `COPY … TO '/tmp/x'` took the process to 1.8 GB within the 5 seconds, against about 630 MB for a small check, and three can run at once. A limit on the whole process from the operating system or the container would hold; otherwise the description and the comment here should say that files aren't limited.",
+      "proof": "```ts\nit(\"should keep a check under its memory limits\", async () => {\n  const schema = \"COPY (SELECT repeat('x', 1000000) FROM generate_series(1, 100000)) TO '/tmp/x';\";\n  // peakMemory: highest VmRSS in /proc/<pid>/status of the runner's processes, in MB\n  const peak = await peakMemory(() => runner.run({ schema, code: \"sql`SELECT 1`\" }));\n  expect(peak).toBeLessThan(1000); // 1793.796875\n});\n```",
+      "rule": "",
+      "commentId": 5112378159
+    },
+    {
+      "number": 2,
+      "severity": "moderate",
+      "title": "A busy check keeps running after the server is gone",
+      "path": "apps/playground/src/api/check-process.ts",
+      "line": 7,
+      "body": "An endless schema such as `DO 'BEGIN LOOP END LOOP; END';` blocks the event loop, so `disconnect` never arrives, and the 5-second timer is gone with the server. When the server crashes or is killed during such a check, the process stays at 100% CPU until someone stops it. The test for this only disconnects an idle process; a limit that doesn't need the event loop, such as a CPU time limit from the operating system, would end it.",
+      "proof": "```ts\n// server.mjs\nconst runner = new CheckRunner();\nawait setTimeout(5000);\nrunner.run({ schema: \"DO 'BEGIN LOOP END LOOP; END';\", code: \"sql`SELECT 1`\" });\nawait setTimeout(1500);\nprocess.kill(process.pid, \"SIGKILL\");\n\n// `ps` 12 seconds later:\n// PID  PPID  %CPU  ELAPSED  STAT\n//  13     1  98.1       18  Rl\n```",
+      "rule": "",
+      "commentId": 5112378166
+    },
+    {
+      "number": 3,
+      "severity": "moderate",
+      "title": "The test for too much memory fails on slower machines",
+      "path": "apps/playground/test/check-runner.spec.ts",
+      "line": 123,
+      "body": "This schema needs about 5.4 seconds to run out of memory on a 4-core Linux machine, so the 5-second limit stops it first. The test failed in all three runs, also when run alone, and can fail in CI the same way. A schema that reaches the limit much sooner would fix it.",
+      "proof": "```sh\npnpm vitest run test/check-runner.spec.ts -t \"uses too much memory\"\n# -   \"failure\": \"The check stopped before it was done.\",\n# +   \"failure\": \"The check took more than 5 seconds, so it was stopped.\",\n```",
+      "rule": "",
+      "commentId": 5112378173
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 266,
+    "turns": 16,
+    "cost": 0.822381,
+    "inputTokens": 479256,
+    "outputTokens": 10948,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
