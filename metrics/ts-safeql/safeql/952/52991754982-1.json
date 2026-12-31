@@ -1,0 +1,47 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 952,
+  "title": "fix(engine): type a JSON key that the schema forbids as null instead of any",
+  "sha": "d14fc0edf710df46ff8fffbab15bb5c7cfb82ecf",
+  "engine": "71fa1ee313d25b510925be298187b725901fc3d6",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "diff-review[bot]",
+  "startedAt": "2026-12-31T15:35:34Z",
+  "finishedAt": "2026-12-31T15:39:53.822Z",
+  "openedAt": "2026-12-31T15:35:13Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 4,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "nitpick",
+      "title": "Release note omits new errors on correctly spelled keys",
+      "path": ".changeset/forbidden-json-keys.md",
+      "line": 14,
+      "body": "The note only mentions misspelled keys. A correct key that some objects of a `oneOf` forbid also changes, from `any` to `number | null`, so `sql<{ amount: number }>` on `price -> 'amount'` passed before and is now an error. Add a closing sentence: \"A key that only some objects of a `oneOf` allow is now `| null`.\"",
+      "proof": "```sql\n--# then a key that only some of the objects forbid can be null\nSELECT price -> 'amount' AS amount FROM item\n--> { amount: number | null }  -- before this PR: { amount: any }\n```",
+      "rule": "",
+      "commentId": 5110495126
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 186,
+    "turns": 25,
+    "cost": 1.7066913000000001,
+    "inputTokens": 1301664,
+    "outputTokens": 17882,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
