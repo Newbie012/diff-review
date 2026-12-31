@@ -22,7 +22,6 @@
   },
   "workers_dev": true,
   "routes": [
-    { "pattern": "codenanny.eliya.app", "custom_domain": true },
     { "pattern": "diff-review.eliya.app", "custom_domain": true },
   ],
 }
