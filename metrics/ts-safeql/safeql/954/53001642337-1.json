@@ -1,0 +1,25 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 954,
+  "title": "feat(playground): add the page",
+  "sha": "5f282e89408690b8127f09894cc1498cc5b43a2c",
+  "engine": "71fa1ee313d25b510925be298187b725901fc3d6",
+  "mode": "rejected",
+  "status": "rejected",
+  "trigger": "review",
+  "startedBy": "diff-review[bot]",
+  "startedAt": "2026-12-31T16:42:00Z",
+  "finishedAt": "2026-12-31T16:42:16.393Z",
+  "openedAt": "2026-12-31T16:41:35Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 1,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": null
+}
