@@ -12,6 +12,10 @@ One rule per line, with the PR it comes from. The reviewer updates this file, an
 ## Worth checking
 
 - When code takes rights away or sets a limit for input from a stranger, try to undo it from inside that input, in each form: `SET SESSION AUTHORIZATION postgres` and `set_config` gave superuser rights back where `RESET` and `SET ROLE` didn't. Also give normal input to both modes. Taking the limit out and saying plainly what isn't contained is a full fix (ts-safeql/safeql#958).
+- When a PR promises a limit on memory, time or size, use it up in every way: memory outside the JavaScript heap, a long error as well as a long result, and a busy process whose server is killed. Then read the message that the person gets (ts-safeql/safeql#959).
+- When code blocks something by replacing functions of an API, look for a lower-level function that still works, such as `net._createServerHandle`. Report a text that promises a full block: saying that it is best effort is a full fix (ts-safeql/safeql#959).
+- After `close()` or `stop()`, call the object again while it still has something ready (ts-safeql/safeql#959).
+- When a test depends on speed or on what is ready at that moment, run it several times, alone and on a slow machine, with and without the fix: it can fail by chance, or pass without the fix. Both were fixed (ts-safeql/safeql#959).
 - When the promise is `null`, a test must compare the result itself: `find(x)?.type` gives `undefined` for both `null` and `undefined`, so it hides a wrong one. The same goes for `proof` (ts-safeql/safeql#938).
 - When a guide describes how a tool behaves, compare each sentence with the tool's code. When it gives a limit and a way past it, read them together for each kind of PR, such as one from a fork: it must be clear what to do once the limit is reached (ts-safeql/safeql#933).
 - When a change makes one check run in place of another, the release note and the description must say that the old one stops. "Now also runs" hides it. Try an input that only the old check reported, on both versions (ts-safeql/safeql#937).
@@ -26,7 +30,7 @@ One rule per line, with the PR it comes from. The reviewer updates this file, an
 - Code for a browser can work in a production build and fail in the dev server, for example on `process.env`. Run both (ts-safeql/safeql#951).
 - When several runs of a check share their answers, try each setting that only one of the runs obeys. When calls share state, start three at once with different input (ts-safeql/safeql#951).
 - When code puts its own marker or placeholder into a text and looks for it later, put the same marker in the user's text, also inside a quoted value, with a known and an unknown number: it must not crash or change the text. This is worth a finding even though it is rare: it was fixed with a random id (ts-safeql/safeql#949).
-- When a page waits for a worker or a server, let that fail to load, then go on using the page: the error must stay, and its text must not say `undefined`. This is worth a finding even though it is rare (ts-safeql/safeql#954).
+- When a page waits for a worker or a server, let that fail to load, then go on using the page: the error must stay, and its text must not say `undefined`. This is worth a finding even though it is rare (ts-safeql/safeql#954, ts-safeql/safeql#959).
 - Report a new page whose own logic, such as skipping to the latest text or ignoring an old reply, has no test, also when it is a first small version: the logic was moved out of the page and tested (ts-safeql/safeql#954).
 - When a page shows the same action in two places, such as a list and an editor, take each out in turn: a test of one doesn't guard the other. Also check that a mark or message goes away once the mistake is fixed (ts-safeql/safeql#955).
 - When code waits for a pause in typing and runs one check at a time, let a reply arrive during the pause: it must not show an old result or start the next check early (ts-safeql/safeql#954).
