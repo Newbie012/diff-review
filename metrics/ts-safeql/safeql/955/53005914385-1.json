@@ -1,0 +1,58 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 955,
+  "title": "feat(playground): add examples, fixes and marks in the editors",
+  "sha": "0bea9a6f688c420209fda588445e560baa31790a",
+  "engine": "71fa1ee313d25b510925be298187b725901fc3d6",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "diff-review[bot]",
+  "startedAt": "2026-12-31T17:11:08Z",
+  "finishedAt": "2026-12-31T17:18:01.573Z",
+  "openedAt": "2026-12-31T17:10:46Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "moderate",
+      "title": "A pasted line separator leaves the page on \"Checking…\"",
+      "path": "apps/playground/src/editor.ts",
+      "line": 64,
+      "body": "ESLint counts U+2028 and U+2029, which can come along with pasted text, as line breaks, and CodeMirror doesn't. With one in a comment above a wrong query, `doc.line(3)` throws in a 2-line document, so the status stays on \"Checking…\" and no problem is shown; `main` has no such lookup and lists the problem. With more lines below, the mark lands on the wrong line instead. Find the offset by splitting the text at the same line breaks as ESLint, and use that for the line buttons too.",
+      "proof": "```ts\nit(\"should show a problem after a line separator\", async () => {\n  await page.check({ schema, code: \"// a\\u2028b\\nsql`SELECT nope FROM person`;\" });\n  // still \"Checking…\" after 20 s\n  // RangeError: Invalid line number 3 in 2-line document\n\n  expect(page.problems).toHaveLength(1);\n});\n```",
+      "rule": "",
+      "commentId": 5111225277
+    },
+    {
+      "number": 2,
+      "severity": "moderate",
+      "title": "No test notices when the editor's \"Apply fix\" is gone",
+      "path": "apps/playground/src/main.ts",
+      "line": 116,
+      "body": "The description promises a fix from the problem in the editor, but the tests only click the button in the list. They also pass when the line buttons next to the types are removed, and when a schema's mark stays after the schema is fixed. Add a case for each: apply the fix from the mark, click a type's line button, and expect no marks after a broken schema is corrected.",
+      "proof": "```sh\n# main.ts, one change at a time:\n#   actions: [],\n#   types.map(({ type }) => createItem(type))\n#   if (schemaMarks.length) schemaEditor.showMarks(schemaMarks);\npnpm --filter @ts-safeql/playground test --run test/page.spec.ts test/editor.spec.ts\n# Tests  10 passed (10)   <- for each of the three\n```",
+      "rule": "CONTRIBUTING.md",
+      "commentId": 5111225284
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 303,
+    "turns": 19,
+    "cost": 1.0532838,
+    "inputTokens": 742036,
+    "outputTokens": 11947,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
