@@ -1,0 +1,37 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 956,
+  "title": "feat(playground): give the page SafeQL's look and a phone layout",
+  "sha": "46e7f54694ad671e9525920d000faddf35e91576",
+  "engine": "71fa1ee313d25b510925be298187b725901fc3d6",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-31T17:43:41Z",
+  "finishedAt": "2026-12-31T17:46:42.055Z",
+  "openedAt": "2026-12-31T17:35:23Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 5,
+  "findings": [],
+  "resolved": [
+    1
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 79,
+    "turns": 4,
+    "cost": 1.5906255,
+    "inputTokens": 1768140,
+    "outputTokens": 19550,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
