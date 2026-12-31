@@ -1,0 +1,58 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 951,
+  "title": "feat(playground): run a SafeQL check in the browser",
+  "sha": "f47e94bb39c3f92b19a7130367807741523bad27",
+  "engine": "71fa1ee313d25b510925be298187b725901fc3d6",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-31T13:45:12Z",
+  "finishedAt": "2026-12-31T13:50:40.230Z",
+  "openedAt": "2026-12-31T13:32:54Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "moderate",
+      "title": "Overlapping checks fail when the schema changes",
+      "path": "apps/playground/src/checker/checker.ts",
+      "line": 51,
+      "body": "When `check` is called with a new schema while another check still runs, this closes the database that the first one is reading, and the first call rejects with an internal error. With a third call, a valid schema is reported as wrong: `PGlite is closing`. Someone who types in the schema while a check runs would hit this; running the checks one after another inside `check` avoids it.",
+      "proof": "```ts\nit(\"should finish a check when the schema changes during it\", async () => {\n  const checker = new PlaygroundChecker();\n  const code = \"sql<{ id: number }>`SELECT id FROM person`;\";\n  await checker.check({ schema, code: \"\" });\n\n  const results = await Promise.allSettled([\n    checker.check({ schema, code }),\n    checker.check({ schema: schema.replace(\"id int\", \"id text\"), code }),\n    checker.check({ schema: schema.replace(\"id int\", \"id bool\"), code }),\n  ]);\n\n  expect(results[0].status).toBe(\"fulfilled\"); // \"rejected\": Cannot read properties of undefined (reading '_PostgresSendReadyForQueryIfNecessary')\n  expect(results[2]).toMatchObject({ value: { kind: \"checked\" } }); // { kind: \"schema-error\", message: \"PGlite is closing\" }\n});\n```",
+      "rule": "",
+      "commentId": 5109671335
+    },
+    {
+      "number": 2,
+      "severity": "moderate",
+      "title": "A schema that empties `search_path` makes every check throw",
+      "path": "apps/playground/src/checker/checker.ts",
+      "line": 59,
+      "body": "The schema runs in the same session as the checks, so its settings stay on. `pg_dump` writes `SELECT pg_catalog.set_config('search_path', '', false);` at the top, and after that `check` rejects instead of returning a result, until the schema is edited. Running `RESET ALL` after the schema fixes this example.",
+      "proof": "```ts\nit(\"should check with a schema that empties search_path\", async () => {\n  const checker = new PlaygroundChecker();\n\n  const result = await checker.check({\n    schema: dedent`\n      SELECT pg_catalog.set_config('search_path', '', false);\n      CREATE TABLE public.person (id integer NOT NULL);\n    `,\n    code: \"sql<{ id: number }>`SELECT id FROM person`;\",\n  }); // throws: invalid value for parameter \"search_path\": \"pg_catalog, \"\n\n  expect(result).toMatchObject({ kind: \"checked\", messages: [] });\n});\n```",
+      "rule": "",
+      "commentId": 5109671345
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 249,
+    "turns": 22,
+    "cost": 1.427265,
+    "inputTokens": 1157314,
+    "outputTokens": 17707,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
