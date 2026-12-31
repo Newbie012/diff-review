@@ -1,0 +1,60 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 959,
+  "title": "feat(playground): run each check from a stranger in a locked process",
+  "sha": "d6238b013c92a4580f4a36989f48943bb5c56374",
+  "engine": "71fa1ee313d25b510925be298187b725901fc3d6",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-31T20:24:15Z",
+  "finishedAt": "2026-12-31T20:28:48.125Z",
+  "openedAt": "2026-12-31T19:59:55Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 4,
+  "findings": [
+    {
+      "number": 5,
+      "severity": "nitpick",
+      "title": "The test for a closed runner can pass without the fix",
+      "path": "apps/playground/test/check-runner.spec.ts",
+      "line": 171,
+      "body": "The bug only shows when a process is ready at the moment of `close()`, and two finished checks don't guarantee that. Without `this.ready = []`, the test passed in 2 of 4 runs. With a 3-second wait before `close()`, it failed in both runs without the fix and passed with it.",
+      "proof": "```sh\n# without `this.ready = []` in close()\npnpm vitest run test/check-runner.spec.ts -t \"after it is closed\"\n# Tests  1 passed | 17 skipped (18)\n```",
+      "rule": "",
+      "commentId": 5112519684
+    },
+    {
+      "number": 6,
+      "severity": "nitpick",
+      "title": "The title doesn't mention the fix on the page",
+      "path": "apps/playground/src/checker/checker.ts",
+      "line": 89,
+      "body": "This line also changes what everyone sees on the page when a schema breaks the database, but the title only names the locked process. After the squash, the title no longer shows that fix. Name it in the title, or move it to its own PR.",
+      "proof": "",
+      "rule": ".agents/skills/create-pr/SKILL.md",
+      "commentId": 5112519707
+    }
+  ],
+  "resolved": [
+    4
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 194,
+    "turns": 7,
+    "cost": 1.6606490000000005,
+    "inputTokens": 1901464,
+    "outputTokens": 22160,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
