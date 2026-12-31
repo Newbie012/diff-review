@@ -1,0 +1,47 @@
+{
+  "repository": "Newbie012/diff-review",
+  "number": 24,
+  "title": "chore: remove the old address",
+  "sha": "abcdef0783dc8dee81591ff7a22ed540801dd0fa",
+  "engine": "71fa1ee313d25b510925be298187b725901fc3d6",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-31T08:03:11Z",
+  "finishedAt": "2026-12-31T08:05:00.087Z",
+  "openedAt": "2026-12-31T08:02:34Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 4,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "nitpick",
+      "title": "Two saved findings now contradict themselves",
+      "path": "metrics/ts-safeql/pr-reviewer/48/52170551757-1.json",
+      "line": 35,
+      "body": "Both findings compare the old name with the new one, so with one name they say nothing. This one now says that a comment starting with `<!-- diff-review ` isn't found, and to fix that by changing it to `<!-- diff-review `; line 46 says the dashboard shows `@diff-review` where GitHub has `@diff-review`. Write \"the old name\" in those two places, such as \"starts with the app's old name\".",
+      "proof": "",
+      "rule": "",
+      "commentId": 5107284926
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 39,
+    "turns": 8,
+    "cost": 0.508799,
+    "inputTokens": 202117,
+    "outputTokens": 2646,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
