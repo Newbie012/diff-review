@@ -1,0 +1,47 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 951,
+  "title": "feat(playground): run a SafeQL check in the browser",
+  "sha": "b7a6b86766e462e16ae71118b1415f6130f9ba26",
+  "engine": "71fa1ee313d25b510925be298187b725901fc3d6",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-31T16:14:17Z",
+  "finishedAt": "2026-12-31T16:19:03.605Z",
+  "openedAt": "2026-12-31T13:32:54Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 4,
+  "findings": [
+    {
+      "number": 4,
+      "severity": "nitpick",
+      "title": "Tests can time out on a busy machine",
+      "path": "apps/playground/vite.config.ts",
+      "line": 14,
+      "body": "This config doesn't use `vitest.shared.ts`, so the tests get the default limit of 5 seconds instead of the 30 that the other packages have. The test with three schemas takes 4.7 seconds on an idle machine with 4 cores, and three tests timed out while a build ran next to them. Merging the shared config, as `packages/plugins/pglite/vitest.config.ts` does, fixes it.",
+      "proof": "```sh\npnpm --filter @ts-safeql/playground test --run # while a type check, a second test run and a browser build run too\n# × should give the type of each query, whether or not it has an annotation 5093ms\n# × should check with the new schema after it changes 5742ms\n# × should finish each check when the schema changes during it 5040ms\n```",
+      "rule": "",
+      "commentId": 5110806595
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 190,
+    "turns": 6,
+    "cost": 3.2528072000000003,
+    "inputTokens": 2861990,
+    "outputTokens": 31092,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
