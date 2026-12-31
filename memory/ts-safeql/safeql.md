@@ -31,7 +31,7 @@ One rule per line, with its PR.
 - A system view's column keeps `| null` unless its definition proves it non-null (#910).
 - An error in a plugin's `resolveQuery` is shown on its call, and in another hook stops ESLint (#911).
 - A JSON key that the schema forbids is `null`, also with an override of `jsonb` (#952).
-- Playground: a tag in parentheses is too rare, a shared link needs no size limit (#951), and nobody pastes thousands of problems (#955).
+- Playground, too rare: a tag in parentheses (#951), thousands of pasted problems (#955), and a click while 5 MB is being copied (#957).
 
 ## Worth checking
 
