@@ -1,0 +1,58 @@
+{
+  "repository": "Newbie012/review-engine",
+  "number": 39,
+  "title": "feat: suggest guests who contributed before",
+  "sha": "af814465966ad0e714da65f91241244334fbcad5",
+  "engine": "51a3a3b1a3910979ebcc2ea68d648f7f69ee5015",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "diff-review[bot]",
+  "startedAt": "2026-12-31T00:17:53Z",
+  "finishedAt": "2026-12-31T00:21:05.383Z",
+  "openedAt": "2026-12-31T00:17:28Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 2,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "major",
+      "title": "People with an open PR don't come first",
+      "path": "engine/src/dashboard/components/guest-settings.tsx",
+      "line": 114,
+      "body": "`searchCandidates` sorts equal matches by name and keeps 50, so the order made here is lost: `amy` with 1 commit comes before `zoe` with an open PR. With 50 contributors before `zoe` in the alphabet, `zoe` isn't in the opened list at all, though they were before this PR. Let `searchCandidates` keep the given order for equal ranks, and sort by name in `PeopleRoles`, which uses it too.",
+      "proof": "```ts\nit(\"should suggest people with open PRs first, then those with the most commits\", async ({ driver }) => {\n  driver.addCommits({ person: driver.createPerson({ login: \"amy\" }), count: 1 });\n  driver.addCommits({ person: driver.createPerson({ login: \"bob\" }), count: 90 });\n  driver.createPull({ number: 1, author: driver.createPerson({ login: \"zoe\" }), isFork: true });\n  await driver.openPage({ person: driver.admin, path: \"/settings\" });\n  await driver.pressOnPage(\"Add a guest\");\n\n  expect(driver.listPageOptions()).toEqual([\n    expect.stringMatching(/^zoe/), // \"amy 1 commit\", \"bob 90 commits\", \"zoe 1 open PR\"\n    expect.stringMatching(/^bob/),\n    expect.stringMatching(/^amy/),\n  ]);\n});\n```",
+      "rule": "",
+      "commentId": 5104500109
+    },
+    {
+      "number": 2,
+      "severity": "nitpick",
+      "title": "No test notices a missing \"Loading…\" or limit of 100",
+      "path": "engine/src/dashboard/components/guest-settings.tsx",
+      "line": 44,
+      "body": "The tests still pass without `\"Loading…\"` here, and without `per_page: 100` in `find-guest-candidates.ts`, where GitHub then gives only 30 people. The field for people has a test with `blockCandidates()` that can be copied for the first. For the second, the fake has to respect `per_page`.",
+      "proof": "```sh\n# with `isLoading ? \"Loading…\" : null` replaced by `null`\nvitest --run --project dashboard test/dashboard/guests.spec.ts test/dashboard/settings.spec.ts\n# Tests  44 passed (44)\n\n# without `per_page: 100`\nvitest --run --project server test/server/guest-settings.spec.ts\n# Tests  23 passed (23)\n```",
+      "rule": "",
+      "commentId": 5104500112
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 103,
+    "turns": 16,
+    "cost": 0.8548843,
+    "inputTokens": 454963,
+    "outputTokens": 7250,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
