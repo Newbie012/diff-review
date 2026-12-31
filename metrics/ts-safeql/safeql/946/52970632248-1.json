@@ -1,0 +1,35 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 946,
+  "title": "refactor(eslint-plugin): take the worker and node:crypto out of the rule and engine",
+  "sha": "18d3348274463572fb5edf5aa7ef6d614254e24d",
+  "engine": "71fa1ee313d25b510925be298187b725901fc3d6",
+  "mode": "learn",
+  "status": "done",
+  "trigger": "learn",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-31T13:11:05Z",
+  "finishedAt": "2026-12-31T13:12:28.470Z",
+  "openedAt": "2026-12-31T12:30:47Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": null,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 1,
+    "declined": 0,
+    "missed": 1
+  },
+  "usage": {
+    "seconds": 18,
+    "turns": 3,
+    "cost": 1.4016307999999997,
+    "inputTokens": 1179219,
+    "outputTokens": 11341,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
