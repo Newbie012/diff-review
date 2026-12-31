@@ -1,0 +1,35 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 960,
+  "title": "feat(playground): block requests to other sites and serve the page's own fonts",
+  "sha": "bda19b504350a2a6dd12c080607f880298c1b966",
+  "engine": "71fa1ee313d25b510925be298187b725901fc3d6",
+  "mode": "learn",
+  "status": "done",
+  "trigger": "learn",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-31T21:12:54Z",
+  "finishedAt": "2026-12-31T21:14:52.834Z",
+  "openedAt": "2026-12-31T21:03:08Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": null,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 1,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 28,
+    "turns": 3,
+    "cost": 1.1907967000000002,
+    "inputTokens": 982101,
+    "outputTokens": 16472,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
