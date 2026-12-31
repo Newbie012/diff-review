@@ -1,0 +1,35 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 962,
+  "title": "feat(playground): show how to use the API, and serve its guide at /llms.txt",
+  "sha": "5139d98e64d44e3c2abc82966c4a2b7b88ca15d6",
+  "engine": "71fa1ee313d25b510925be298187b725901fc3d6",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-31T22:02:35Z",
+  "finishedAt": "2026-12-31T22:04:57.456Z",
+  "openedAt": "2026-12-31T21:44:55Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 5,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 53,
+    "turns": 5,
+    "cost": 1.5790263,
+    "inputTokens": 1851860,
+    "outputTokens": 17785,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
