@@ -1,0 +1,47 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 953,
+  "title": "feat(playground): add examples that give the same errors as in Node.js",
+  "sha": "6187692e09dbe69ed301fafcfea0bef47e5a953c",
+  "engine": "71fa1ee313d25b510925be298187b725901fc3d6",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "diff-review[bot]",
+  "startedAt": "2026-12-31T16:30:18Z",
+  "finishedAt": "2026-12-31T16:33:26.987Z",
+  "openedAt": "2026-12-31T16:29:54Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 4,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "nitpick",
+      "title": "Playground tests ignore the documented database setting",
+      "path": "apps/playground/vite.config.ts",
+      "line": 33,
+      "body": "`AGENTS.md` says that test suites connect through `SAFEQL_TEST_DATABASE_URL` and default to port 55432, but this line always replaces it with port 55419, a server that `AGENTS.md` doesn't list. Someone who starts only the documented server gets `ECONNREFUSED`, also with the variable set. Name the exception and the `pg19` server in `AGENTS.md`, and start `pg19` in `.github/prepare-review/action.yml`, which starts only `postgres`.",
+      "proof": "```sh\nSAFEQL_TEST_DATABASE_URL=postgres://postgres:postgres@localhost:55432/postgres pnpm --filter @ts-safeql/playground test --run\n# process.env.SAFEQL_TEST_DATABASE_URL in a test: postgres://postgres:postgres@localhost:55419/postgres\n# with only the server on 55432 running: Error: connect ECONNREFUSED 127.0.0.1:55419\n```",
+      "rule": "AGENTS.md",
+      "commentId": 5110902430
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 110,
+    "turns": 13,
+    "cost": 0.8288563,
+    "inputTokens": 441301,
+    "outputTokens": 7382,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
