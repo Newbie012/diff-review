@@ -1,0 +1,35 @@
+{
+  "repository": "Newbie012/diff-review",
+  "number": 23,
+  "title": "chore: update the engine, to suggest guests",
+  "sha": "4c3b6c78bc29f940971ed5248a4cd0ead2b6931f",
+  "engine": "51a3a3b1a3910979ebcc2ea68d648f7f69ee5015",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "diff-review[bot]",
+  "startedAt": "2026-12-31T00:29:11Z",
+  "finishedAt": "2026-12-31T00:31:17.395Z",
+  "openedAt": "2026-12-31T00:28:48Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 5,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 60,
+    "turns": 9,
+    "cost": 0.40566019999999997,
+    "inputTokens": 254822,
+    "outputTokens": 2751,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
