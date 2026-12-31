@@ -1,0 +1,47 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 957,
+  "title": "feat(playground): share what you wrote with a link",
+  "sha": "c46bd0f37cc4c4235399d535cff1d82da6cca1d8",
+  "engine": "71fa1ee313d25b510925be298187b725901fc3d6",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2026-12-31T17:55:37Z",
+  "finishedAt": "2026-12-31T18:00:35.166Z",
+  "openedAt": "2026-12-31T17:51:28Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 4,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "nitpick",
+      "title": "\"Copied\" disappears too early after a second click",
+      "path": "apps/playground/src/main.ts",
+      "line": 81,
+      "body": "Each click starts its own timer, and the first one still runs after a second click. Click again after 1.5 seconds, and \"Copied\" or \"Copy it from the address bar\" is gone half a second later instead of two. Keep the timer's id and call `clearTimeout` on it before starting a new one; no test covers the reset either, as all page tests pass without this line.",
+      "proof": "```ts\nit(\"should show the full message after a second click\", async () => {\n  page.click(\"Copy link\");\n  await new Promise((resolve) => setTimeout(resolve, 1500));\n  page.click(\"Copied\");\n  await new Promise((resolve) => setTimeout(resolve, 1000));\n  expect(page.shareLabel).toBe(\"Copied\"); // \"Copy link\"\n});\n```",
+      "rule": "",
+      "commentId": 5111528792
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 206,
+    "turns": 17,
+    "cost": 0.8570038,
+    "inputTokens": 516064,
+    "outputTokens": 10193,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
