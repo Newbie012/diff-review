@@ -32,12 +32,12 @@ One rule per line, with its PR.
 - An error in a plugin's `resolveQuery` is shown on its call, and in another hook stops ESLint (#911).
 - A JSON key that the schema forbids is `null`, also with an override of `jsonb` (#952).
 - Playground, too rare: a tag in parentheses (#951) and thousands of pasted problems (#955).
-- Playground: the schema runs as a superuser, also with `isRestricted`, as PGlite always logs in as one (#958). The network of its locked process is blocked only as best effort (#959).
+- Playground: it is only a page in the browser. Its check API, locked process, `isRestricted` mode and `build:vercel` script were removed on purpose (#965).
 
 ## Worth checking
 
-- Playground's locked process: try `pg_read_file`, an endless query with the server killed, a big table or `COPY` to a file (no V8 limit counts PGlite's files), and a replaced `pg_get_viewdef` that raises a long error (#958, #959).
 - PGlite gives no error for a statement that breaks it, such as endless recursion: the next one gets no rows (#959).
+- Playground: its security header is only in `vercel.json`, which a prebuilt `.vercel/output` needs again in its own `config.json` (#965).
 - Playground: `check()` must not throw. Try a schema with `BEGIN;` or an empty `search_path`, overlapping checks, and a comment that turns the rule off or sets another tag (#951).
 - Playground marks: only ESLint counts U+2028 as a line break. A wrong ESLint comment is `fatal` with columns from 1, a parser error from 0. `severity` 1 is a warning (#955).
 - Try a nullable column without `strictNullChecks` (#867, #901).
