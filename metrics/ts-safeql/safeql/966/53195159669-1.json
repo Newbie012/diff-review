@@ -1,0 +1,25 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 966,
+  "title": "feat(playground): rebuild the playground on the new in-browser architecture",
+  "sha": "165460aa2ecd2b392fea7f7bf10cea4de0c41b18",
+  "engine": "71fa1ee313d25b510925be298187b725901fc3d6",
+  "mode": "rejected",
+  "status": "rejected",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2027-01-01T20:28:47Z",
+  "finishedAt": "2027-01-01T20:28:57.376Z",
+  "openedAt": "2027-01-01T19:28:02Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 1,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": null
+}
