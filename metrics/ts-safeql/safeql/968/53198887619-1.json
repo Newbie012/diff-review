@@ -1,0 +1,35 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 968,
+  "title": "feat(playground): check TypeORM queries and the query builder",
+  "sha": "3c6a9c643e7c3cfb3aebe390f4aad51d0c19fe05",
+  "engine": "71fa1ee313d25b510925be298187b725901fc3d6",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2027-01-01T21:00:20Z",
+  "finishedAt": "2027-01-01T21:02:43.646Z",
+  "openedAt": "2027-01-01T20:02:40Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 2,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 82,
+    "turns": 6,
+    "cost": 1.8080732,
+    "inputTokens": 1472196,
+    "outputTokens": 19481,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
