@@ -38,8 +38,11 @@ One rule per line, with its PR.
 
 - PGlite gives no error for a statement that breaks it, such as endless recursion: the next one gets no rows (#959).
 - Playground: its security header is only in `vercel.json`, which a prebuilt `.vercel/output` needs again in its own `config.json` (#965).
-- Playground: `check()` must not throw. Try a schema with `BEGIN;` or an empty `search_path`, overlapping checks, and a comment that turns the rule off or sets another tag (#951).
-- Playground marks: only ESLint counts U+2028 as a line break. A wrong ESLint comment is `fatal` with columns from 1, a parser error from 0. `severity` 1 is a warning (#955).
+- Playground: `check()` must not throw. Try a schema with `BEGIN;` or an empty `search_path`, and overlapping checks (#951, #966).
+- Playground marks: only ESLint counts U+2028 as a line break. A parser error counts columns from 0 (#955, #966).
+- Playground suggestions: try `public.person`, `"my team"`, a subquery, a `WITH` name, and a backtick typed over a selection (#966).
+- Playground: an annotation or a new schema must not check the whole file again (#966).
+- `vite.config.ts`: paths compared with Vite's ids need `normalizePath` on Windows (#966).
 - Try a nullable column without `strictNullChecks` (#867, #901).
 - `overrides.types`: try a plain type, `jsonb`, an array, an enum and a domain, for values and results, and what an override forbids (#895, #896).
 - A new default of an override's `parameter`: try `string` to `string[][]` on `text[]` (#896).
