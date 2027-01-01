@@ -11,6 +11,7 @@ One rule per line, with the PR it comes from. The reviewer updates this file, an
 
 ## Worth checking
 
+- When a PR removes a feature, look for what only that feature used: styles, scripts, and options that only a deleted caller turned on. Also read what each deleted file did for the parts that stay, such as a build config that wrote a file the deployment needs, and run every script that is left. Both were fixed (ts-safeql/safeql#965).
 - When a page or guide shows a command next to its answer, paste it into an empty folder, without making files for it first: it must give that answer. A command that reads files whose content is never shown is worth a finding: another reviewer reported it and it was fixed (ts-safeql/safeql#962).
 - When a feature depends on a build flag or mode, take the flag out of the script: tests that set the mode themselves still pass. This is worth a nitpick: it was fixed with a test that runs the real build script (ts-safeql/safeql#962).
 - When a test runs a build, check that every file it reads comes from that build, not from an earlier one or another folder. Let the script skip a step: the test must fail. This is worth a nitpick: another reviewer reported it and it was fixed (ts-safeql/safeql#962).
