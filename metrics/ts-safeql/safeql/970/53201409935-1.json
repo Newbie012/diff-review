@@ -1,0 +1,50 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 970,
+  "title": "fix(playground): cap how much a shared link can decompress",
+  "sha": "d570946bcbdbb9954667d49a10c6da40d26b5d99",
+  "engine": "71fa1ee313d25b510925be298187b725901fc3d6",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2027-01-01T21:20:49Z",
+  "finishedAt": "2027-01-01T21:22:59.572Z",
+  "openedAt": "2027-01-01T20:20:15Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 5,
+      "severity": "moderate",
+      "title": "The huge link test passes without the cap",
+      "path": "apps/playground/test/share-link.spec.ts",
+      "line": 52,
+      "body": "The crafted link now holds only the letter \"a\" 8 million times, which isn't JSON. `readShareLink` gives `null` for that anyway, so the test passes with the cap on reading removed. Put real files in it: `craftLink(JSON.stringify({ schema: \"a\".repeat(8 * 1024 * 1024), code: \"\" }))` fails without the cap and passes with it.",
+      "proof": "```sh\n# remove the cap: runThrough(bytes, new DecompressionStream(\"deflate-raw\"))\nnpx vitest run test/share-link.spec.ts # Tests  5 passed (5)\n```",
+      "rule": "CONTRIBUTING.md",
+      "commentId": 5118969079
+    }
+  ],
+  "resolved": [
+    1,
+    3
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 50,
+    "turns": 4,
+    "cost": 1.1061305,
+    "inputTokens": 1061012,
+    "outputTokens": 13663,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
