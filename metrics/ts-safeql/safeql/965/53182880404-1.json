@@ -1,0 +1,50 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 965,
+  "title": "chore(playground): remove the deferred check API",
+  "sha": "6fb935cf6b23ea5e99efa5547b85453b4f9efa72",
+  "engine": "71fa1ee313d25b510925be298187b725901fc3d6",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2027-01-01T18:46:55Z",
+  "finishedAt": "2027-01-01T18:49:54.926Z",
+  "openedAt": "2027-01-01T17:24:40Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 4,
+  "findings": [
+    {
+      "number": 3,
+      "severity": "nitpick",
+      "title": "The rule is taken apart and rebuilt for nothing",
+      "path": "apps/playground/src/checker/linter.ts",
+      "line": 93,
+      "body": "Only the restricted mode replaced `schema`. Now `meta.schema` is taken out and put back unchanged, so the code looks as if it alters the rule. Use `const rule = createCheckSqlRule(…)` and `\"check-sql\": rule`; the type check and the checker tests pass with that.",
+      "proof": "",
+      "rule": ".agents/docs/coding-guidelines.md",
+      "commentId": 5118317545
+    }
+  ],
+  "resolved": [
+    1,
+    2
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 104,
+    "turns": 7,
+    "cost": 2.1627567000000005,
+    "inputTokens": 1043211,
+    "outputTokens": 8629,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
