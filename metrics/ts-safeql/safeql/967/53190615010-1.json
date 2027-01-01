@@ -1,0 +1,35 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 967,
+  "title": "feat(playground): check queries from Kysely, Slonik and Postgres.js",
+  "sha": "82e8830f85a530a9c35a15719abac5ef9eca0bbb",
+  "engine": "71fa1ee313d25b510925be298187b725901fc3d6",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2027-01-01T19:51:18Z",
+  "finishedAt": "2027-01-01T19:58:15.283Z",
+  "openedAt": "2027-01-01T19:37:10Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 340,
+    "turns": 17,
+    "cost": 0.9516770999999999,
+    "inputTokens": 694134,
+    "outputTokens": 6242,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
