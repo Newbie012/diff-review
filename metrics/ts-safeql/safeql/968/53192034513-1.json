@@ -1,0 +1,80 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 968,
+  "title": "feat(playground): check TypeORM queries and the query builder",
+  "sha": "e3045c797844649323a5cb57d0803e778095e3e8",
+  "engine": "71fa1ee313d25b510925be298187b725901fc3d6",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "diff-review[bot]",
+  "startedAt": "2027-01-01T20:02:59Z",
+  "finishedAt": "2027-01-01T20:08:35.282Z",
+  "openedAt": "2027-01-01T20:02:40Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 2,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "major",
+      "title": "Importing `reflect-metadata` stops all query builder checks",
+      "path": "apps/playground/src/platform/project-files.ts",
+      "line": 9,
+      "body": "TypeORM setups commonly start with `import \"reflect-metadata\";`. In the playground that line makes every query builder call report `The playground can't run code that imports \"reflect-metadata\"`, while the plugin in Node.js checks the same code. TypeORM's browser build already loads it, so an entry such as `\"reflect-metadata\": {}` in `packages` is enough.",
+      "proof": "```ts\nit(\"should check code that imports reflect-metadata\", async () => {\n  const schema = \"CREATE TABLE team (id int PRIMARY KEY);\";\n  const code = [\n    'import \"reflect-metadata\";',\n    'import { Column, DataSource, Entity, PrimaryColumn } from \"typeorm\";',\n    \"@Entity() export class Team { @PrimaryColumn() id!: number; @Column() nope!: string; }\",\n    'export const dataSource = new DataSource({ type: \"postgres\", entities: [Team] });',\n    'const rows = await dataSource.createQueryBuilder(Team, \"t\").getOne();',\n  ].join(\"\\n\");\n\n  const result = await new PlaygroundChecker().check({ schema, code });\n\n  expect(result).toMatchObject({\n    messages: [{ message: expect.stringContaining(\"column t.nope does not exist\") }],\n    // 'SafeQL could not load the TypeORM file \"/query.ts\": The playground can't run code that imports \"reflect-metadata\".'\n  });\n});\n```",
+      "rule": "",
+      "commentId": 5118657846
+    },
+    {
+      "number": 2,
+      "severity": "moderate",
+      "title": "A variable named like an entity property runs its query",
+      "path": "apps/playground/src/platform/project-setup.ts",
+      "line": 16,
+      "body": "Names are matched by text, so a property `team` in an entity also keeps an unrelated `const team = await dataSource...getOne()`. The page then runs that line and every query builder call reports `await is only valid in async functions`; with the name `rows` it works. Without `await` the query is really called, which the description rules out. Skip names that aren't references, such as property names and the keys of an object.",
+      "proof": "```ts\nit(\"should not run a query whose variable is named like a property\", async () => {\n  const schema = \"CREATE TABLE team (id int PRIMARY KEY); CREATE TABLE person (id int PRIMARY KEY, team_id int);\";\n  const code = [\n    'import { Column, DataSource, Entity, JoinColumn, ManyToOne, PrimaryColumn } from \"typeorm\";',\n    \"@Entity() export class Team { @PrimaryColumn() id!: number; @Column() nope!: string; }\",\n    '@Entity() export class Person { @PrimaryColumn() id!: number; @ManyToOne(() => Team) @JoinColumn({ name: \"team_id\" }) team!: Team; }',\n    'export const dataSource = new DataSource({ type: \"postgres\", entities: [Team, Person] });',\n    'const team = await dataSource.createQueryBuilder(Team, \"t\").getOne();',\n  ].join(\"\\n\");\n\n  const result = await new PlaygroundChecker().check({ schema, code });\n\n  expect(result).toMatchObject({\n    messages: [{ message: expect.stringContaining(\"column t.nope does not exist\") }],\n    // 'SafeQL could not load the TypeORM file \"/query.ts\": await is only valid in async functions and the top level bodies of modules'\n  });\n});\n```",
+      "rule": "",
+      "commentId": 5118657851
+    },
+    {
+      "number": 3,
+      "severity": "moderate",
+      "title": "Separate exports are dropped, so mistakes go unreported",
+      "path": "apps/playground/src/platform/project-setup.ts",
+      "line": 28,
+      "body": "`export { dataSource };`, `export default dataSource;` and `export default new DataSource(...)` are removed before the code runs, so the page says `SafeQL found no TypeORM data source`. With `export { Team, Person };` for the entities it is worse: a wrong column gives no problem at all. The plugin in Node.js reports the column in each of these, so keep export statements as well.",
+      "proof": "```ts\nit(\"should check entities that are exported in a list\", async () => {\n  const schema = \"CREATE TABLE team (id int PRIMARY KEY);\";\n  const code = [\n    'import { Column, DataSource, Entity, PrimaryColumn } from \"typeorm\";',\n    \"@Entity() class Team { @PrimaryColumn() id!: number; @Column() nope!: string; }\",\n    \"export { Team };\",\n    'export const dataSource = new DataSource({ type: \"postgres\", entities: [Team] });',\n    'const rows = await dataSource.createQueryBuilder(Team, \"t\").getOne();',\n  ].join(\"\\n\");\n\n  const result = await new PlaygroundChecker().check({ schema, code });\n\n  expect(result).toMatchObject({\n    messages: [{ message: expect.stringContaining(\"column t.nope does not exist\") }], // []\n  });\n});\n```",
+      "rule": "",
+      "commentId": 5118657859
+    },
+    {
+      "number": 4,
+      "severity": "nitpick",
+      "title": "No test needs the enum and `EntitySchema` support",
+      "path": "apps/playground/src/platform/project-setup.ts",
+      "line": 41,
+      "body": "Without `ts.isEnumDeclaration(statement)` here and `\"EntitySchema\"` in `SETUP_CLASSES`, the checker tests and the comparison with Node.js still pass. Both are needed: an entity with `enum: Role` and a schema made with `new EntitySchema(...)` are ordinary code. One case for each in the comparison with Node.js would guard them.",
+      "proof": "",
+      "rule": "CONTRIBUTING.md",
+      "commentId": 5118657865
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 256,
+    "turns": 25,
+    "cost": 1.44964,
+    "inputTokens": 1021334,
+    "outputTokens": 15277,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
