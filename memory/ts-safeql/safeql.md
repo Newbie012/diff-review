@@ -39,14 +39,14 @@ One rule per line, with its PR.
 - A statement that breaks PGlite, such as endless recursion, gives no error: the next gets no rows (#959).
 - Playground: a prebuilt `.vercel/output` needs the security header of `vercel.json` in its own `config.json` (#965).
 - Playground: `check()` must not throw. Try a schema with `BEGIN;` or an empty `search_path`, and overlapping checks (#951, #966).
-- Playground: try an import in a comment or a string, a subpath, and an undefined `name`, which the browser's worker has. Node.js can give the same wrong answer (#967).
+- Playground: try an import in a comment or a string, a subpath, and an undefined `name`, which the browser's worker has (#967).
+- Playground runs the TypeORM setup in the editor: try `reflect-metadata`, a renamed import, `new typeorm.DataSource`, and separate exports. A query must not run when it is exported or its `const` shares a name with a property, parameter or local of an entity (#968).
 - Playground marks: only ESLint counts U+2028 as a line break. A parser error counts columns from 0 (#955, #966).
 - Playground suggestions: try `public.person`, `"my team"`, a subquery, a `WITH` name, and a backtick typed over a selection (#966).
 - Playground: an annotation or a new schema must not check the whole file again (#966).
 - `vite.config.ts`: paths compared with Vite's ids need `normalizePath` on Windows (#966).
 - Try a nullable column without `strictNullChecks` (#867, #901).
 - `overrides.types`: try a plain type, `jsonb`, an array, an enum and a domain, for values and results, and what an override forbids (#895, #896).
-- A new default of an override's `parameter`: try `string` to `string[][]` on `text[]` (#896).
 - `targets`: a tag that one names, a plugin's tag that none names (`tx`), and the project's own `sql`, each right and wrong (#897).
 - Shadow database: `.sql` and a plugin's migrations, `eslint --concurrency 3`, and `?statement_timeout=1000` in `connectionUrl` (#899).
 - Try each form of a chain with a wrong column too. A page with a join reads ids first, `.cache()` its own table, and `getRawAndEntities` adds the key (#914).
@@ -60,7 +60,6 @@ One rule per line, with its PR.
 - Starts of a TypeORM chain: a manager, data source or entity class, `.extend()`, a repository in a class field, a generic base class, and an entity's name (#916, #923).
 - Which data source checks an entity: one and two, in one folder and two, source and built, an exported list, and one name in both (#919).
 - A part of a query checked alone: a joined column without its table, and values in the second argument (#928).
-- Docs must name what a plugin skips, such as without `projectService` (#905, #932).
 - Migration against a real run: `module.exports = class`, an array in `index`, subfolders, capitals, SQL outside `up`, `CREATE EXTENSION`, `CREATE INDEX CONCURRENTLY`, and a new enum value used at once (#904).
 - Nothing may stay old: edit a migration, its JSON, a helper required in `up()`, and `paths` and `baseUrl` with `${configDir}` (#912). A read that fails once must not be cached (#910).
 - A `private` package in the `fixed` group of changesets stops all GitHub releases (#900).
@@ -78,5 +77,4 @@ One rule per line, with its PR.
 - `pg` sends a plain `$1`, so `date_trunc('day', $1)` with a `Date` fails and `SELECT $1` with a `boolean` returns text (#902, #903).
 - A check of values: try `string | undefined` like `string | null`, each member of a union, and a variable typed `null` (#902, #903).
 - Code that finds `$1` or `:name` in SQL must know nested comments and strings such as `E'it\'s'` and `'HH24:MI'` (#858, #902, #928).
-- New conformance case: run `corpus:verify`, and fill array columns (#906).
 - Rule tests load a plugin's `dist`, so rebuild it (#932).
