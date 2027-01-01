@@ -1,0 +1,80 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 970,
+  "title": "fix(playground): cap how much a shared link can decompress",
+  "sha": "52987859e00d681a509885905dc0d616f1ecd1b7",
+  "engine": "71fa1ee313d25b510925be298187b725901fc3d6",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "diff-review[bot]",
+  "startedAt": "2027-01-01T20:20:34Z",
+  "finishedAt": "2027-01-01T20:23:41.478Z",
+  "openedAt": "2027-01-01T20:20:15Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "moderate",
+      "title": "\"Copied\" is shown for a link that won't open",
+      "path": "apps/playground/src/share-link.ts",
+      "line": 17,
+      "body": "Only reading has the limit. With a schema of 1.5 MB, such as 30,000 pasted `INSERT` lines, \"Copy link\" still says \"Copied\" and gives a link of about 207,000 characters, but opening it shows the default example without a message. That link opened before this change. Check the same limit in `createShareLink`, and let the button say that the files are too large to share.",
+      "proof": "```ts\nit(\"should open a link that it made from a large schema\", async () => {\n  const row = (id: number) => `INSERT INTO person VALUES (${id}, 'person ${id}');\\n`;\n  const large = { schema: Array.from({ length: 30_000 }, (_, id) => row(id)).join(\"\"), code: \"\" };\n  const link = await createShareLink(large, page);\n  expect(await readShareLink(link)).toEqual(large); // null\n});\n```",
+      "rule": "",
+      "commentId": 5118720364
+    },
+    {
+      "number": 2,
+      "severity": "nitpick",
+      "title": "Tests don't notice a late or far too small cap",
+      "path": "apps/playground/test/share-link.spec.ts",
+      "line": 38,
+      "body": "The point of the fix is to stop early, but the tests also pass when the whole link is unpacked first and its size is checked afterwards, which brings the freeze back. They pass with a cap of 200 bytes too, which would refuse most real links. Check that reading stops early, and that a link just under 1 MB still opens.",
+      "proof": "```sh\n# move `if (size > budget) throw …` below the loop\nnpx vitest run test/share-link.spec.ts # Tests  3 passed (3)\n# or set ONE_MEGABYTE to 200\nnpx vitest run test/share-link.spec.ts # Tests  3 passed (3)\n```",
+      "rule": "",
+      "commentId": 5118720368
+    },
+    {
+      "number": 3,
+      "severity": "nitpick",
+      "title": "The function's comment leaves out the new limit",
+      "path": "apps/playground/src/share-link.ts",
+      "line": 14,
+      "body": "The comment above `readShareLink` says that it returns `null` when the link has no files or was cut short. It now also does so when the content is over 1 MB. Add \"or is too large\".",
+      "proof": "",
+      "rule": "",
+      "commentId": 5118720371
+    },
+    {
+      "number": 4,
+      "severity": "nitpick",
+      "title": "The description overstates the attack and skips the visible change",
+      "path": "apps/playground/src/share-link.ts",
+      "line": 3,
+      "body": "\"A few hundred bytes that inflate into hundreds of megabytes\" isn't possible: deflate shrinks data at most about 1,032 times, so 300 MB took a link with 305,762 bytes of compressed data. The before and after also shows code, where the guide asks for what a user sees. For example: a 300 MB link blocked the page for a second or more, and now the default example stays.",
+      "proof": "",
+      "rule": ".agents/skills/create-pr/SKILL.md",
+      "commentId": 5118720374
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 96,
+    "turns": 11,
+    "cost": 0.6582815,
+    "inputTokens": 448015,
+    "outputTokens": 7441,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
