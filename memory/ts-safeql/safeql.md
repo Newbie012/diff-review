@@ -15,11 +15,11 @@ One rule per line, with its PR.
 - An override that makes a base type a `string` wins over one on a domain of that type (#895). One that makes an array type a `string` doesn't apply inside JSON (#896).
 - Too rare: text such as `'$1::text'`, a domain over an array type, an array of a number domain as `string[]` (#895), and `[any]` for a `[...{type}[]]` transform (#901).
 - With Kysely's `PostgresDialect`, an array of a domain or composite type is a list, not text (#896).
-- A target's `transform` that only skips a tag applies only to the tags it names. Of several for one tag, the first wins (#897).
+- A target's `transform` that only skips a tag applies only to the tags it names. The first for a tag wins (#897).
 - With Slonik, `skipTypeAnnotations` doesn't turn off the Zod schema check of `sql.type` (#897).
 - With a plugin's migrations, two ESLint runs can break each other's shadow database (#899).
 - A plugin's text query with several statements isn't checked (#900).
-- Documented limits of `plugin-typeorm`: migrations on PGlite, and values of a chain or a variable in `query()` (#905).
+- Documented in `plugin-typeorm`: no migrations on PGlite, nor values of a chain or a variable in `query()` (#905).
 - Too rare in TypeORM migrations: `up` as a class field, nested classes, `SET TRANSACTION`, a rollback of an extension (#904), JSON first required in `up()`, a changed `tsconfig.json` option except paths, a hidden folder (#912).
 - TypeORM's `stream()` isn't checked (#914). Too rare: a run-time table name, `values({})`, a filter with methods, and an `ltree` or `cube` column in an unknown row (#917).
 - On purpose in `plugin-typeorm`: savepoints are never released (#904), and `experimentalDecorators` is always on (#912).
@@ -29,16 +29,17 @@ One rule per line, with its PR.
 - In `plugin-typeorm`, a mistake in a combination of `? :` choices isn't reported. Over 64 versions, or a helper's unknown side, are skipped (#930).
 - A type that a plugin's `transform` function names isn't recognized in an alias (#903).
 - A system view's column keeps `| null` unless its definition proves it non-null (#910).
-- An error in a plugin's `resolveQuery` is shown on its call, and in another hook stops ESLint (#911).
+- An error in a plugin's `resolveQuery` is shown on its call; another hook's stops ESLint (#911).
 - A JSON key that the schema forbids is `null`, also with an override of `jsonb` (#952).
 - Playground, too rare: a tag in parentheses (#951) and thousands of pasted problems (#955).
-- Playground: it is only a page in the browser. Its check API, locked process, `isRestricted` mode and `build:vercel` script were removed on purpose (#965).
+- Playground: two query builders in one file share a connection, so a false `[]` type, and a schema from `zod/v4` isn't checked: left for later (#967).
 
 ## Worth checking
 
-- PGlite gives no error for a statement that breaks it, such as endless recursion: the next one gets no rows (#959).
-- Playground: its security header is only in `vercel.json`, which a prebuilt `.vercel/output` needs again in its own `config.json` (#965).
+- A statement that breaks PGlite, such as endless recursion, gives no error: the next gets no rows (#959).
+- Playground: a prebuilt `.vercel/output` needs the security header of `vercel.json` in its own `config.json` (#965).
 - Playground: `check()` must not throw. Try a schema with `BEGIN;` or an empty `search_path`, and overlapping checks (#951, #966).
+- Playground: try an import in a comment or a string, a subpath, and an undefined `name`, which the browser's worker has. Node.js can give the same wrong answer (#967).
 - Playground marks: only ESLint counts U+2028 as a line break. A parser error counts columns from 0 (#955, #966).
 - Playground suggestions: try `public.person`, `"my team"`, a subquery, a `WITH` name, and a backtick typed over a selection (#966).
 - Playground: an annotation or a new schema must not check the whole file again (#966).
@@ -50,8 +51,8 @@ One rule per line, with its PR.
 - Shadow database: `.sql` and a plugin's migrations, `eslint --concurrency 3`, and `?statement_timeout=1000` in `connectionUrl` (#899).
 - Try each form of a chain with a wrong column too. A page with a join reads ids first, `.cache()` its own table, and `getRawAndEntities` adds the key (#914).
 - `plugin-typeorm` reads a variable as a placeholder. Valid writes must pass: an entity, a list, `update(Entity, row)`, an embedded object two levels deep, a relation next to its id, a generated column, and a spread `Record` (#917).
-- Where a plugin follows a name, try an import, an object, a method, a class field, and a `let` or non-`readonly` field that changes (#927).
-- In a function that `plugin-typeorm` reads: a `const` that changes `qb` or doesn't, a subquery in a template, and code after `return`. A false error counts, even when rare (#945).
+- Where a plugin follows a name: an import, an object, a method, a class field, and a `let` or field that changes (#927).
+- In a function that `plugin-typeorm` reads: a `const` that changes `qb` or doesn't, a subquery in a template, and code after `return`, also when rare (#945).
 - A helper's arguments: a number, `+` on two, a rest parameter, a spread, `undefined`, a default that names another parameter, a join's condition, and a subquery with the outer alias (#929, #931).
 - `? :` in a chain, valid and wrong: a nested one, an `undefined` side, two conditions on one value, a name in two files, and a helper called twice, with a `{ isTeam }` or `? :` argument, or that tests each value of a union (#930).
 - Arguments of a chain, inline and in a variable: one of two texts, a list that grows or starts empty, `as const`, an optional property, `{}`, and a spread. A guess may never decide the columns or `| null` (#914).
@@ -66,14 +67,14 @@ One rule per line, with its PR.
 - No text may promise that a `null` in Kysely's `.values()` or `.set()` is reported (#921).
 - `postgres-js` helpers: a `#private` field, a symbol, a getter through `Omit`, and rows of different shapes. In `IN`, `ANY` and `UPDATE`, try `bigint[]`, `Date[]`, branded ids and an inline array (#932).
 - Where an error is marked: a name in a longer word or after `\n`, a stray `)`, a call that ends the file (#943), and a Kysely query with one `sql` part (#949).
-- TypeScript to ESTree nodes: `ts.isExpression` is also true for a spread and `implements Foo`, and a parameter, a destructured name and a computed key share their name's node (#938).
+- `ts.isExpression` is also true for a spread and `implements Foo`, and a parameter, a destructured name and a computed key share their name's node (#938).
 - Calls found by name: try every class with it. Run `tsc` on the autofix (#900, #901).
 - A type in a message must match the autofix: try a long `(A & B)[]`, `(() => A) | B`, `[rows: {type}[], n: number]` and a key with `\n` (#948).
 - Annotations: a `transform` of a target and a plugin with a named type (`[{type}[], Meta]`), a generic one (`Page<{type}>`) and a rest part, in place, in an alias, named and reordered. Without `RETURNING`, all stay `unknown` (#901, #903).
 - An override with a `return` wins over a column's JSON Schema, so a plugin's default for `jsonb` must leave it out. One in `overrides.types` must also win after an operator (#902, #907).
 - Dropping `| null`: take out each guard, try an outer join, no rows, a domain, and a key in only one `CASE` branch (#909).
 - A JSON Schema without `"additionalProperties": false`, or with `patternProperties`, allows keys that the type doesn't show, and docs must name both. In a merge, try each side (#907, #952).
-- When `any` gets a type, try `| null` with `t`, `t.*` and a missing row of a `LEFT JOIN` in it (#907), then `COALESCE` with a fallback, `CASE`, `VALUES` and `UNION`, also with a `jsonb` override. `COALESCE` skips an SQL `NULL`, not a JSON `null`. A false `| null` or a lost type counts, even when rare (#952).
+- When `any` gets a type, try `| null` with `t`, `t.*` and a missing row of a `LEFT JOIN` in it (#907), then `COALESCE` with a fallback, `CASE`, `VALUES` and `UNION`, also with a `jsonb` override. `COALESCE` skips an SQL `NULL`, not a JSON `null`. These count even when rare (#952).
 - `pg` sends a plain `$1`, so `date_trunc('day', $1)` with a `Date` fails and `SELECT $1` with a `boolean` returns text (#902, #903).
 - A check of values: try `string | undefined` like `string | null`, each member of a union, and a variable typed `null` (#902, #903).
 - Code that finds `$1` or `:name` in SQL must know nested comments and strings such as `E'it\'s'` and `'HH24:MI'` (#858, #902, #928).
