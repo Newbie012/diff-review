@@ -1,0 +1,37 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 970,
+  "title": "fix(playground): cap how much a shared link can decompress",
+  "sha": "1ebf7725dc31647f0d29c8670480e94329bf1a84",
+  "engine": "71fa1ee313d25b510925be298187b725901fc3d6",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2027-01-01T21:24:49Z",
+  "finishedAt": "2027-01-01T21:27:36.401Z",
+  "openedAt": "2027-01-01T20:20:15Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 4,
+  "findings": [],
+  "resolved": [
+    5
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 35,
+    "turns": 5,
+    "cost": 1.4472553000000001,
+    "inputTokens": 1710092,
+    "outputTokens": 17501,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
