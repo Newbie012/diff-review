@@ -1,0 +1,63 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 967,
+  "title": "feat(playground): check queries from Kysely, Slonik and Postgres.js",
+  "sha": "823d2600f4c665f20f7bdbb77bfacf148bc523e3",
+  "engine": "71fa1ee313d25b510925be298187b725901fc3d6",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2027-01-01T20:53:49Z",
+  "finishedAt": "2027-01-01T20:57:14.546Z",
+  "openedAt": "2027-01-01T19:37:10Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 5,
+      "severity": "moderate",
+      "title": "Valid code with `Request` or `Response` gets an error",
+      "path": "apps/playground/src/checker/missing-names.ts",
+      "line": 12,
+      "body": "The fixed list leaves out globals that the worker and Node.js both have, so a pasted route handler now gives \"Cannot find name 'Request'\" and \"Cannot find name 'Response'\". Before this push it gave nothing. `Headers`, `Blob`, `AbortController`, `AbortSignal` and `atob` are missing too: add them to the list.",
+      "proof": "```ts\nit(\"should accept the globals of a route handler\", async () => {\n  const code = [\n    'import { sql } from \"kysely\";',\n    \"export async function GET(request: Request) {\",\n    \"  return Response.json({ url: request.url });\",\n    \"}\",\n    \"sql<{ id: number }>`SELECT id FROM person`;\",\n  ].join(\"\\n\");\n\n  const result = await new PlaygroundChecker().check({ schema, code });\n\n  expect(result).toMatchObject({ messages: [] }); // \"Cannot find name 'Request'.\", \"Cannot find name 'Response'.\"\n});\n```",
+      "rule": "",
+      "commentId": 5118862459
+    },
+    {
+      "number": 6,
+      "severity": "nitpick",
+      "title": "Two new tests guard the same commented-out import",
+      "path": "apps/playground/test/libraries.spec.ts",
+      "line": 10,
+      "body": "This test and \"should ignore an import that is inside a comment\" in `checker.spec.ts` use the same commented-out Kysely import, and both fail with the old pattern. The one in `checker.spec.ts` also shows that the query is checked, so this one can go.",
+      "proof": "",
+      "rule": "CONTRIBUTING.md",
+      "commentId": 5118862463
+    }
+  ],
+  "resolved": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 103,
+    "turns": 5,
+    "cost": 1.4286803,
+    "inputTokens": 1293551,
+    "outputTokens": 12712,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
