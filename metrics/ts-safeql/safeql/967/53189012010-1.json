@@ -1,0 +1,80 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 967,
+  "title": "feat(playground): check queries from Kysely, Slonik and Postgres.js",
+  "sha": "2024dfdfde4950cd9334433afc0612ac1ceb64ff",
+  "engine": "71fa1ee313d25b510925be298187b725901fc3d6",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "diff-review[bot]",
+  "startedAt": "2027-01-01T19:37:30Z",
+  "finishedAt": "2027-01-01T19:47:41.117Z",
+  "openedAt": "2027-01-01T19:37:10Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "moderate",
+      "title": "A Zod schema from `zod/v4` is never checked",
+      "path": "apps/playground/src/checker/libraries.ts",
+      "line": 70,
+      "body": "`import { z } from \"zod/v4\"` loads no types, because only the exact name `zod` counts. A wrong schema such as `z.string()` for a nullable `bio` then gives no problem, while SafeQL in Node.js reports it. Match the package name in front of the subpath too, so that `zod/v4` loads `zod`.",
+      "proof": "```ts\nit(\"should check a Zod schema from zod/v4\", async () => {\n  const code = [\n    'import { sql } from \"slonik\";',\n    'import { z } from \"zod/v4\";',\n    \"sql.type(z.object({ bio: z.string() }))`SELECT bio FROM person`;\",\n  ].join(\"\\n\");\n\n  const result = await new PlaygroundChecker().check({ schema, code });\n\n  expect(result).toMatchObject({ messages: [{ line: 3 }] }); // messages: []\n});\n```",
+      "rule": "",
+      "commentId": 5118561983
+    },
+    {
+      "number": 2,
+      "severity": "moderate",
+      "title": "A commented-out import turns off the plain `sql` checks",
+      "path": "apps/playground/src/checker/libraries.ts",
+      "line": 43,
+      "body": "The pattern also finds an import inside a comment. With `// import { sql } from \"kysely\";` above it, a plain `sql` query with a wrong column shows no problems, because the Kysely plugin replaces the `sql` target. Without that comment the mistake is reported. Read the imports from the parsed file, for example with `ts.preProcessFile(code).importedFiles`.",
+      "proof": "```ts\nit(\"should ignore an import in a comment\", async () => {\n  const code = ['// import { sql } from \"kysely\";', \"sql`SELECT idd FROM person`;\"].join(\"\\n\");\n\n  const result = await new PlaygroundChecker().check({ schema, code });\n\n  expect(result).toMatchObject({ messages: [{ line: 2 }] }); // messages: []\n});\n```",
+      "rule": "",
+      "commentId": 5118561993
+    },
+    {
+      "number": 3,
+      "severity": "nitpick",
+      "title": "An undefined `name` isn't reported in the browser",
+      "path": "apps/playground/src/checker/missing-names.ts",
+      "line": 15,
+      "body": "`globalThis` in the browser's worker has its own `name`, so an undefined `${name}` counts as known. In the built page, `WHERE name = ${nme}` gives \"Cannot find name 'nme'\", and `WHERE name = ${name}` gives nothing. The tests run in Node.js, which has no such global. A fixed list of allowed globals gives the same answer in both.",
+      "proof": "```ts\nit(\"should report an undefined name that the worker also has\", async () => {\n  vi.stubGlobal(\"name\", \"\"); // as in a browser's worker\n  const code = \"sql<{ id: number }>`SELECT id FROM person WHERE bio = ${name}`;\";\n\n  const result = await new PlaygroundChecker().check({ schema, code });\n\n  expect(result).toMatchObject({ messages: [{ message: \"Cannot find name 'name'.\" }] }); // messages: []\n});\n```",
+      "rule": "",
+      "commentId": 5118562007
+    },
+    {
+      "number": 4,
+      "severity": "nitpick",
+      "title": "Code for TypeORM is here before TypeORM is",
+      "path": "apps/playground/src/checker/linter.ts",
+      "line": 185,
+      "body": "The branch for `dataSource.query(...)` can be removed and the same tests still pass. `configToRunCode` in `libraries.ts` isn't set by any library either. Both belong in the TypeORM PR, next to the tests that need them.",
+      "proof": "",
+      "rule": "CONTRIBUTING.md",
+      "commentId": 5118562011
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 535,
+    "turns": 26,
+    "cost": 1.3204178,
+    "inputTokens": 1190647,
+    "outputTokens": 16093,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
