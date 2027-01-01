@@ -1,0 +1,50 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 968,
+  "title": "feat(playground): check TypeORM queries and the query builder",
+  "sha": "70a7c3fb8658bd15fe01d5bf88d33d0aef3d92c7",
+  "engine": "71fa1ee313d25b510925be298187b725901fc3d6",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2027-01-01T21:06:43Z",
+  "finishedAt": "2027-01-01T21:11:31.034Z",
+  "openedAt": "2027-01-01T20:02:40Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 5,
+      "severity": "moderate",
+      "title": "Exporting a query result stops all query builder checks",
+      "path": "apps/playground/src/platform/project-setup.ts",
+      "line": 30,
+      "body": "Every export statement is now kept with what it names, so `const rows = await ...getOne(); export { rows };` and `export default await ...` run the query, and all query builder calls report `await is only valid in async functions`. `export { z } from \"zod\";` fails too, with `The playground can't run code that imports \"zod\"`. All three were checked correctly before this push; keep only the exported names that are entities or the data source.",
+      "proof": "```ts\nit(\"should not run a query whose result is exported separately\", async () => {\n  const schema = \"CREATE TABLE team (id int PRIMARY KEY);\";\n  const code = [\n    'import { Column, DataSource, Entity, PrimaryColumn } from \"typeorm\";',\n    \"@Entity() export class Team { @PrimaryColumn() id!: number; @Column() nope!: string; }\",\n    'export const dataSource = new DataSource({ type: \"postgres\", entities: [Team] });',\n    'const rows = await dataSource.createQueryBuilder(Team, \"t\").getOne();',\n    \"export { rows };\",\n  ].join(\"\\n\");\n\n  const result = await new PlaygroundChecker().check({ schema, code });\n\n  expect(result).toMatchObject({\n    messages: [{ message: expect.stringContaining(\"column t.nope does not exist\") }],\n    // 'SafeQL could not load the TypeORM file \"/query.ts\": await is only valid in async functions and the top level bodies of modules'\n  });\n});\n```",
+      "rule": "",
+      "commentId": 5118921190
+    }
+  ],
+  "resolved": [
+    1,
+    3
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 199,
+    "turns": 8,
+    "cost": 2.2244680000000003,
+    "inputTokens": 2475434,
+    "outputTokens": 25519,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
