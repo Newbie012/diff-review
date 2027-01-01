@@ -8,6 +8,7 @@ One rule per line, with the PR it comes from. The reviewer updates this file, an
 - Don't ask for a test of input that is too rare for users to give, such as a column name with `é$1` in it, even when the fix handles it (ts-safeql/safeql#902).
 - When the description says that a missing part comes in the next PR or is a separate step, don't report it. Check it in that PR (ts-safeql/safeql#914, ts-safeql/safeql#946, ts-safeql/safeql#958).
 - Don't ask for a changeset or release note about a bug that was never released. Check first whether a published version has it (ts-safeql/safeql#931).
+- Don't ask for a test that reading a stream stops early, when it would have to measure time or memory: it can fail by chance. A test of the limit itself is enough (ts-safeql/safeql#970).
 
 ## Worth checking
 
@@ -34,6 +35,7 @@ One rule per line, with the PR it comes from. The reviewer updates this file, an
 - Don't drop an input as too rare when it makes the tool throw or lose a result, such as an unclosed `BEGIN`, a setting in a comment, a pasted line separator (U+2028) or a byte order mark: these were fixed (ts-safeql/safeql#951, ts-safeql/safeql#955, ts-safeql/safeql#961).
 - When one tool shows what another reports, compare every field that is passed on: where counting starts for each kind of message, what counts as a line break or a character, and the severity. Report a mark that is one character off or a warning shown as an error, at least as a nitpick: others reported both and they were fixed (ts-safeql/safeql#955).
 - A new or changed test that expects no error also passes when the code is skipped. Report it, also when it does guard against a crash: it was fixed by expecting a problem (ts-safeql/safeql#951).
+- Input that a test expects to be refused must be valid apart from what the guard stops: a huge text that wasn't JSON gave `null` without the size limit too. Take the guard out to see it (ts-safeql/safeql#970).
 - Code for a browser can work in a production build and fail in the dev server, for example on `process.env`. Run both (ts-safeql/safeql#951).
 - When several runs of a check share their answers, try each setting that only one of the runs obeys. When calls share state, start three at once with different input (ts-safeql/safeql#951).
 - When code puts its own marker or placeholder into a text and looks for it later, put the same marker in the user's text, also inside a quoted value, with a known and an unknown number: it must not crash or change the text. This is worth a finding even though it is rare: it was fixed with a random id (ts-safeql/safeql#949).
@@ -43,5 +45,5 @@ One rule per line, with the PR it comes from. The reviewer updates this file, an
 - When code waits for a pause in typing and runs one check at a time, let a reply arrive during the pause: it must not show an old result or start the next check early (ts-safeql/safeql#954).
 - When styles name a web font, check that the page also loads it: ask Chrome which font it really used (`CSS.getPlatformFontsForNode`), because a missing one falls back to a system font without an error (ts-safeql/safeql#956).
 - When a page must fit a phone, open its tooltips and popups at 375 pixels with a long name without spaces, and compare `scrollWidth` with `clientWidth`: the page itself can fit while the text in a popup is cut off. This is worth a nitpick (ts-safeql/safeql#956).
-- When reading something back has a limit, such as the size of a shared link, go over it on the side that makes it: it must say so, and not report success for something that won't open. This is worth a finding even though it is rare: another reviewer reported it and it was fixed (ts-safeql/safeql#957).
+- When reading something back has a limit, such as the size of a shared link, go over it on the side that makes it: it must say so, and not report success for something that won't open. This is worth a finding even though it is rare: it was fixed twice (ts-safeql/safeql#957, ts-safeql/safeql#970).
 - When a message goes away after a few seconds, do the action again just before that: the first timer must not remove the second message. This is worth a nitpick (ts-safeql/safeql#957).
