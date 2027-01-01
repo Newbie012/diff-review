@@ -1,0 +1,58 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 969,
+  "title": "feat(playground): serve a content security policy that contains the checker",
+  "sha": "25a6ddca234a165b9db70233bf0bed8ad488e3d8",
+  "engine": "71fa1ee313d25b510925be298187b725901fc3d6",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "diff-review[bot]",
+  "startedAt": "2027-01-01T20:08:17Z",
+  "finishedAt": "2027-01-01T20:12:51.171Z",
+  "openedAt": "2027-01-01T20:07:57Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "moderate",
+      "title": "Tests pass when any site can frame the playground",
+      "path": "apps/playground/test/content-security-policy.spec.ts",
+      "line": 57,
+      "body": "The frame rule is the change under \"Before / after\", but no test fails without it. This check only looks for the page's directives in the served policy, so `frame-ancestors *`, no `frame-ancestors` at all, or `frame-src *` in `vercel.json` all pass. Compare the whole served policy: the page's directives plus the exact `frame-src` and `frame-ancestors`.",
+      "proof": "```ts\n// vercel.json changed to: frame-ancestors *;\nit(\"should put the same policy in the page\", () => {\n  const [, content] = html.match(/<meta http-equiv=\"Content-Security-Policy\" content=\"([^\"]*)\"/)!;\n  expect(served).toMatchObject(parsePolicy(content.replaceAll(\"&#39;\", \"'\"))); // passes, should fail\n});\n// Also passes without frame-ancestors, and with frame-src *\n```",
+      "rule": "CONTRIBUTING.md",
+      "commentId": 5118675406
+    },
+    {
+      "number": 2,
+      "severity": "nitpick",
+      "title": "Three new headers are neither described nor tested",
+      "path": "apps/playground/vercel.json",
+      "line": 10,
+      "body": "`X-Content-Type-Options`, `Referrer-Policy` and `Strict-Transport-Security` are new too, but the description doesn't name them, and the tests pass when all three are renamed. The last one matters most: browsers remember it for two years, also for every subdomain. Name them in the description and compare them in the test, or leave them out.",
+      "proof": "",
+      "rule": "CONTRIBUTING.md",
+      "commentId": 5118675414
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 184,
+    "turns": 23,
+    "cost": 0.9105837999999999,
+    "inputTokens": 690074,
+    "outputTokens": 11137,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
