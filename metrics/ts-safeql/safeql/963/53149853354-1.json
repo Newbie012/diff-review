@@ -1,0 +1,69 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 963,
+  "title": "docs: link the playground from the nav, homepage, and bug report",
+  "sha": "f0dfadc5a9140e7c71947dbf5133f2b3a2daf128",
+  "engine": "71fa1ee313d25b510925be298187b725901fc3d6",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "diff-review[bot]",
+  "startedAt": "2027-01-01T14:11:16Z",
+  "finishedAt": "2027-01-01T14:15:33.870Z",
+  "openedAt": "2027-01-01T14:10:53Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 2,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "major",
+      "title": "\"Copy link\" never works in the embedded playground",
+      "path": "docs/.vitepress/theme/components/landing/Landing.vue",
+      "line": 206,
+      "body": "The iframe doesn't pass on clipboard access, so a click on \"Copy link\" copies nothing and says \"Copy it from the address bar\". That address bar shows `https://safeql.dev/`, so the visitor can't get a link to their example. Add `allow=\"clipboard-write\"` to the iframe: with it, the same click says \"Copied\".",
+      "proof": "```ts\n// Built docs and playground on two local origins, framing allowed, real click in Chrome\nawait click(\"#share\");\nexpect(await textInFrame(\"#share\")).toBe(\"Copied\"); // \"Copy it from the address bar\"\n// Console: \"The Clipboard API has been blocked because of a permissions policy\"\n```",
+      "rule": "",
+      "commentId": 5116989745
+    },
+    {
+      "number": 2,
+      "severity": "moderate",
+      "title": "\"Close\" and the guide link do nothing in the embed",
+      "path": "docs/.vitepress/theme/components/landing/Landing.vue",
+      "line": 211,
+      "body": "In the embed, click \"API\" and then \"Close\": the panel stays open, because its button submits a form and the sandbox blocks forms. \"Read the whole guide\" in that panel is blocked too, because it opens a new tab. Add `allow-forms allow-popups` to `sandbox`; \"Close\" worked once `allow-forms` was there.",
+      "proof": "```ts\nawait click(\"#api\");\nawait click(\"#api-drawer form button\");\nexpect(await evalInFrame(\"document.querySelector('#api-drawer').open\")).toBe(false); // true\n// Console: \"Blocked form submission to '' because the form's frame is sandboxed\n// and the 'allow-forms' permission is not set.\"\n```",
+      "rule": "",
+      "commentId": 5116989754
+    },
+    {
+      "number": 3,
+      "severity": "moderate",
+      "title": "Every homepage visitor downloads and starts the playground",
+      "path": "docs/.vitepress/theme/components/landing/Landing.vue",
+      "line": 210,
+      "body": "The description says that PGlite only boots once the embed is scrolled into view, but Chrome loads lazy iframes long before that. At 1280×900, 1920×1080 and 375×800 it fetched about 24 MB (uncompressed) and ran a check while the page was still at the top. Render the iframe from an `IntersectionObserver` or after a click instead.",
+      "proof": "```ts\nawait open(\"/\", { width: 375, height: 800 }); // no scrolling, embed is 1813px below the fold\nexpect(await evalInPage(\"scrollY\")).toBe(0);\nexpect(playgroundRequests).toEqual([]); // [\"/index.html\", …, \"/assets/pglite-BFNLEMlP.wasm\", \"/assets/pglite-Nhgtrg8E.data\"]\n// Status in the embed: \"2 problems, 2539 ms\"\n```",
+      "rule": "",
+      "commentId": 5116989760
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 192,
+    "turns": 19,
+    "cost": 1.0404059,
+    "inputTokens": 705146,
+    "outputTokens": 10184,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
