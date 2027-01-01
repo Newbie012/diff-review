@@ -1,0 +1,38 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 969,
+  "title": "feat(playground): serve a content security policy that contains the checker",
+  "sha": "82d70b2b38a0f1f5578f9c68cd8759d5c798a271",
+  "engine": "71fa1ee313d25b510925be298187b725901fc3d6",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2027-01-01T21:12:43Z",
+  "finishedAt": "2027-01-01T21:14:55.219Z",
+  "openedAt": "2027-01-01T20:07:57Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 5,
+  "findings": [],
+  "resolved": [
+    1,
+    2
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 61,
+    "turns": 6,
+    "cost": 1.1139206,
+    "inputTokens": 980583,
+    "outputTokens": 13539,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
