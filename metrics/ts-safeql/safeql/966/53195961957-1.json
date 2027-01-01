@@ -1,0 +1,35 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 966,
+  "title": "feat(playground): rebuild the playground on the new in-browser architecture",
+  "sha": "7fad164b228ce821a44f671dfb53f7413ae59ce1",
+  "engine": "71fa1ee313d25b510925be298187b725901fc3d6",
+  "mode": "learn",
+  "status": "done",
+  "trigger": "learn",
+  "startedBy": "Newbie012",
+  "startedAt": "2027-01-01T20:35:19Z",
+  "finishedAt": "2027-01-01T20:38:18.611Z",
+  "openedAt": "2027-01-01T19:28:02Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": null,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 13
+  },
+  "usage": {
+    "seconds": 129,
+    "turns": 21,
+    "cost": 1.0799591,
+    "inputTokens": 505349,
+    "outputTokens": 18389,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
