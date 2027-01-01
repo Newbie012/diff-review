@@ -1,0 +1,69 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 963,
+  "title": "docs: link the playground from the nav, homepage, and bug report",
+  "sha": "b6ae5b8e17d620fd38e1425a0b972a1ca5e51cd1",
+  "engine": "71fa1ee313d25b510925be298187b725901fc3d6",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2027-01-01T14:28:48Z",
+  "finishedAt": "2027-01-01T14:32:36.759Z",
+  "openedAt": "2027-01-01T14:10:53Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 2,
+  "findings": [
+    {
+      "number": 4,
+      "severity": "moderate",
+      "title": "Switching the theme discards what the visitor typed",
+      "path": "docs/.vitepress/theme/components/landing/Landing.vue",
+      "line": 9,
+      "body": "The theme is part of the iframe's address, so the light/dark switch reloads the whole playground. Type a query in the embed, then switch the theme: the first example is back, the edit is gone, and PostgreSQL starts again. Keep the address fixed after the first load, or send the theme with `postMessage` once the playground supports it.",
+      "proof": "```ts\nawait typeInFrame(\"#code\", \"MY EDIT \");\nawait clickInPage(\".VPSwitchAppearance\");\nexpect(await textInFrame(\"#code\")).toContain(\"MY EDIT\"); // \"// The type matches the query.\\nsql<{ id: numb…\"\n// Requested again: \"/?embed&theme=light\"\n```",
+      "rule": "",
+      "commentId": 5117076728
+    },
+    {
+      "number": 5,
+      "severity": "moderate",
+      "title": "Visitors with the light theme often get the dark embed",
+      "path": "docs/.vitepress/theme/components/landing/Landing.vue",
+      "line": 9,
+      "body": "The built HTML always has `theme=dark`, and Vue changes it to `light` only after the page starts. With the light theme saved, Chrome kept the dark address in the frame in two of three loads, even though the `src` attribute said `light`; in the third it fetched both. Render the iframe only in the browser, once the theme is known, such as with `<ClientOnly>`.",
+      "proof": "```ts\nlocalStorage.setItem(\"vitepress-theme-appearance\", \"light\");\nawait open(\"/\");\nexpect(await evalInPage(\"document.querySelector('.try-embed').src\")).toContain(\"theme=light\"); // passes\nexpect(await evalInFrame(\"location.href\")).toContain(\"theme=light\"); // \"/?embed&theme=dark\" in 2 of 3 loads\n```",
+      "rule": "",
+      "commentId": 5117076737
+    },
+    {
+      "number": 6,
+      "severity": "nitpick",
+      "title": "The description doesn't say that the embed needs playground support",
+      "path": "docs/.vitepress/theme/components/landing/Landing.vue",
+      "line": 9,
+      "body": "Neither the playground in this repository nor the live one reads `embed` or `theme`, so the embed keeps its full header and ignores the page's theme. The description names only the `frame-ancestors` change as missing. Add that the playground must also support these two parameters first.",
+      "proof": "",
+      "rule": "",
+      "commentId": 5117076740
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 136,
+    "turns": 8,
+    "cost": 1.4766835000000003,
+    "inputTokens": 1326063,
+    "outputTokens": 17231,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
