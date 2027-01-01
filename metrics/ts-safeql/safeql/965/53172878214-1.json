@@ -1,0 +1,58 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 965,
+  "title": "chore(playground): remove the deferred check API",
+  "sha": "97bcfe2d34540f677fde8ec6be5a0dcb787b274c",
+  "engine": "71fa1ee313d25b510925be298187b725901fc3d6",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "diff-review[bot]",
+  "startedAt": "2027-01-01T17:25:01Z",
+  "finishedAt": "2027-01-01T17:28:18.164Z",
+  "openedAt": "2027-01-01T17:24:40Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "moderate",
+      "title": "`build:vercel` output can't be deployed any more",
+      "path": "apps/playground/package.json",
+      "line": 10,
+      "body": "The deleted `vite.api.config.ts` also wrote `.vercel/output/config.json`, which [Vercel requires](https://vercel.com/docs/build-output-api/configuration) in that folder and which carried the Content-Security-Policy header. `pnpm build:vercel` now succeeds but writes only `static/`. If the page is deployed with `pnpm build` and `vercel.json`, remove this script; otherwise, keep a step that writes `config.json`.",
+      "proof": "```sh\nvite build --mode vercel --outDir .vercel/output/static\ncat .vercel/output/config.json\n# cat: .vercel/output/config.json: No such file or directory\n# main: {\"version\":3,\"routes\":[{\"src\":\"/(.*)\",\"headers\":{\"Content-Security-Policy\":…\n```",
+      "rule": "",
+      "commentId": 5117914336
+    },
+    {
+      "number": 2,
+      "severity": "nitpick",
+      "title": "Parts of the removed API are still in the playground",
+      "path": "apps/playground/index.html",
+      "line": 43,
+      "body": "The styles for the panel (`dialog`, `fieldset`, `legend`, `.keyword` to `.number` in `style.css`) match nothing now, but still ship with the page. `isRestricted` in `checker.ts` and `linter.ts`, with its 100-query limit, was only turned on by the deleted check process, so only its own tests use it. Remove both, with those tests.",
+      "proof": "",
+      "rule": ".agents/docs/coding-guidelines.md",
+      "commentId": 5117914347
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 131,
+    "turns": 20,
+    "cost": 1.0506949,
+    "inputTokens": 575089,
+    "outputTokens": 5821,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
