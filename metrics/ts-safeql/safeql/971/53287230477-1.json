@@ -1,0 +1,35 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 971,
+  "title": "docs: tidy the homepage playground demo",
+  "sha": "c051370c2e37efc670a9826fcab4b365a790c340",
+  "engine": "71fa1ee313d25b510925be298187b725901fc3d6",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2027-01-02T10:53:03Z",
+  "finishedAt": "2027-01-02T10:54:46.900Z",
+  "openedAt": "2027-01-02T09:17:56Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 5,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 37,
+    "turns": 4,
+    "cost": 2.4408257000000004,
+    "inputTokens": 1607866,
+    "outputTokens": 16698,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
