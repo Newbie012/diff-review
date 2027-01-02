@@ -1,0 +1,51 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 963,
+  "title": "docs: link the playground from the nav, homepage, and bug report",
+  "sha": "95aa244adba60dcb14e3a80450da169b863f71b0",
+  "engine": "71fa1ee313d25b510925be298187b725901fc3d6",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2027-01-02T06:20:35Z",
+  "finishedAt": "2027-01-02T06:23:13.306Z",
+  "openedAt": "2027-01-01T14:10:53Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 7,
+      "severity": "nitpick",
+      "title": "On a phone, the embed is cut off at the right",
+      "path": "docs/.vitepress/theme/components/landing/Landing.vue",
+      "line": 428,
+      "body": "The playground needs at least 320 pixels, but the section's side margins take 64, so a 375 pixel wide screen leaves 311 at most. The \"Apply fix\" buttons are cut off, and the embed scrolls sideways. Let `.try-frame` use the full screen width on small screens.",
+      "proof": "```ts\nawait open(\"/\", { width: 375, height: 800 }); // desktop Chrome, its scrollbar takes another 15px\nconst [inner, content] = await evalInFrame(\"[innerWidth, document.documentElement.scrollWidth]\");\nexpect(content).toBeLessThanOrEqual(inner); // 320 > 296\n```",
+      "rule": "",
+      "commentId": 5121080810
+    }
+  ],
+  "resolved": [
+    1,
+    2,
+    6
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 88,
+    "turns": 9,
+    "cost": 2.7993403,
+    "inputTokens": 1966436,
+    "outputTokens": 23279,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
