@@ -1,0 +1,35 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 973,
+  "title": "test(playground): check every example in Safari 26",
+  "sha": "9a074a23ba4336f647100209cce20e6e67222ba7",
+  "engine": "71fa1ee313d25b510925be298187b725901fc3d6",
+  "mode": "learn",
+  "status": "done",
+  "trigger": "learn",
+  "startedBy": "Newbie012",
+  "startedAt": "2027-01-02T13:43:11Z",
+  "finishedAt": "2027-01-02T13:44:44.669Z",
+  "openedAt": "2027-01-02T13:27:38Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": null,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 1,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 39,
+    "turns": 4,
+    "cost": 1.6097294000000004,
+    "inputTokens": 1799941,
+    "outputTokens": 17302,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
