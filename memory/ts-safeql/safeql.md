@@ -32,7 +32,7 @@ One rule per line, with its PR.
 - An error in a plugin's `resolveQuery` is shown on its call; another hook's stops ESLint (#911).
 - A JSON key that the schema forbids is `null`, also with an override of `jsonb` (#952).
 - Playground, too rare: a tag in parentheses (#951) and thousands of pasted problems (#955).
-- Playground: two query builders in one file share a connection, so a false `[]` type, and a schema from `zod/v4` isn't checked: left for later (#967).
+- Playground: the homepage embed has no Copy link on purpose (#971). Two query builders in one file share a connection, so a false `[]` type, and a schema from `zod/v4` isn't checked: left for later (#967).
 
 ## Worth checking
 
@@ -42,8 +42,7 @@ One rule per line, with its PR.
 - Playground: try an import in a comment or a string, a subpath, and an undefined `name`, which the browser's worker has (#967).
 - Playground runs the TypeORM setup in the editor: try `reflect-metadata`, a renamed import, `new typeorm.DataSource`, and separate exports. A query must not run when it is exported or its `const` shares a name with a property, parameter or local of an entity (#968).
 - Playground marks: only ESLint counts U+2028 as a line break. A parser error counts columns from 0 (#955, #966).
-- Playground suggestions: try `public.person`, `"my team"`, a subquery, a `WITH` name, and a backtick typed over a selection (#966).
-- Playground: an annotation or a new schema must not check the whole file again (#966).
+- Playground suggestions: try `public.person`, `"my team"`, a subquery, a `WITH` name, and a backtick typed over a selection. An annotation or a new schema must not check the whole file again (#966).
 - `vite.config.ts`: paths compared with Vite's ids need `normalizePath` on Windows (#966).
 - Try a nullable column without `strictNullChecks` (#867, #901).
 - `overrides.types`: try a plain type, `jsonb`, an array, an enum and a domain, for values and results, and what an override forbids (#895, #896).
