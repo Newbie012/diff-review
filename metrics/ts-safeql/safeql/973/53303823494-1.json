@@ -1,0 +1,47 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 973,
+  "title": "test(playground): check every example in Safari 26",
+  "sha": "3e6bb59a3deed91f33aa8eac87efa88e20e94b90",
+  "engine": "71fa1ee313d25b510925be298187b725901fc3d6",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "diff-review[bot]",
+  "startedAt": "2027-01-02T13:27:56Z",
+  "finishedAt": "2027-01-02T13:35:13.593Z",
+  "openedAt": "2027-01-02T13:27:38Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 4,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "nitpick",
+      "title": "No test notices when the new error is removed",
+      "path": "apps/playground/src/platform/editor-files.ts",
+      "line": 12,
+      "body": "With `return texts.get(name) ?? \"\"` put back, the checker, library and TypeORM browser tests still pass, so the old, misleading \"found no TypeORM data source\" message could return unseen. `CONTRIBUTING.md` asks to leave out code that no test needs, or to add the case that needs it. A short test that reads a file that was never set, and expects this error, is enough.",
+      "proof": "```sh\n# editor-files.ts as on main: return texts.get(name) ?? \"\";\nvitest run test/checker.spec.ts test/libraries.spec.ts\n# Tests  23 passed (23)\nvite build && vitest run --dir test-browser -t TypeORM\n# Tests  2 passed | 12 skipped (14)\n```",
+      "rule": "CONTRIBUTING.md",
+      "commentId": 5122599273
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 338,
+    "turns": 28,
+    "cost": 1.2084712000000002,
+    "inputTokens": 1141640,
+    "outputTokens": 10009,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
