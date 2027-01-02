@@ -1,0 +1,39 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 963,
+  "title": "docs: link the playground from the nav, homepage, and bug report",
+  "sha": "faae314b50c0e8fa7a526402a589ac7e521608ce",
+  "engine": "71fa1ee313d25b510925be298187b725901fc3d6",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2027-01-02T06:26:19Z",
+  "finishedAt": "2027-01-02T06:29:58.237Z",
+  "openedAt": "2027-01-01T14:10:53Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 4,
+  "findings": [],
+  "resolved": [
+    3,
+    4,
+    5
+  ],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 86,
+    "turns": 4,
+    "cost": 3.0554277,
+    "inputTokens": 2395541,
+    "outputTokens": 28062,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
