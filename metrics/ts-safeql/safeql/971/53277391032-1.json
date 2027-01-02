@@ -1,0 +1,47 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 971,
+  "title": "docs: tidy the homepage playground demo",
+  "sha": "d68870c98f0bd0bc3ef1669665a4d7a02cf7e3d8",
+  "engine": "71fa1ee313d25b510925be298187b725901fc3d6",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "diff-review[bot]",
+  "startedAt": "2027-01-02T09:18:19Z",
+  "finishedAt": "2027-01-02T09:21:41.414Z",
+  "openedAt": "2027-01-02T09:17:56Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "moderate",
+      "title": "Links copied on the homepage open the cut-down embed",
+      "path": "apps/playground/src/style.css",
+      "line": 50,
+      "body": "Copy link builds on the address of the frame, so the link keeps `?embed&theme=dark`. Whoever opens it gets the playground without its title, Docs, GitHub and theme switch, and in the sender's theme even when they saved the other one. Remove `embed` and `theme` from the address before making the link.\n\nExample: `https://play.safeql.dev/?embed&theme=dark#…` should be `https://play.safeql.dev/#…`.",
+      "proof": "```ts\nit(\"should open the full playground from a link copied on the homepage\", async () => {\n  const page = \"https://play.safeql.dev/?embed&theme=dark\";\n  const link = await createShareLink({ schema: \"\", code: \"\" }, page);\n  expect(new URL(link!).search).toBe(\"\"); // \"?embed&theme=dark\"\n});\n```",
+      "rule": "",
+      "commentId": 5121680280
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 134,
+    "turns": 18,
+    "cost": 1.0004897000000001,
+    "inputTokens": 654872,
+    "outputTokens": 8033,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
