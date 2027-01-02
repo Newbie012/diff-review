@@ -1,0 +1,35 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 972,
+  "title": "fix(playground): keep iOS Safari from zooming into the editor",
+  "sha": "ad7609573793681379f1e58b1473701eadcce2de",
+  "engine": "71fa1ee313d25b510925be298187b725901fc3d6",
+  "mode": "learn",
+  "status": "done",
+  "trigger": "learn",
+  "startedBy": "Newbie012",
+  "startedAt": "2027-01-02T11:48:43Z",
+  "finishedAt": "2027-01-02T11:56:04.076Z",
+  "openedAt": "2027-01-02T11:40:08Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": null,
+  "findings": [],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 45,
+    "turns": 4,
+    "cost": 1.2213675000000002,
+    "inputTokens": 894323,
+    "outputTokens": 13350,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
