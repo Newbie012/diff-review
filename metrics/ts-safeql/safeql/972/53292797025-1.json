@@ -1,0 +1,47 @@
+{
+  "repository": "ts-safeql/safeql",
+  "number": 972,
+  "title": "fix(playground): keep iOS Safari from zooming into the editor",
+  "sha": "ad7609573793681379f1e58b1473701eadcce2de",
+  "engine": "71fa1ee313d25b510925be298187b725901fc3d6",
+  "mode": "review",
+  "status": "done",
+  "trigger": "review",
+  "startedBy": "Newbie012",
+  "startedAt": "2027-01-02T11:46:15Z",
+  "finishedAt": "2027-01-02T11:54:15.749Z",
+  "openedAt": "2027-01-02T11:40:08Z",
+  "author": "Newbie012",
+  "failedStep": null,
+  "score": 3,
+  "findings": [
+    {
+      "number": 1,
+      "severity": "moderate",
+      "title": "No test guards which devices get the zoom cap",
+      "path": "apps/playground/src/main.ts",
+      "line": 22,
+      "body": "The fix has no test, so removing it or capping every device again would go unnoticed. The first version did cap every device, which blocks pinch-zoom on Android. Safari's zoom is hard to test, but the device check isn't: move it to its own file that takes the user agent and touch points, and test an iPhone, an iPad that says `Macintosh` with 5 touch points, a Mac with 0, and Android.",
+      "proof": "",
+      "rule": ".agents/skills/create-pr/SKILL.md",
+      "commentId": null
+    }
+  ],
+  "resolved": [],
+  "outcome": {
+    "fixed": 0,
+    "declined": 0,
+    "missed": 0
+  },
+  "usage": {
+    "seconds": 393,
+    "turns": 15,
+    "cost": 0.9020171,
+    "inputTokens": 566023,
+    "outputTokens": 7063,
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-6"
+    ]
+  }
+}
